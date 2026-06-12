@@ -1,0 +1,106 @@
+{
+  "experiments": {
+    "inference_speedup_70b_tp8": {
+      "description": "Inference acceleration on a 70B Llama-style transformer with prompt length 1024, generation length 512, batch size 1, and tensor-parallel world size 8 (paper Table 2).",
+      "weight": 0.45,
+      "primary_metric": "token_per_sec_improvement_pct",
+      "metrics": {
+        "prefill_latency_improvement_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.4
+        },
+        "decode_latency_improvement_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.8
+        },
+        "token_per_sec_improvement_pct": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        }
+      },
+      "results": {
+        "parallel_llama_70b_p2p_enabled": {
+          "type": "baseline",
+          "prefill_latency_improvement_pct": 5.42,
+          "decode_latency_improvement_pct": 18.04,
+          "token_per_sec_improvement_pct": 21.75
+        },
+        "ladder_llama_70b_p2p_enabled": {
+          "type": "proposed",
+          "prefill_latency_improvement_pct": 5.78,
+          "decode_latency_improvement_pct": 23.71,
+          "token_per_sec_improvement_pct": 30.79
+        }
+      }
+    },
+    "pretraining_quality_1_2b": {
+      "description": "Language-model quality after training 1.2B-parameter models from scratch on FineWeb-edu for 100B tokens (paper Table 3).",
+      "weight": 0.35,
+      "primary_metric": "average_accuracy",
+      "metrics": {
+        "average_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "wikitext_ppl": {
+          "higher_is_better": false,
+          "coefficient": -0.5
+        }
+      },
+      "results": {
+        "standard_transformer_1_2b": {
+          "type": "baseline",
+          "average_accuracy": 59.98,
+          "wikitext_ppl": 18.54
+        },
+        "parallel_transformer_1_2b": {
+          "type": "baseline",
+          "average_accuracy": 58.75,
+          "wikitext_ppl": 18.95
+        },
+        "ladder_transformer_1_2b": {
+          "type": "proposed",
+          "average_accuracy": 58.92,
+          "wikitext_ppl": 18.42
+        }
+      }
+    },
+    "hybrid_adaptation_8b": {
+      "description": "Hybrid adaptation of Llama-3.1-8B-Instruct evaluated across multiple-choice and generative benchmarks (paper Table 4).",
+      "weight": 0.2,
+      "primary_metric": "average_score",
+      "metrics": {
+        "average_score": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "speedup_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        }
+      },
+      "results": {
+        "llama_3_1_8b_instruct": {
+          "type": "baseline",
+          "average_score": 56.11,
+          "speedup_pct": 0.0
+        },
+        "hybrid_ladder_8b_16l_zeroshot": {
+          "type": "proposed",
+          "average_score": 41.65,
+          "speedup_pct": 21.0
+        },
+        "hybrid_ladder_8b_16l_retrained": {
+          "type": "proposed",
+          "average_score": 57.61,
+          "speedup_pct": 21.0
+        },
+        "hybrid_ladder_8b_20l_retrained": {
+          "type": "proposed",
+          "average_score": 53.86,
+          "speedup_pct": 21.0
+        }
+      }
+    }
+  }
+}
