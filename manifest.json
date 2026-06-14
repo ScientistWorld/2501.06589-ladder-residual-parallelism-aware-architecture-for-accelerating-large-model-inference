@@ -7,8 +7,8 @@
   },
   "reproduction": {
     "milestone": "none",
-    "status": "done",
-    "error": null,
+    "status": "error",
+    "error": "rc=-1: You've hit your usage limit. Visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Jun 18th, 2026 10:04 PM.",
     "scaffold": "codex",
     "model": "gpt-5.5",
     "profile": "gpt-5.5-medium",
@@ -20,7 +20,7 @@
     "current_iteration_cpu_hours_used": 0.0,
     "total_cpu_hours_used": 0,
     "gpu_budget": 30,
-    "duration_sec": 2719.5,
+    "duration_sec": 4623.4,
     "cost_usd": null,
     "input_tokens": 0,
     "output_tokens": 0,
@@ -30,13 +30,13 @@
     "total_input_tokens": 0,
     "num_turns": 0,
     "duration_api_ms": null,
-    "num_runs": 2,
-    "iteration_count": 0,
+    "num_runs": 3,
+    "iteration_count": 1,
     "workflow": "standard",
     "workflow_step": 0,
     "total_gpu_jobs": 0,
     "time_breakdown": {
-      "working": 905.2222731113434
+      "working": 1902.8051073551178
     }
   },
   "agents": [
@@ -113,6 +113,43 @@
       "tool_uses": {},
       "gpu_jobs": [],
       "progress_log": "<!-- Write your progress here -->"
+    },
+    {
+      "scaffold": "codex",
+      "model": "gpt-5.5",
+      "profile": "gpt-5.5-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": true,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1781459813.3209193,
+      "finished_at": 1781461718.570154,
+      "duration_sec": 1903.9,
+      "blocked_sec": 1.4,
+      "status": "error",
+      "error": "rc=-1: You've hit your usage limit. Visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Jun 18th, 2026 10:04 PM.",
+      "milestone": "none",
+      "gpu_budget": 30,
+      "gpu_hours_used": 0.0,
+      "total_gpu_hours_used": 0.0,
+      "cpu_hours_used": 0.0,
+      "time_breakdown": {
+        "working": 1902.8051073551178
+      },
+      "cost_usd": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cached_input_tokens": 0,
+      "cache_creation_tokens": null,
+      "reasoning_tokens": 0,
+      "total_input_tokens": 0,
+      "num_turns": 0,
+      "duration_api_ms": null,
+      "tool_uses": {},
+      "gpu_jobs": [],
+      "progress_log": ""
     }
   ],
   "components": {

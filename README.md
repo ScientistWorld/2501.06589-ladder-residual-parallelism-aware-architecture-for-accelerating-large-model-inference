@@ -42,6 +42,10 @@ Do NOT describe the paper's method or solution here — only the problem itself.
 
 </details>
 
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 32m | **GPU**: 0.0h
+
 
 ---
 
