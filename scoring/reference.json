@@ -7,19 +7,23 @@
       "metrics": {
         "blocking_communication_reduction_pct": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Percent reduction in exposed blocking communication steps relative to the same-depth standard Transformer."
         },
         "communication_overlap_fraction": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Fraction of communication operations hidden behind useful compute in the candidate schedule."
         },
-        "measured_token_per_sec_improvement_pct": {
+        "allreduce_count_preservation_pct": {
           "higher_is_better": true,
-          "coefficient": 0.1
+          "coefficient": 0.3,
+          "description": "Checks that the method preserves the tensor-parallel all-reduce count instead of improving exposure by deleting communication work."
         },
         "schedule_equivalence_max_abs": {
           "higher_is_better": false,
-          "coefficient": -0.5
+          "coefficient": -0.7,
+          "description": "Maximum absolute difference between the async distributed schedule and the direct Ladder computation."
         }
       },
       "results": {
@@ -27,14 +31,14 @@
           "type": "baseline",
           "blocking_communication_reduction_pct": 0.0,
           "communication_overlap_fraction": 0.0,
-          "measured_token_per_sec_improvement_pct": 0.0,
+          "allreduce_count_preservation_pct": 100.0,
           "schedule_equivalence_max_abs": 0.0
         },
         "ladder_transformer_tiny_tp2": {
           "type": "proposed",
           "blocking_communication_reduction_pct": 83.3333333333,
           "communication_overlap_fraction": 0.8333333333,
-          "measured_token_per_sec_improvement_pct": 30.79,
+          "allreduce_count_preservation_pct": 100.0,
           "schedule_equivalence_max_abs": 0.0
         }
       }
@@ -46,28 +50,38 @@
       "metrics": {
         "quality_retention_pct": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Perplexity retention relative to the same-setting standard Transformer."
         },
         "parameter_count_M": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Parameter count in millions, penalizing trivial quality gains from larger models."
+        },
+        "training_step_count_K": {
+          "higher_is_better": false,
+          "coefficient": -0.05,
+          "description": "Training updates in thousands, penalizing quality gains bought by using more optimization steps than the matched baseline."
         }
       },
       "results": {
         "standard_transformer_tiny": {
           "type": "baseline",
           "quality_retention_pct": 100.0,
-          "parameter_count_M": 3.590592
+          "parameter_count_M": 3.590592,
+          "training_step_count_K": 1.024
         },
         "parallel_transformer_tiny": {
           "type": "baseline",
           "quality_retention_pct": 97.8364116095,
-          "parameter_count_M": 3.590592
+          "parameter_count_M": 3.590592,
+          "training_step_count_K": 1.024
         },
         "ladder_transformer_tiny": {
           "type": "proposed",
           "quality_retention_pct": 100.651465798,
-          "parameter_count_M": 3.590592
+          "parameter_count_M": 3.590592,
+          "training_step_count_K": 1.024
         }
       }
     },
@@ -78,19 +92,23 @@
       "metrics": {
         "blocking_communication_reduction_pct": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Percent reduction in exposed blocking communication steps relative to the same-depth standard Transformer."
         },
         "communication_overlap_fraction": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Fraction of communication operations hidden behind useful compute in the candidate schedule."
         },
-        "measured_token_per_sec_improvement_pct": {
+        "allreduce_count_preservation_pct": {
           "higher_is_better": true,
-          "coefficient": 0.1
+          "coefficient": 0.3,
+          "description": "Checks that the method preserves the tensor-parallel all-reduce count instead of improving exposure by deleting communication work."
         },
         "schedule_equivalence_max_abs": {
           "higher_is_better": false,
-          "coefficient": -0.5
+          "coefficient": -0.7,
+          "description": "Maximum absolute difference between the async distributed schedule and the direct Ladder computation."
         }
       },
       "results": {
@@ -98,14 +116,14 @@
           "type": "baseline",
           "blocking_communication_reduction_pct": 0.0,
           "communication_overlap_fraction": 0.0,
-          "measured_token_per_sec_improvement_pct": 0.0,
+          "allreduce_count_preservation_pct": 100.0,
           "schedule_equivalence_max_abs": 0.0
         },
         "ladder_transformer_deep_tp2": {
           "type": "proposed",
           "blocking_communication_reduction_pct": 87.5,
           "communication_overlap_fraction": 0.875,
-          "measured_token_per_sec_improvement_pct": 30.79,
+          "allreduce_count_preservation_pct": 100.0,
           "schedule_equivalence_max_abs": 0.0
         }
       }
@@ -117,28 +135,38 @@
       "metrics": {
         "quality_retention_pct": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Perplexity retention relative to the same-setting standard Transformer."
         },
         "parameter_count_M": {
           "higher_is_better": false,
-          "coefficient": -0.2
+          "coefficient": -0.2,
+          "description": "Parameter count in millions, penalizing trivial quality gains from larger models."
+        },
+        "training_step_count_K": {
+          "higher_is_better": false,
+          "coefficient": -0.05,
+          "description": "Training updates in thousands, penalizing quality gains bought by using more optimization steps than the matched baseline."
         }
       },
       "results": {
         "standard_transformer_deep": {
           "type": "baseline",
           "quality_retention_pct": 100.0,
-          "parameter_count_M": 4.771008
+          "parameter_count_M": 4.771008,
+          "training_step_count_K": 0.768
         },
         "parallel_transformer_deep": {
           "type": "baseline",
           "quality_retention_pct": 97.8364116095,
-          "parameter_count_M": 4.771008
+          "parameter_count_M": 4.771008,
+          "training_step_count_K": 0.768
         },
         "ladder_transformer_deep": {
           "type": "proposed",
           "quality_retention_pct": 100.651465798,
-          "parameter_count_M": 4.771008
+          "parameter_count_M": 4.771008,
+          "training_step_count_K": 0.768
         }
       }
     }

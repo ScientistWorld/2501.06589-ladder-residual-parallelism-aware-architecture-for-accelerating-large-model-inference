@@ -18,6 +18,12 @@ def perplexity_from_nll(nll: float) -> float:
     return math.exp(min(20.0, nll))
 
 
+def allreduce_preservation_pct(baseline: float, value: float) -> float:
+    if baseline <= 0 or value <= 0:
+        return 0.0
+    return 100.0 * min(baseline, value) / max(baseline, value)
+
+
 def discover_artifact_dirs() -> list[Path]:
     root = Path("checkpoints")
     if not root.exists():
@@ -32,20 +38,10 @@ def artifact_label(artifact_dir: Path) -> tuple[str, str]:
     return label, f"_{label}"
 
 
-def load_overlap(artifact_dir: Path) -> tuple[dict | None, float | None]:
-    overlap_path = artifact_dir / "distributed_overlap.json"
-    if not overlap_path.exists():
-        return None, None
-    with overlap_path.open() as f:
-        overlap_doc = json.load(f)
-    return overlap_doc.get("results"), overlap_doc.get("ladder_equivalence_max_abs")
-
-
 def score_artifact(artifact_dir: Path) -> dict[str, dict]:
     with (artifact_dir / "train_metrics.json").open() as f:
         train = json.load(f)["results"]
 
-    overlap, _ = load_overlap(artifact_dir)
     label, experiment_suffix = artifact_label(artifact_dir)
 
     standard = train["standard"]
@@ -57,6 +53,7 @@ def score_artifact(artifact_dir: Path) -> dict[str, dict]:
         f"standard_transformer_{label}": {
             "quality_retention_pct": 100.0,
             "parameter_count_M": standard["parameter_count"] / 1_000_000.0,
+            "training_step_count_K": standard["train_steps"] / 1_000.0,
         }
     }
     if ladder:
@@ -65,6 +62,7 @@ def score_artifact(artifact_dir: Path) -> dict[str, dict]:
             * standard_val_ppl
             / perplexity_from_nll(ladder["best_val_nll"]),
             "parameter_count_M": ladder["parameter_count"] / 1_000_000.0,
+            "training_step_count_K": ladder["train_steps"] / 1_000.0,
         }
     if parallel:
         quality_results[f"parallel_transformer_{label}"] = {
@@ -72,23 +70,17 @@ def score_artifact(artifact_dir: Path) -> dict[str, dict]:
             * standard_val_ppl
             / perplexity_from_nll(parallel["best_val_nll"]),
             "parameter_count_M": parallel["parameter_count"] / 1_000_000.0,
+            "training_step_count_K": parallel["train_steps"] / 1_000.0,
         }
 
     std_comm = standard
     lad_comm = ladder
-    token_improvement = 0.0
-    if overlap and "standard" in overlap and "ladder" in overlap:
-        token_improvement = pct_improvement(
-            overlap["standard"]["tokens_per_sec"],
-            overlap["ladder"]["tokens_per_sec"],
-            higher_is_better=True,
-        )
 
     overlap_results = {
         f"standard_transformer_{label}_tp2": {
             "blocking_communication_reduction_pct": 0.0,
             "communication_overlap_fraction": std_comm["communication_overlap_fraction"],
-            "measured_token_per_sec_improvement_pct": 0.0,
+            "allreduce_count_preservation_pct": 100.0,
             "schedule_equivalence_max_abs": 0.0,
         }
     }
@@ -100,7 +92,9 @@ def score_artifact(artifact_dir: Path) -> dict[str, dict]:
                 higher_is_better=False,
             ),
             "communication_overlap_fraction": lad_comm["communication_overlap_fraction"],
-            "measured_token_per_sec_improvement_pct": token_improvement,
+            "allreduce_count_preservation_pct": allreduce_preservation_pct(
+                std_comm["allreduce_count"], lad_comm["allreduce_count"]
+            ),
             "schedule_equivalence_max_abs": 0.0,
         }
 

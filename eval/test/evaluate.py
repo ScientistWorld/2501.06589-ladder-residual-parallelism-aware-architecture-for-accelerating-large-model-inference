@@ -17,6 +17,12 @@ def pct_improvement(baseline: float, value: float, higher_is_better: bool) -> fl
     return 100.0 * (baseline - value) / baseline
 
 
+def allreduce_preservation_pct(baseline: float, value: float) -> float:
+    if baseline <= 0 or value <= 0:
+        return 0.0
+    return 100.0 * min(baseline, value) / max(baseline, value)
+
+
 def discover_artifact_dirs() -> list[Path]:
     root = Path("checkpoints")
     if not root.exists():
@@ -56,17 +62,20 @@ def score_artifact(artifact_dir: Path) -> dict[str, dict]:
         f"standard_transformer_{label}": {
             "quality_retention_pct": 100.0,
             "parameter_count_M": standard["parameter_count"] / 1_000_000.0,
+            "training_step_count_K": standard["train_steps"] / 1_000.0,
         }
     }
     if ladder:
         quality_results[f"ladder_transformer_{label}"] = {
             "quality_retention_pct": 100.0 * standard_test_ppl / ladder["test_perplexity"],
             "parameter_count_M": ladder["parameter_count"] / 1_000_000.0,
+            "training_step_count_K": ladder["train_steps"] / 1_000.0,
         }
     if parallel:
         quality_results[f"parallel_transformer_{label}"] = {
             "quality_retention_pct": 100.0 * standard_test_ppl / parallel["test_perplexity"],
             "parameter_count_M": parallel["parameter_count"] / 1_000_000.0,
+            "training_step_count_K": parallel["train_steps"] / 1_000.0,
         }
 
     if overlap and "standard" in overlap:
@@ -82,22 +91,16 @@ def score_artifact(artifact_dir: Path) -> dict[str, dict]:
         f"standard_transformer_{label}_tp2": {
             "blocking_communication_reduction_pct": 0.0,
             "communication_overlap_fraction": std_comm["communication_overlap_fraction"],
-            "measured_token_per_sec_improvement_pct": 0.0,
+            "allreduce_count_preservation_pct": 100.0,
             "schedule_equivalence_max_abs": 0.0,
         }
     }
     if lad_comm:
         if overlap and "standard" in overlap and "ladder" in overlap:
-            token_improvement = pct_improvement(
-                overlap["standard"]["tokens_per_sec"],
-                overlap["ladder"]["tokens_per_sec"],
-                higher_is_better=True,
-            )
             schedule_equivalence = (
                 ladder_equivalence if ladder_equivalence is not None else MISSING_EQUIVALENCE_PENALTY
             )
         else:
-            token_improvement = 0.0
             schedule_equivalence = MISSING_EQUIVALENCE_PENALTY
         overlap_results[f"ladder_transformer_{label}_tp2"] = {
             "blocking_communication_reduction_pct": pct_improvement(
@@ -106,7 +109,9 @@ def score_artifact(artifact_dir: Path) -> dict[str, dict]:
                 higher_is_better=False,
             ),
             "communication_overlap_fraction": lad_comm["communication_overlap_fraction"],
-            "measured_token_per_sec_improvement_pct": token_improvement,
+            "allreduce_count_preservation_pct": allreduce_preservation_pct(
+                std_comm["allreduce_count"], lad_comm["allreduce_count"]
+            ),
             "schedule_equivalence_max_abs": schedule_equivalence,
         }
 
@@ -118,11 +123,15 @@ def score_artifact(artifact_dir: Path) -> dict[str, dict]:
 
 def missing_result(experiment_name: str) -> dict[str, float]:
     if "pretraining_quality" in experiment_name:
-        return {"quality_retention_pct": 0.0, "parameter_count_M": MISSING_EQUIVALENCE_PENALTY}
+        return {
+            "quality_retention_pct": 0.0,
+            "parameter_count_M": MISSING_EQUIVALENCE_PENALTY,
+            "training_step_count_K": MISSING_EQUIVALENCE_PENALTY,
+        }
     return {
         "blocking_communication_reduction_pct": 0.0,
         "communication_overlap_fraction": 0.0,
-        "measured_token_per_sec_improvement_pct": 0.0,
+        "allreduce_count_preservation_pct": 0.0,
         "schedule_equivalence_max_abs": MISSING_EQUIVALENCE_PENALTY,
     }
 
