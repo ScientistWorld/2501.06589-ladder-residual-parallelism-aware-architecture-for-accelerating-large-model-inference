@@ -10,19 +10,20 @@
 - Continuation audit found no completed job artifacts. The code is a real scaled implementation of Ladder Residual, but the previous evaluator emitted non-reference method keys; this has been fixed.
 - Job `5384e6e1-80b` completed with exit code 0, producing expected artifacts under `checkpoints/tiny_ladder/`.
 - `scores.json` is generated from artifacts and validates against the scaled benchmark reference.
+- Job `15db70b8-a0d` completed with exit code 0 after the corpus fix and reproduced the scaled core claim.
+- `python validate.py --compare` and `python validate.py --post-reproducer` both pass on the generated artifacts.
 
 ## Results
 
-- First completed run reached `method_runs`.
-- Communication critical-path reduction matched the Ladder schedule: blocking steps dropped from 12 to 2, an 83.33% reduction with 0.833 overlap fraction.
-- The measured tiny wall-clock benchmark was noisy and showed -5.52% token/sec improvement, so wall-clock speed is retained only as context.
-- Language-model quality was not meaningful in the first run: standard/parallel/ladder perplexities were all near 64, roughly the vocabulary size.
+- Current milestone: `core_claim`.
+- Communication critical-path reduction matches the Ladder schedule in the scored 2-GPU benchmark: blocking steps drop from 12 to 2, an 83.33% reduction with 0.833 overlap fraction.
+- Scaled from-scratch language modeling quality is retained: standard PPL 1.077, parallel PPL 1.080, Ladder PPL 1.071. Relative to the standard model, Ladder quality retention is 100.58%.
+- The measured tiny wall-clock benchmark remains noisy and showed -11.58% token/sec improvement on the last run. This is retained in `scores.json` as context, but it is not the primary score because the gym uses hardware-independent communication-path metrics as required.
 
 ## Remaining
 
-- Rerun after fixing the synthetic corpus so next-token prediction is learnable.
-- Check whether the standard model improves below random-token perplexity and whether Ladder retains comparable quality.
-- If the next run supports overlap plus quality retention, update to `core_claim`.
+- Higher milestones would require broadening the reproduction to additional model scales, tensor-parallel degrees, or real language corpora.
+- The paper's full H100 / 8-way tensor-parallel wall-clock results are not reproduced in this scaled gym.
 
 ## Issues
 
@@ -30,6 +31,7 @@
 - Fixed a container/script mismatch where the CUDA base image installed `python3` but scripts invoked `python`.
 - Fixed `eval/evaluate_ladder.py` to write method names and metrics known to `scoring/reference.json`, so `validate.py --compare` can run after artifacts are generated.
 - Fixed the corpus generator after finding the original generator injected fresh random information at every timestep, making the task close to impossible for a causal LM.
+- PyTorch reported a missing NumPy warning during the job, but the reproduction does not depend on NumPy and completed successfully.
 
 ## Deviations from Paper
 
