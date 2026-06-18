@@ -17,4 +17,6 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+ARTIFACT_DIR="${1:-checkpoints/tiny_ladder_baseline}"
+python method/train.py --output-dir "$ARTIFACT_DIR" --variants standard parallel
+bash scripts/evaluate.sh "$ARTIFACT_DIR"

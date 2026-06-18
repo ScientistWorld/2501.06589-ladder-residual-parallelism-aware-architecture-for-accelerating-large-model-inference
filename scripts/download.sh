@@ -9,8 +9,8 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: TODO GB
-# Estimated disk usage after extraction: TODO GB
+# Estimated total download size: 0 GB
+# Estimated disk usage after extraction: 0 GB
 #
 # This portable script writes only to workspace-local paths such as
 # data/downloads/ and checkpoints/.
@@ -21,7 +21,5 @@ cd "$(dirname "$0")/.."
 
 mkdir -p data/downloads checkpoints
 
-# TODO: implement downloads
-# Examples:
-#   wget -nc https://example.com/dataset.tar.gz -P data/downloads/
-#   python -c "from huggingface_hub import snapshot_download; snapshot_download('model/name', local_dir='checkpoints/model-name')"
+# This scaled reproduction uses deterministic procedural data in data/tiny_lm.py
+# and does not require external datasets or model weights.

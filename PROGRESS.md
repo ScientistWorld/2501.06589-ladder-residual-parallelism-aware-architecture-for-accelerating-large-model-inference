@@ -2,36 +2,27 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Paper analysis and briefing are filled in.
+- `method/ladder_transformer.py` implements standard residual, parallel attention/MLP, and Ladder residual variants.
+- `method/distributed_overlap_benchmark.py` uses real `torch.distributed.all_reduce(async_op=True)` handles for the Ladder communication-overlap path.
+- `eval/evaluate_ladder.py` reads method artifacts and writes `scoring/scores.json` without importing from `method/`.
+- `python validate.py --reference-only` passes after staging the new modules.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No reproduced results yet. A scheduler job is being submitted to run the scaled experiment.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run `scripts/reproduce.sh` in the compute environment.
+- Inspect `checkpoints/tiny_ladder/train_metrics.json`, `distributed_overlap.json`, and `scoring/scores.json`.
+- If the method runs and quality/overlap support the core claim, update the milestone and package final scoring docs.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The login node does not have PyTorch installed, so only syntax-level validation was possible locally. PyTorch is installed through `environment/setup.sh` for the scheduled job.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The paper trains 1.2B and 3.5B models on 100B FineWeb-edu tokens; this reproduction uses a much smaller Llama-like Transformer and deterministic procedural token data to fit the available budget.
+- The paper benchmarks 8-way or larger tensor parallelism on H100 systems; this reproduction targets a 2-GPU scheduled benchmark with real async all-reduces and also reports a machine-independent critical-path communication metric because wall-clock speed is hardware dependent.
