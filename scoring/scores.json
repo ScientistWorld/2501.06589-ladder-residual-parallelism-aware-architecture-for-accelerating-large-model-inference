@@ -1,0 +1,27 @@
+{
+  "experiments": {
+    "inference_speedup_70b_tp8": {
+      "results": {
+        "ladder_llama_70b_p2p_enabled": {
+          "token_per_sec_improvement_pct": -5.51714956200451
+        }
+      }
+    },
+    "pretraining_quality_1_2b": {
+      "results": {
+        "standard_transformer_1_2b": {
+          "average_accuracy": 16.67533040046692,
+          "wikitext_ppl": 64.47215853390581
+        },
+        "ladder_transformer_1_2b": {
+          "average_accuracy": 16.670665740966797,
+          "wikitext_ppl": 64.4871973209481
+        },
+        "parallel_transformer_1_2b": {
+          "average_accuracy": 16.672919988632202,
+          "wikitext_ppl": 64.47992922485754
+        }
+      }
+    }
+  }
+}

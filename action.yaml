@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
-gpus: 1
-test: false
+action: submit
+gpus: 2
+test: true
 milestone: none
-notes: ""
+notes: "Corrected submission after audit: build CUDA/PyTorch environment, run a time-bounded scaled standard/parallel/ladder training job, run the 2-GPU async all-reduce overlap benchmark, write scores.json, and validate with --compare."
