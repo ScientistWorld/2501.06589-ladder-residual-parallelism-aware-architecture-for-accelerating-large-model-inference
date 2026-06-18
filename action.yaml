@@ -2,4 +2,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh against frozen tiny/deep checkpoints; populate scores_train/test and validate post-design."
+notes: "Re-run split scoring after held-out overlap cost fix; populate scores_train/test and validate post-design."

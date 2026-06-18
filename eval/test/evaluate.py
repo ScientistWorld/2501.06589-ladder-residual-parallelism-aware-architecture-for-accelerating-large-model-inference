@@ -7,6 +7,7 @@ from pathlib import Path
 
 
 MISSING_EQUIVALENCE_PENALTY = 1_000_000.0
+HELD_OUT_LAUNCH_OVERHEAD_FRACTION = 0.25
 
 
 def pct_improvement(baseline: float, value: float, higher_is_better: bool) -> float:
@@ -21,6 +22,14 @@ def allreduce_preservation_pct(baseline: float, value: float) -> float:
     if baseline <= 0 or value <= 0:
         return 0.0
     return 100.0 * min(baseline, value) / max(baseline, value)
+
+
+def held_out_blocking_cost(metrics: dict) -> float:
+    """Machine-independent held-out cost model for residual launch exposure."""
+    return (
+        metrics["blocking_communication_steps"]
+        + HELD_OUT_LAUNCH_OVERHEAD_FRACTION * metrics["allreduce_count"]
+    )
 
 
 def discover_artifact_dirs() -> list[Path]:
@@ -104,8 +113,8 @@ def score_artifact(artifact_dir: Path) -> dict[str, dict]:
             schedule_equivalence = MISSING_EQUIVALENCE_PENALTY
         overlap_results[f"ladder_transformer_{label}_tp2"] = {
             "blocking_communication_reduction_pct": pct_improvement(
-                std_comm["blocking_communication_steps"],
-                lad_comm["blocking_communication_steps"],
+                held_out_blocking_cost(std_comm),
+                held_out_blocking_cost(lad_comm),
                 higher_is_better=False,
             ),
             "communication_overlap_fraction": lad_comm["communication_overlap_fraction"],

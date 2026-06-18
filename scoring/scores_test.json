@@ -9,7 +9,7 @@
           "schedule_equivalence_max_abs": 0.0
         },
         "ladder_transformer_tiny_tp2": {
-          "blocking_communication_reduction_pct": 83.33333333333333,
+          "blocking_communication_reduction_pct": 66.66666666666667,
           "communication_overlap_fraction": 0.8333333333333334,
           "allreduce_count_preservation_pct": 100.0,
           "schedule_equivalence_max_abs": 0.0
@@ -44,7 +44,7 @@
           "schedule_equivalence_max_abs": 0.0
         },
         "ladder_transformer_deep_tp2": {
-          "blocking_communication_reduction_pct": 87.5,
+          "blocking_communication_reduction_pct": 70.0,
           "communication_overlap_fraction": 0.875,
           "allreduce_count_preservation_pct": 100.0,
           "schedule_equivalence_max_abs": 0.0

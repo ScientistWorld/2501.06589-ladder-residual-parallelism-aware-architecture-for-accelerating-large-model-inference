@@ -8,7 +8,7 @@
         "blocking_communication_reduction_pct": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Percent reduction in exposed blocking communication steps relative to the same-depth standard Transformer."
+          "description": "Percent reduction in machine-independent exposed communication cost relative to the same-depth standard Transformer."
         },
         "communication_overlap_fraction": {
           "higher_is_better": true,
@@ -93,7 +93,7 @@
         "blocking_communication_reduction_pct": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Percent reduction in exposed blocking communication steps relative to the same-depth standard Transformer."
+          "description": "Percent reduction in machine-independent exposed communication cost relative to the same-depth standard Transformer."
         },
         "communication_overlap_fraction": {
           "higher_is_better": true,
