@@ -13,11 +13,12 @@ set -e
 
 cd /home/user
 
-export EPOCHS="${EPOCHS:-3}"
-export TRAIN_SEQUENCES="${TRAIN_SEQUENCES:-2048}"
-export VAL_SEQUENCES="${VAL_SEQUENCES:-256}"
-export TEST_SEQUENCES="${TEST_SEQUENCES:-256}"
-export BENCH_STEPS="${BENCH_STEPS:-10}"
+export EPOCHS="${EPOCHS:-8}"
+export TRAIN_SEQUENCES="${TRAIN_SEQUENCES:-4096}"
+export VAL_SEQUENCES="${VAL_SEQUENCES:-512}"
+export TEST_SEQUENCES="${TEST_SEQUENCES:-512}"
+export LR="${LR:-0.001}"
+export BENCH_STEPS="${BENCH_STEPS:-20}"
 
 bash scripts/reproduce.sh
 python validate.py --compare

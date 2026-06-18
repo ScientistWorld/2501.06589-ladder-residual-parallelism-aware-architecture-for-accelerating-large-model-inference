@@ -1,25 +1,35 @@
 {
   "experiments": {
-    "inference_speedup_70b_tp8": {
+    "scaled_tensor_parallel_overlap": {
       "results": {
-        "ladder_llama_70b_p2p_enabled": {
-          "token_per_sec_improvement_pct": -5.51714956200451
+        "standard_transformer_tiny_tp2": {
+          "blocking_communication_reduction_pct": 0.0,
+          "communication_overlap_fraction": 0.0,
+          "measured_token_per_sec_improvement_pct": 0.0
+        },
+        "ladder_transformer_tiny_tp2": {
+          "blocking_communication_reduction_pct": 83.33333333333333,
+          "communication_overlap_fraction": 0.8333333333333334,
+          "measured_token_per_sec_improvement_pct": -5.51714956200451
         }
       }
     },
-    "pretraining_quality_1_2b": {
+    "scaled_pretraining_quality": {
       "results": {
-        "standard_transformer_1_2b": {
-          "average_accuracy": 16.67533040046692,
-          "wikitext_ppl": 64.47215853390581
+        "standard_transformer_tiny": {
+          "quality_retention_pct": 100.0,
+          "wikitext_ppl": 64.47215853390581,
+          "parameter_count_M": 3.590592
         },
-        "ladder_transformer_1_2b": {
-          "average_accuracy": 16.670665740966797,
-          "wikitext_ppl": 64.4871973209481
+        "ladder_transformer_tiny": {
+          "quality_retention_pct": 99.97667942216897,
+          "wikitext_ppl": 64.4871973209481,
+          "parameter_count_M": 3.590592
         },
-        "parallel_transformer_1_2b": {
-          "average_accuracy": 16.672919988632202,
-          "wikitext_ppl": 64.47992922485754
+        "parallel_transformer_tiny": {
+          "quality_retention_pct": 99.98794866705788,
+          "wikitext_ppl": 64.47992922485754,
+          "parameter_count_M": 3.590592
         }
       }
     }

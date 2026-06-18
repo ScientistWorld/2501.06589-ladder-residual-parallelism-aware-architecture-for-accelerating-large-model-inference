@@ -19,6 +19,7 @@ python method/train.py \
   --val-sequences "${VAL_SEQUENCES:-512}" \
   --test-sequences "${TEST_SEQUENCES:-512}" \
   --batch-size "${BATCH_SIZE:-32}" \
+  --lr "${LR:-0.001}" \
   --dim "${MODEL_DIM:-192}" \
   --layers "${MODEL_LAYERS:-6}" \
   --heads "${MODEL_HEADS:-6}"

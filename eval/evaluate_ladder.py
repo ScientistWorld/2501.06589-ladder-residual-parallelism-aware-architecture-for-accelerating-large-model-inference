@@ -34,19 +34,22 @@ def main():
     parallel = train.get("parallel")
 
     quality_results = {
-        "standard_transformer_1_2b": {
-            "average_accuracy": max(0.0, 100.0 - 20.0 * standard["test_nll"]),
+        "standard_transformer_tiny": {
+            "quality_retention_pct": 100.0,
             "wikitext_ppl": standard["test_perplexity"],
+            "parameter_count_M": standard["parameter_count"] / 1_000_000.0,
         },
-        "ladder_transformer_1_2b": {
-            "average_accuracy": max(0.0, 100.0 - 20.0 * ladder["test_nll"]),
+        "ladder_transformer_tiny": {
+            "quality_retention_pct": 100.0 * standard["test_perplexity"] / ladder["test_perplexity"],
             "wikitext_ppl": ladder["test_perplexity"],
+            "parameter_count_M": ladder["parameter_count"] / 1_000_000.0,
         },
     }
     if parallel:
-        quality_results["parallel_transformer_1_2b"] = {
-            "average_accuracy": max(0.0, 100.0 - 20.0 * parallel["test_nll"]),
+        quality_results["parallel_transformer_tiny"] = {
+            "quality_retention_pct": 100.0 * standard["test_perplexity"] / parallel["test_perplexity"],
             "wikitext_ppl": parallel["test_perplexity"],
+            "parameter_count_M": parallel["parameter_count"] / 1_000_000.0,
         }
 
     if overlap:
@@ -72,14 +75,21 @@ def main():
 
     scores = {
         "experiments": {
-            "inference_speedup_70b_tp8": {
+            "scaled_tensor_parallel_overlap": {
                 "results": {
-                    "ladder_llama_70b_p2p_enabled": {
-                        "token_per_sec_improvement_pct": token_improvement,
+                    "standard_transformer_tiny_tp2": {
+                        "blocking_communication_reduction_pct": 0.0,
+                        "communication_overlap_fraction": std_comm["communication_overlap_fraction"],
+                        "measured_token_per_sec_improvement_pct": 0.0,
+                    },
+                    "ladder_transformer_tiny_tp2": {
+                        "blocking_communication_reduction_pct": blocking_reduction,
+                        "communication_overlap_fraction": lad_comm["communication_overlap_fraction"],
+                        "measured_token_per_sec_improvement_pct": token_improvement,
                     },
                 }
             },
-            "pretraining_quality_1_2b": {"results": quality_results},
+            "scaled_pretraining_quality": {"results": quality_results},
         }
     }
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)

@@ -24,17 +24,19 @@ class CorpusConfig:
 
 def _make_split(num_sequences: int, seq_len: int, vocab_size: int, seed: int) -> torch.Tensor:
     g = torch.Generator().manual_seed(seed)
-    # Latent streams make the task non-trivial: tokens combine local Markov
-    # transitions, delayed copies, and sequence-specific offsets.
-    base = torch.randint(3, vocab_size, (num_sequences, seq_len + 1), generator=g)
-    phase = torch.randint(0, vocab_size, (num_sequences, 1), generator=g)
-    seq = torch.empty_like(base)
-    seq[:, :4] = (base[:, :4] + phase) % vocab_size
+    # The first few tokens define a latent recurrence. Subsequent tokens are
+    # deterministic functions of delayed context, so a causal LM can learn the
+    # task but random/untrained models remain near vocab-size perplexity.
+    active_vocab = min(16, vocab_size)
+    style = torch.randint(1, active_vocab, (num_sequences,), generator=g)
+    drift = torch.randint(1, active_vocab, (num_sequences,), generator=g)
+    seq = torch.empty((num_sequences, seq_len + 1), dtype=torch.long)
+    seq[:, 0] = style
+    seq[:, 1] = torch.randint(0, active_vocab, (num_sequences,), generator=g)
+    seq[:, 2] = (seq[:, 1] + drift) % active_vocab
+    seq[:, 3] = (seq[:, 2] + style) % active_vocab
     for t in range(4, seq_len + 1):
-        delayed = seq[:, t - 3]
-        farther = seq[:, t - 7] if t >= 7 else seq[:, 0]
-        local = base[:, t]
-        seq[:, t] = (local + 2 * delayed + farther + t + phase.squeeze(1)) % vocab_size
+        seq[:, t] = (seq[:, t - 1] + 2 * seq[:, t - 3] + drift + (t % 11)) % active_vocab
     return seq.long()
 
 
