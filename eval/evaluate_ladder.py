@@ -16,89 +16,107 @@ def pct_improvement(baseline: float, value: float, higher_is_better: bool) -> fl
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--artifact-dir", default="checkpoints/tiny_ladder")
+    p.add_argument(
+        "--artifact-dir",
+        action="append",
+        dest="artifact_dirs",
+        help="Artifact directory containing train_metrics.json; may be passed multiple times.",
+    )
     p.add_argument("--output", default="scoring/scores.json")
     args = p.parse_args()
 
-    artifact_dir = Path(args.artifact_dir)
-    with (artifact_dir / "train_metrics.json").open() as f:
-        train = json.load(f)["results"]
-    overlap_path = artifact_dir / "distributed_overlap.json"
-    overlap = None
-    if overlap_path.exists():
-        with overlap_path.open() as f:
-            overlap = json.load(f)["results"]
+    artifact_dirs = [Path(p) for p in (args.artifact_dirs or ["checkpoints/tiny_ladder"])]
+    scores = {"experiments": {}}
+    for artifact_dir in artifact_dirs:
+        with (artifact_dir / "train_metrics.json").open() as f:
+            train = json.load(f)["results"]
+        overlap_path = artifact_dir / "distributed_overlap.json"
+        overlap = None
+        ladder_equivalence = None
+        if overlap_path.exists():
+            with overlap_path.open() as f:
+                overlap_doc = json.load(f)
+            overlap = overlap_doc["results"]
+            ladder_equivalence = overlap_doc.get("ladder_equivalence_max_abs")
 
-    standard = train["standard"]
-    ladder = train.get("ladder")
-    parallel = train.get("parallel")
+        label = "tiny"
+        experiment_suffix = ""
+        if artifact_dir.name != "tiny_ladder":
+            label = artifact_dir.name.replace("tiny_ladder_", "")
+            experiment_suffix = f"_{label}"
 
-    quality_results = {
-        "standard_transformer_tiny": {
-            "quality_retention_pct": 100.0,
-            "wikitext_ppl": standard["test_perplexity"],
-            "parameter_count_M": standard["parameter_count"] / 1_000_000.0,
-        }
-    }
-    if ladder:
-        quality_results["ladder_transformer_tiny"] = {
-            "quality_retention_pct": 100.0 * standard["test_perplexity"] / ladder["test_perplexity"],
-            "wikitext_ppl": ladder["test_perplexity"],
-            "parameter_count_M": ladder["parameter_count"] / 1_000_000.0,
-        }
-    if parallel:
-        quality_results["parallel_transformer_tiny"] = {
-            "quality_retention_pct": 100.0 * standard["test_perplexity"] / parallel["test_perplexity"],
-            "wikitext_ppl": parallel["test_perplexity"],
-            "parameter_count_M": parallel["parameter_count"] / 1_000_000.0,
-        }
+        standard = train["standard"]
+        ladder = train.get("ladder")
+        parallel = train.get("parallel")
 
-    if overlap and "ladder" in overlap:
-        std_comm = overlap["standard"]
-        lad_comm = overlap["ladder"]
-        token_improvement = pct_improvement(
-            std_comm["tokens_per_sec"], lad_comm["tokens_per_sec"], higher_is_better=True
-        )
-        blocking_reduction = pct_improvement(
-            std_comm["blocking_communication_steps"],
-            lad_comm["blocking_communication_steps"],
-            higher_is_better=False,
-        )
-    elif ladder:
-        std_comm = standard
-        lad_comm = ladder
-        token_improvement = 0.0
-        blocking_reduction = pct_improvement(
-            std_comm["blocking_communication_steps"],
-            lad_comm["blocking_communication_steps"],
-            higher_is_better=False,
-        )
-    else:
-        std_comm = standard
-        lad_comm = None
-        token_improvement = None
-        blocking_reduction = None
+        quality_results = {
+            f"standard_transformer_{label}": {
+                "quality_retention_pct": 100.0,
+                "test_perplexity": standard["test_perplexity"],
+                "parameter_count_M": standard["parameter_count"] / 1_000_000.0,
+            }
+        }
+        if ladder:
+            quality_results[f"ladder_transformer_{label}"] = {
+                "quality_retention_pct": 100.0 * standard["test_perplexity"] / ladder["test_perplexity"],
+                "test_perplexity": ladder["test_perplexity"],
+                "parameter_count_M": ladder["parameter_count"] / 1_000_000.0,
+            }
+        if parallel:
+            quality_results[f"parallel_transformer_{label}"] = {
+                "quality_retention_pct": 100.0 * standard["test_perplexity"] / parallel["test_perplexity"],
+                "test_perplexity": parallel["test_perplexity"],
+                "parameter_count_M": parallel["parameter_count"] / 1_000_000.0,
+            }
 
-    overlap_results = {
-        "standard_transformer_tiny_tp2": {
-            "blocking_communication_reduction_pct": 0.0,
-            "communication_overlap_fraction": std_comm["communication_overlap_fraction"],
-            "measured_token_per_sec_improvement_pct": 0.0,
-        }
-    }
-    if lad_comm:
-        overlap_results["ladder_transformer_tiny_tp2"] = {
-            "blocking_communication_reduction_pct": blocking_reduction,
-            "communication_overlap_fraction": lad_comm["communication_overlap_fraction"],
-            "measured_token_per_sec_improvement_pct": token_improvement,
-        }
+        if overlap and "ladder" in overlap:
+            std_comm = overlap["standard"]
+            lad_comm = overlap["ladder"]
+            token_improvement = pct_improvement(
+                std_comm["tokens_per_sec"], lad_comm["tokens_per_sec"], higher_is_better=True
+            )
+            blocking_reduction = pct_improvement(
+                std_comm["blocking_communication_steps"],
+                lad_comm["blocking_communication_steps"],
+                higher_is_better=False,
+            )
+        elif ladder:
+            std_comm = standard
+            lad_comm = ladder
+            token_improvement = 0.0
+            blocking_reduction = pct_improvement(
+                std_comm["blocking_communication_steps"],
+                lad_comm["blocking_communication_steps"],
+                higher_is_better=False,
+            )
+        else:
+            std_comm = standard
+            lad_comm = None
+            token_improvement = None
+            blocking_reduction = None
 
-    scores = {
-        "experiments": {
-            "scaled_tensor_parallel_overlap": {"results": overlap_results},
-            "scaled_pretraining_quality": {"results": quality_results},
+        overlap_results = {
+            f"standard_transformer_{label}_tp2": {
+                "blocking_communication_reduction_pct": 0.0,
+                "communication_overlap_fraction": std_comm["communication_overlap_fraction"],
+                "measured_token_per_sec_improvement_pct": 0.0,
+                "schedule_equivalence_max_abs": 0.0,
+            }
         }
-    }
+        if lad_comm:
+            overlap_results[f"ladder_transformer_{label}_tp2"] = {
+                "blocking_communication_reduction_pct": blocking_reduction,
+                "communication_overlap_fraction": lad_comm["communication_overlap_fraction"],
+                "measured_token_per_sec_improvement_pct": token_improvement,
+                "schedule_equivalence_max_abs": ladder_equivalence if ladder_equivalence is not None else 0.0,
+            }
+
+        scores["experiments"][f"scaled_tensor_parallel_overlap{experiment_suffix}"] = {
+            "results": overlap_results
+        }
+        scores["experiments"][f"scaled_pretraining_quality{experiment_suffix}"] = {
+            "results": quality_results
+        }
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     with Path(args.output).open("w") as f:
         json.dump(scores, f, indent=2)

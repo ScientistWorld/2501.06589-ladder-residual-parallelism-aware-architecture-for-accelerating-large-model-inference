@@ -15,8 +15,8 @@
 # This file is read by the system for automated comparison.
 #
 # Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
+#   ./evaluate.sh                                                   # evaluate default artifacts
+#   ./evaluate.sh checkpoints/run_a checkpoints/run_b               # evaluate multiple artifact dirs
 #
 # Called from run.sh after training, or independently.
 
@@ -26,5 +26,12 @@ cd /home/user
 
 mkdir -p scoring
 
-ARTIFACT_DIR="${1:-checkpoints/tiny_ladder}"
-python eval/evaluate_ladder.py --artifact-dir "$ARTIFACT_DIR" --output scoring/scores.json
+if [ "$#" -eq 0 ]; then
+  python eval/evaluate_ladder.py --artifact-dir checkpoints/tiny_ladder --output scoring/scores.json
+else
+  args=()
+  for artifact_dir in "$@"; do
+    args+=(--artifact-dir "$artifact_dir")
+  done
+  python eval/evaluate_ladder.py "${args[@]}" --output scoring/scores.json
+fi

@@ -20,6 +20,7 @@ python method/train.py \
   --test-sequences "${TEST_SEQUENCES:-512}" \
   --batch-size "${BATCH_SIZE:-32}" \
   --lr "${LR:-0.001}" \
+  --seq-len "${SEQ_LEN:-128}" \
   --dim "${MODEL_DIM:-192}" \
   --layers "${MODEL_LAYERS:-6}" \
   --heads "${MODEL_HEADS:-6}"
@@ -30,9 +31,13 @@ PY
 then
   torchrun --standalone --nproc_per_node=2 method/distributed_overlap_benchmark.py \
     --output-dir "$ARTIFACT_DIR" \
+    --seq-len "${SEQ_LEN:-128}" \
     --dim "${MODEL_DIM:-192}" \
     --layers "${MODEL_LAYERS:-6}" \
     --heads "${MODEL_HEADS:-6}" \
-    --steps "${BENCH_STEPS:-20}"
+    --steps "${BENCH_STEPS:-20}" \
+    --check-equivalence
 fi
-bash scripts/evaluate.sh "$ARTIFACT_DIR"
+if [ "${SKIP_EVAL:-0}" != "1" ]; then
+  bash scripts/evaluate.sh "$ARTIFACT_DIR"
+fi

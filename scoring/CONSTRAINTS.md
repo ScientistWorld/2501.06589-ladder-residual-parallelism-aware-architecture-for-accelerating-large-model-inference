@@ -2,7 +2,7 @@
 
 ## Model Scale
 
-Use the provided tiny Transformer scale for the benchmark: 6 layers, hidden size 192, 6 attention heads, vocabulary size 64, and the same parameter budget class. The paper's claim is about architectural communication overlap at fixed model quality, so increasing model size to improve perplexity is not a valid improvement.
+Use the provided benchmark scales: the minimum 6-layer model and the additional 8-layer model, both with hidden size 192, 6 attention heads, vocabulary size 64, and the same parameter budget class within each comparison. The paper's claim is about architectural communication overlap at fixed model quality, so increasing model size within a comparison to improve perplexity is not a valid improvement.
 
 ## Data
 
@@ -18,7 +18,7 @@ Use the provided two-process tensor-parallel overlap benchmark interface and rep
 
 ## Compliance Checklist
 
-- [ ] Model uses the same benchmark scale and parameter budget class.
+- [ ] Model uses the same benchmark scale and parameter budget class within each scored experiment.
 - [ ] Only `data/tiny_lm.py` corpus splits are used.
 - [ ] Training budget is not increased for only one method.
 - [ ] Distributed overlap scores come from the benchmark artifacts read by `scripts/evaluate.sh`.

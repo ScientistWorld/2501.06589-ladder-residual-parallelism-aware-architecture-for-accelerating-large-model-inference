@@ -31,30 +31,39 @@ def standard_step(layers, x):
 
 
 def ladder_step(layers, x):
-    history = [x]
     current = x
     pending = []
     for layer in layers:
-        stale = history[-2] if len(history) >= 2 else history[-1]
-        attn, attn_work = _aar(layer.attn(layer.attn_norm(stale)))
-        if pending:
+        if len(pending) >= 2:
             prev, work = pending.pop(0)
             work.wait()
             current = current + prev
-            history.append(current)
+        attn, attn_work = _aar(layer.attn(layer.attn_norm(current)))
         pending.append((attn, attn_work))
 
-        stale = history[-2] if len(history) >= 2 else history[-1]
-        mlp, mlp_work = _aar(layer.mlp(layer.mlp_norm(stale)))
-        if pending:
+        if len(pending) >= 2:
             prev, work = pending.pop(0)
             work.wait()
             current = current + prev
-            history.append(current)
+        mlp, mlp_work = _aar(layer.mlp(layer.mlp_norm(current)))
         pending.append((mlp, mlp_work))
     for prev, work in pending:
         work.wait()
         current = current + prev
+    return current
+
+
+def ladder_step_direct(layers, x, allreduce_scale):
+    """Direct Ladder schedule used to sanity-check the async implementation."""
+
+    history = [x]
+    current = x
+    for layer in layers:
+        stale = history[-2] if len(history) >= 2 else history[-1]
+        current = current + allreduce_scale * layer.attn(layer.attn_norm(stale))
+        history.append(current)
+        stale = history[-2]
+        current = current + allreduce_scale * layer.mlp(layer.mlp_norm(stale))
         history.append(current)
     return current
 
@@ -83,6 +92,7 @@ def main():
     p.add_argument("--heads", type=int, default=6)
     p.add_argument("--warmup", type=int, default=5)
     p.add_argument("--steps", type=int, default=20)
+    p.add_argument("--check-equivalence", action="store_true")
     args = p.parse_args()
 
     dist.init_process_group("nccl" if torch.cuda.is_available() else "gloo")
@@ -97,6 +107,13 @@ def main():
     cfg = ModelConfig(vocab_size=64, seq_len=args.seq_len, dim=args.dim, n_layers=args.layers, n_heads=args.heads)
     layers = torch.nn.ModuleList([TransformerLayer(cfg) for _ in range(args.layers)]).to(device).eval()
     x = torch.randn(args.batch_size, args.seq_len, args.dim, device=device)
+    equivalence = None
+    if args.check_equivalence:
+        with torch.no_grad():
+            async_y = ladder_step(layers, x.clone())
+            direct_y = ladder_step_direct(layers, x.clone(), float(dist.get_world_size()))
+            equivalence = float((async_y - direct_y).abs().max().item())
+        dist.barrier()
     results = {
         "standard": run_variant("standard", layers, x, args.warmup, args.steps),
         "ladder": run_variant("ladder", layers, x, args.warmup, args.steps),
@@ -106,7 +123,15 @@ def main():
     if rank == 0:
         Path(args.output_dir).mkdir(parents=True, exist_ok=True)
         with (Path(args.output_dir) / "distributed_overlap.json").open("w") as f:
-            json.dump({"world_size": dist.get_world_size(), "results": results}, f, indent=2)
+            json.dump(
+                {
+                    "world_size": dist.get_world_size(),
+                    "ladder_equivalence_max_abs": equivalence,
+                    "results": results,
+                },
+                f,
+                indent=2,
+            )
     dist.destroy_process_group()
 
 

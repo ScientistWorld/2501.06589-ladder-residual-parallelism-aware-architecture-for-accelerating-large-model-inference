@@ -18,4 +18,20 @@ set -e
 
 cd /home/user
 
-bash scripts/method.sh checkpoints/tiny_ladder
+SKIP_EVAL=1 bash scripts/method.sh checkpoints/tiny_ladder
+
+EPOCHS="${EPOCHS_EXTRA:-6}" \
+TRAIN_SEQUENCES="${TRAIN_SEQUENCES_EXTRA:-4096}" \
+VAL_SEQUENCES="${VAL_SEQUENCES_EXTRA:-512}" \
+TEST_SEQUENCES="${TEST_SEQUENCES_EXTRA:-512}" \
+BATCH_SIZE="${BATCH_SIZE_EXTRA:-32}" \
+LR="${LR_EXTRA:-0.001}" \
+SEQ_LEN="${SEQ_LEN_EXTRA:-128}" \
+MODEL_DIM="${MODEL_DIM_EXTRA:-192}" \
+MODEL_LAYERS="${MODEL_LAYERS_EXTRA:-8}" \
+MODEL_HEADS="${MODEL_HEADS_EXTRA:-6}" \
+BENCH_STEPS="${BENCH_STEPS_EXTRA:-20}" \
+SKIP_EVAL=1 \
+  bash scripts/method.sh checkpoints/tiny_ladder_deep
+
+bash scripts/evaluate.sh checkpoints/tiny_ladder checkpoints/tiny_ladder_deep

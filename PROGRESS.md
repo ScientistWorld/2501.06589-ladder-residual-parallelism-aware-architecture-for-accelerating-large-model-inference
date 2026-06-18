@@ -6,6 +6,8 @@
 - Paper analysis and briefing are filled in.
 - `method/ladder_transformer.py` implements standard residual, parallel attention/MLP, and Ladder residual variants.
 - `method/distributed_overlap_benchmark.py` uses real `torch.distributed.all_reduce(async_op=True)` handles for the Ladder communication-overlap path.
+- Fixed the async distributed Ladder benchmark schedule on 2026-06-18 so it matches the trained stale-input forward pass: before computing module k, it waits/adds module k-2, then launches the next async all-reduce.
+- Added an async-vs-direct Ladder equivalence check to `method/distributed_overlap_benchmark.py`; future scored overlap artifacts include `schedule_equivalence_max_abs`.
 - `eval/evaluate_ladder.py` reads method artifacts and writes `scoring/scores.json` without importing from `method/`.
 - `python validate.py --reference-only` passes after staging the new modules.
 - Continuation audit found no completed job artifacts. The code is a real scaled implementation of Ladder Residual, but the previous evaluator emitted non-reference method keys; this has been fixed.
@@ -14,6 +16,7 @@
 - Job `15db70b8-a0d` completed with exit code 0 after the corpus fix and reproduced the scaled core claim.
 - `python validate.py --compare` and `python validate.py --post-reproducer` both pass on the generated artifacts.
 - Fixed `eval/evaluate_ladder.py` so `scripts/baseline.sh` can evaluate baseline-only artifacts instead of failing when no Ladder artifact is present.
+- Prepared a `core_claim_plus` expansion that repeats the overlap and quality-retention experiments with an 8-layer model.
 
 ## Results
 
@@ -21,6 +24,7 @@
 - Communication critical-path reduction matches the Ladder schedule in the scored 2-GPU benchmark: blocking steps drop from 12 to 2, an 83.33% reduction with 0.833 overlap fraction.
 - Scaled from-scratch language modeling quality is retained: standard PPL 1.077, parallel PPL 1.080, Ladder PPL 1.071. Relative to the standard model, Ladder quality retention is 100.58%.
 - The measured tiny wall-clock benchmark remains noisy and showed -11.58% token/sec improvement on the last run. This is retained in `scores.json` as context, but it is not the primary score because the gym uses hardware-independent communication-path metrics as required.
+- The next submitted job will regenerate scores after the async schedule fix and add the 8-layer setting. Do not claim `core_claim_plus` until that job completes successfully.
 
 ## Remaining
 
@@ -35,6 +39,7 @@
 - Fixed `eval/evaluate_ladder.py` to write method names and metrics known to `scoring/reference.json`, so `validate.py --compare` can run after artifacts are generated.
 - Fixed the corpus generator after finding the original generator injected fresh random information at every timestep, making the task close to impossible for a causal LM.
 - PyTorch reported a missing NumPy warning during the job, but the reproduction does not depend on NumPy and completed successfully.
+- `README.md` and `manifest.json` appear as busy character devices in the working tree. They could not be repaired from the agent environment, so commits should avoid those paths.
 
 ## Deviations from Paper
 
