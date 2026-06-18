@@ -2,6 +2,7 @@
 
 ## What Works
 
+- Continuation audit on 2026-06-18 confirmed that the implementation is the actual Ladder Residual stale-input algorithm rather than a surrogate, and that evaluation reads artifacts without importing `method/`.
 - Paper analysis and briefing are filled in.
 - `method/ladder_transformer.py` implements standard residual, parallel attention/MLP, and Ladder residual variants.
 - `method/distributed_overlap_benchmark.py` uses real `torch.distributed.all_reduce(async_op=True)` handles for the Ladder communication-overlap path.
@@ -12,6 +13,7 @@
 - `scores.json` is generated from artifacts and validates against the scaled benchmark reference.
 - Job `15db70b8-a0d` completed with exit code 0 after the corpus fix and reproduced the scaled core claim.
 - `python validate.py --compare` and `python validate.py --post-reproducer` both pass on the generated artifacts.
+- Fixed `eval/evaluate_ladder.py` so `scripts/baseline.sh` can evaluate baseline-only artifacts instead of failing when no Ladder artifact is present.
 
 ## Results
 
@@ -27,6 +29,7 @@
 
 ## Issues
 
+- Continuation audit found and fixed a baseline-script compatibility issue: `scripts/baseline.sh` generated only standard/parallel artifacts while the evaluator previously required Ladder results.
 - The login node does not have PyTorch installed, so only syntax-level validation was possible locally. PyTorch is installed through `environment/setup.sh` for the scheduled job.
 - Fixed a container/script mismatch where the CUDA base image installed `python3` but scripts invoked `python`.
 - Fixed `eval/evaluate_ladder.py` to write method names and metrics known to `scoring/reference.json`, so `validate.py --compare` can run after artifacts are generated.

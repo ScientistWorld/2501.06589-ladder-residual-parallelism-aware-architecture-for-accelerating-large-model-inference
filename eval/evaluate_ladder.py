@@ -30,7 +30,7 @@ def main():
             overlap = json.load(f)["results"]
 
     standard = train["standard"]
-    ladder = train["ladder"]
+    ladder = train.get("ladder")
     parallel = train.get("parallel")
 
     quality_results = {
@@ -38,13 +38,14 @@ def main():
             "quality_retention_pct": 100.0,
             "wikitext_ppl": standard["test_perplexity"],
             "parameter_count_M": standard["parameter_count"] / 1_000_000.0,
-        },
-        "ladder_transformer_tiny": {
+        }
+    }
+    if ladder:
+        quality_results["ladder_transformer_tiny"] = {
             "quality_retention_pct": 100.0 * standard["test_perplexity"] / ladder["test_perplexity"],
             "wikitext_ppl": ladder["test_perplexity"],
             "parameter_count_M": ladder["parameter_count"] / 1_000_000.0,
-        },
-    }
+        }
     if parallel:
         quality_results["parallel_transformer_tiny"] = {
             "quality_retention_pct": 100.0 * standard["test_perplexity"] / parallel["test_perplexity"],
@@ -52,7 +53,7 @@ def main():
             "parameter_count_M": parallel["parameter_count"] / 1_000_000.0,
         }
 
-    if overlap:
+    if overlap and "ladder" in overlap:
         std_comm = overlap["standard"]
         lad_comm = overlap["ladder"]
         token_improvement = pct_improvement(
@@ -63,7 +64,7 @@ def main():
             lad_comm["blocking_communication_steps"],
             higher_is_better=False,
         )
-    else:
+    elif ladder:
         std_comm = standard
         lad_comm = ladder
         token_improvement = 0.0
@@ -72,23 +73,29 @@ def main():
             lad_comm["blocking_communication_steps"],
             higher_is_better=False,
         )
+    else:
+        std_comm = standard
+        lad_comm = None
+        token_improvement = None
+        blocking_reduction = None
+
+    overlap_results = {
+        "standard_transformer_tiny_tp2": {
+            "blocking_communication_reduction_pct": 0.0,
+            "communication_overlap_fraction": std_comm["communication_overlap_fraction"],
+            "measured_token_per_sec_improvement_pct": 0.0,
+        }
+    }
+    if lad_comm:
+        overlap_results["ladder_transformer_tiny_tp2"] = {
+            "blocking_communication_reduction_pct": blocking_reduction,
+            "communication_overlap_fraction": lad_comm["communication_overlap_fraction"],
+            "measured_token_per_sec_improvement_pct": token_improvement,
+        }
 
     scores = {
         "experiments": {
-            "scaled_tensor_parallel_overlap": {
-                "results": {
-                    "standard_transformer_tiny_tp2": {
-                        "blocking_communication_reduction_pct": 0.0,
-                        "communication_overlap_fraction": std_comm["communication_overlap_fraction"],
-                        "measured_token_per_sec_improvement_pct": 0.0,
-                    },
-                    "ladder_transformer_tiny_tp2": {
-                        "blocking_communication_reduction_pct": blocking_reduction,
-                        "communication_overlap_fraction": lad_comm["communication_overlap_fraction"],
-                        "measured_token_per_sec_improvement_pct": token_improvement,
-                    },
-                }
-            },
+            "scaled_tensor_parallel_overlap": {"results": overlap_results},
             "scaled_pretraining_quality": {"results": quality_results},
         }
     }
