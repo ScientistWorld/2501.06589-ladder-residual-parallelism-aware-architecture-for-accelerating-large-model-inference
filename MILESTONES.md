@@ -23,4 +23,4 @@
 - `python validate.py --compare` and `python validate.py --post-reproducer` passed on the generated four-experiment score file.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: the reusable gym now covers the central claim plus an additional depth setting. Higher milestones would require substantially broader paper-scale H100 TP8 wall-clock experiments, more model scales, or real-corpus pretraining.
+- Completed at milestone `core_claim_plus`.
