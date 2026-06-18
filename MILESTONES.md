@@ -26,4 +26,4 @@
 - `python validate.py --compare` and `python validate.py --post-reproducer` both pass. The tiny measured wall-clock throughput remained noisy and is documented as diagnostic only, not the scored primary metric.
 
 ## Stop Justification
-- Reached `core_claim` with a runnable scaled implementation of the paper's stale-residual schedule, real async all-reduce benchmark artifacts, generated scores, and packaged evaluation environment.
+- Completed at milestone `core_claim`.

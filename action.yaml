@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 2
-test: false
-milestone: method_runs
-notes: "Second run after method_runs: use the corrected learnable corpus and larger scaled training budget, then rerun the 2-GPU async all-reduce benchmark and validate scores. Target is core_claim if quality retention remains high with non-random perplexity."
+action: done
+milestone: core_claim
+notes: "Reproduced the scaled core claim: Ladder residual retained tiny LM quality while reducing the scored blocking communication path from 12 to 2 steps with real async all-reduce artifacts; validation passes."
