@@ -22,5 +22,10 @@
 - Reproduced the core overlap and quality-retention claim on both the 6-layer tiny setting and an additional 8-layer setting.
 - `python validate.py --compare` and `python validate.py --post-reproducer` passed on the generated four-experiment score file.
 
+### [2026-06-18 20:20] - core_claim_plus
+- Hardened the evaluator so missing distributed overlap artifacts are penalized instead of receiving a zero equivalence error.
+- Added raw perplexity to quality scoring and clarified all communication-preservation and training-budget constraints.
+- `python validate.py --compare`, `python validate.py --post-reproducer`, and `python validate.py --post-design` pass.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

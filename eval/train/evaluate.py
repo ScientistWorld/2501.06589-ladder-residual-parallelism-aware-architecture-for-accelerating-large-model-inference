@@ -32,9 +32,12 @@ def discover_artifact_dirs() -> list[Path]:
 
 
 def artifact_label(artifact_dir: Path) -> tuple[str, str]:
-    if artifact_dir.name == "tiny_ladder":
+    name = artifact_dir.name
+    if name.endswith("_baseline"):
+        name = name[: -len("_baseline")]
+    if name == "tiny_ladder":
         return "tiny", ""
-    label = artifact_dir.name.replace("tiny_ladder_", "")
+    label = name.replace("tiny_ladder_", "")
     return label, f"_{label}"
 
 
@@ -52,6 +55,7 @@ def score_artifact(artifact_dir: Path) -> dict[str, dict]:
     quality_results = {
         f"standard_transformer_{label}": {
             "quality_retention_pct": 100.0,
+            "perplexity": standard_val_ppl,
             "parameter_count_M": standard["parameter_count"] / 1_000_000.0,
             "training_step_count_K": standard["train_steps"] / 1_000.0,
         }
@@ -61,6 +65,7 @@ def score_artifact(artifact_dir: Path) -> dict[str, dict]:
             "quality_retention_pct": 100.0
             * standard_val_ppl
             / perplexity_from_nll(ladder["best_val_nll"]),
+            "perplexity": perplexity_from_nll(ladder["best_val_nll"]),
             "parameter_count_M": ladder["parameter_count"] / 1_000_000.0,
             "training_step_count_K": ladder["train_steps"] / 1_000.0,
         }
@@ -69,6 +74,7 @@ def score_artifact(artifact_dir: Path) -> dict[str, dict]:
             "quality_retention_pct": 100.0
             * standard_val_ppl
             / perplexity_from_nll(parallel["best_val_nll"]),
+            "perplexity": perplexity_from_nll(parallel["best_val_nll"]),
             "parameter_count_M": parallel["parameter_count"] / 1_000_000.0,
             "training_step_count_K": parallel["train_steps"] / 1_000.0,
         }

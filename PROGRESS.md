@@ -16,6 +16,8 @@
 - Job `15db70b8-a0d` completed with exit code 0 after the corpus fix and reproduced the scaled core claim.
 - `python validate.py --compare` and `python validate.py --post-reproducer` both pass on the generated artifacts.
 - Fixed `eval/evaluate_ladder.py` so `scripts/baseline.sh` can evaluate baseline-only artifacts instead of failing when no Ladder artifact is present.
+- Fixed the default evaluator so missing distributed-overlap artifacts receive a large schedule-equivalence penalty instead of a free zero-error score.
+- Added raw perplexity to quality scores and tightened target docs to name all communication-preservation and training-budget constraints.
 - Job `ed6f7cd4-5d3` completed with exit code 0, repeating the overlap and quality-retention experiments with an 8-layer model.
 - The four-experiment score file validates and covers both the minimum scaled claim and the additional depth setting.
 
@@ -48,4 +50,5 @@
 
 - The paper trains 1.2B and 3.5B models on 100B FineWeb-edu tokens; this reproduction uses a much smaller Llama-like Transformer and deterministic procedural token data to fit the available budget.
 - The paper benchmarks 8-way or larger tensor parallelism on H100 systems; this reproduction targets a 2-GPU scheduled benchmark with real async all-reduces and also reports a machine-independent critical-path communication metric because wall-clock speed is hardware dependent.
+- The distributed benchmark reproduces Ladder Residual's async all-reduce ordering and stale-input computation, but it does not shard the Transformer matmuls across ranks the way a production tensor-parallel engine would.
 - The scoring reference now focuses on scaled runnable experiments. Paper-reported values remain documented in the briefing, while `scores.json` measures artifacts that this workspace can reproduce within budget.

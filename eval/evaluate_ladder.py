@@ -5,6 +5,8 @@ import json
 import math
 from pathlib import Path
 
+MISSING_EQUIVALENCE_PENALTY = 1_000_000.0
+
 
 def pct_improvement(baseline: float, value: float, higher_is_better: bool) -> float:
     if baseline == 0:
@@ -45,10 +47,13 @@ def main():
             overlap = overlap_doc["results"]
             ladder_equivalence = overlap_doc.get("ladder_equivalence_max_abs")
 
+        name = artifact_dir.name
+        if name.endswith("_baseline"):
+            name = name[: -len("_baseline")]
         label = "tiny"
         experiment_suffix = ""
-        if artifact_dir.name != "tiny_ladder":
-            label = artifact_dir.name.replace("tiny_ladder_", "")
+        if name != "tiny_ladder":
+            label = name.replace("tiny_ladder_", "")
             experiment_suffix = f"_{label}"
 
         standard = train["standard"]
@@ -58,6 +63,7 @@ def main():
         quality_results = {
             f"standard_transformer_{label}": {
                 "quality_retention_pct": 100.0,
+                "perplexity": standard["test_perplexity"],
                 "parameter_count_M": standard["parameter_count"] / 1_000_000.0,
                 "training_step_count_K": standard["train_steps"] / 1_000.0,
             }
@@ -65,12 +71,14 @@ def main():
         if ladder:
             quality_results[f"ladder_transformer_{label}"] = {
                 "quality_retention_pct": 100.0 * standard["test_perplexity"] / ladder["test_perplexity"],
+                "perplexity": ladder["test_perplexity"],
                 "parameter_count_M": ladder["parameter_count"] / 1_000_000.0,
                 "training_step_count_K": ladder["train_steps"] / 1_000.0,
             }
         if parallel:
             quality_results[f"parallel_transformer_{label}"] = {
                 "quality_retention_pct": 100.0 * standard["test_perplexity"] / parallel["test_perplexity"],
+                "perplexity": parallel["test_perplexity"],
                 "parameter_count_M": parallel["parameter_count"] / 1_000_000.0,
                 "training_step_count_K": parallel["train_steps"] / 1_000.0,
             }
@@ -105,13 +113,18 @@ def main():
             }
         }
         if lad_comm:
+            schedule_equivalence = (
+                ladder_equivalence
+                if overlap and "ladder" in overlap and ladder_equivalence is not None
+                else MISSING_EQUIVALENCE_PENALTY
+            )
             overlap_results[f"ladder_transformer_{label}_tp2"] = {
                 "blocking_communication_reduction_pct": blocking_reduction,
                 "communication_overlap_fraction": lad_comm["communication_overlap_fraction"],
                 "allreduce_count_preservation_pct": allreduce_preservation_pct(
                     std_comm["allreduce_count"], lad_comm["allreduce_count"]
                 ),
-                "schedule_equivalence_max_abs": ladder_equivalence if ladder_equivalence is not None else 0.0,
+                "schedule_equivalence_max_abs": schedule_equivalence,
             }
 
         scores["experiments"][f"scaled_tensor_parallel_overlap{experiment_suffix}"] = {
