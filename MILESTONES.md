@@ -20,4 +20,4 @@
 - The distributed overlap benchmark uses real `torch.distributed.all_reduce(async_op=True)` handles for the Ladder schedule.
 
 ## Stop Justification
-- Completed at milestone `core_claim`. Higher milestones would require broader scale coverage beyond the current successful scaled reproduction.
+- Completed at milestone `core_claim`.
