@@ -1,3 +1,3 @@
 action: done
 milestone: core_claim_plus
-notes: "Final verification passed at core_claim_plus after fixing evaluator schema, method-safe docs, and tracked job artifacts."
+notes: "Validated Ladder Residual scaled reproduction at core_claim_plus; final hardening added missing-overlap penalties, raw perplexity scoring, and clearer constraints."
