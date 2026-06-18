@@ -21,7 +21,7 @@ The paper targets communication bottlenecks in tensor-parallel large-language-mo
 
 ## Research Question
 
-Can a residual language-model architecture reduce tensor-parallel inference communication exposure while preserving language-model quality relative to a same-size Transformer trained under the same data and optimization budget?
+Can an autoregressive language-model system reduce tensor-parallel inference communication exposure while preserving language-model quality relative to a same-size reference model trained under the same data and optimization budget?
 
 ## Why It Matters
 
@@ -29,7 +29,7 @@ Large model inference often needs multiple GPUs for one request. Communication b
 
 ## Success Criteria
 
-A successful system improves tensor-parallel communication efficiency and keeps held-out language-model perplexity close to a same-size standard Transformer baseline. It should be evaluated under a fixed model scale, data generator, token budget, and distributed inference setup.
+A successful system improves tensor-parallel communication efficiency and keeps held-out language-model perplexity close to a same-size reference baseline. It should be evaluated under a fixed model scale, data generator, token budget, and distributed inference setup.
 
 ---
 
@@ -61,11 +61,11 @@ The primary claim is that Ladder Residual improves tensor-parallel inference thr
 
 ## Baselines and Targets
 
-The main baseline is a same-size standard residual Transformer trained from scratch on the same token sequences. A secondary baseline is a parallel attention/MLP Transformer variant from the paper's comparisons. Paper-level targets are recorded in `scoring/reference.json`; reproduced scores are generated from the scaled benchmark artifacts.
+The main baseline is a same-size reference language model trained from scratch on the same token sequences. A secondary baseline is included for comparison in the released artifacts. Paper-level context and scaled target values are recorded in `scoring/reference.json`; reproduced scores are generated from the benchmark artifacts.
 
 ## Evaluation Protocol
 
-Run `scripts/reproduce.sh` to train all model variants from scratch on the deterministic corpus and run the distributed overlap benchmark when at least two GPUs are available. Then run `scripts/evaluate.sh`, which reads method artifacts from `checkpoints/tiny_ladder/` and writes `scoring/scores.json`. Evaluation code must not import from `method/`.
+Run `scripts/reproduce.sh` to train the compared systems from scratch on the deterministic corpus and run the distributed overlap benchmark when at least two GPUs are available. Then run `scripts/evaluate.sh`, which reads submitted artifacts from checkpoint directories and writes `scoring/scores.json`. Evaluation code must not import from `method/`.
 
 ---
 
@@ -273,6 +273,33 @@ Run `scripts/reproduce.sh` to train all model variants from scratch on the deter
 - **Milestone**: `core_claim_plus` | **Status**: done
 - **Working time**: 1m | **GPU**: 0.0h
 - **Jobs**: 5 total (4 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-18 19:10] - method_runs
+- Implemented the Ladder Residual stale-input Transformer variant and standard/parallel baselines.
+- Completed a scheduled job that trained the scaled variants and wrote evaluation artifacts.
+
+### [2026-06-18 19:20] - core_claim
+- Completed a two-GPU scheduled job with real async `torch.distributed.all_reduce` calls.
+- Scored both sides of the central claim: reduced blocking tensor-parallel communication and retained language-model quality versus a same-size standard Transformer.
+- `python validate.py --compare` and `python validate.py --post-reproducer` passed on generated artifacts.
+
+### [2026-06-18 19:31] - core_claim
+- Fixed the distributed async Ladder benchmark schedule so it drains the two-module-old residual update before computing the next module, matching the trained Ladder forward pass.
+- Added an async-vs-direct Ladder equivalence check and prepared an additional 8-layer setting for a `core_claim_plus` job.
+
+### [2026-06-18 20:06] - core_claim_plus
+- Job `ed6f7cd4-5d3` completed successfully on two GPUs with the fixed async Ladder schedule.
+- Reproduced the core overlap and quality-retention claim on both the 6-layer tiny setting and an additional 8-layer setting.
+- `python validate.py --compare` and `python validate.py --post-reproducer` passed on the generated four-experiment score file.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 5m | **GPU**: 0.0h
 
 <details>
 <summary>Progress Log</summary>
