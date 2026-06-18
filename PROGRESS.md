@@ -16,20 +16,22 @@
 - Job `15db70b8-a0d` completed with exit code 0 after the corpus fix and reproduced the scaled core claim.
 - `python validate.py --compare` and `python validate.py --post-reproducer` both pass on the generated artifacts.
 - Fixed `eval/evaluate_ladder.py` so `scripts/baseline.sh` can evaluate baseline-only artifacts instead of failing when no Ladder artifact is present.
-- Prepared a `core_claim_plus` expansion that repeats the overlap and quality-retention experiments with an 8-layer model.
+- Job `ed6f7cd4-5d3` completed with exit code 0, repeating the overlap and quality-retention experiments with an 8-layer model.
+- The four-experiment score file validates and covers both the minimum scaled claim and the additional depth setting.
 
 ## Results
 
-- Current milestone: `core_claim`.
+- Current milestone: `core_claim_plus`.
 - Communication critical-path reduction matches the Ladder schedule in the scored 2-GPU benchmark: blocking steps drop from 12 to 2, an 83.33% reduction with 0.833 overlap fraction.
-- Scaled from-scratch language modeling quality is retained: standard procedural-corpus PPL 1.077, parallel PPL 1.080, Ladder PPL 1.071. Relative to the standard model, Ladder quality retention is 100.58%.
+- Scaled from-scratch language modeling quality is retained in the 6-layer setting: standard procedural-corpus PPL 1.078, parallel PPL 1.073, Ladder PPL 1.071. Relative to the standard model, Ladder quality retention is 100.68%.
+- The 8-layer setting broadens the claim: blocking steps drop from 16 to 2, an 87.50% reduction with 0.875 overlap fraction, and async-vs-direct Ladder equivalence remains 0.0 max absolute error.
+- 8-layer quality is also retained: standard procedural-corpus PPL 1.134, parallel PPL 1.159, Ladder PPL 1.095. Relative to the standard model, Ladder quality retention is 103.58%, while the parallel baseline is 97.87%.
 - `scores.json` uses quality-retention ratios rather than raw procedural-corpus perplexity, so the scored quality metric stays comparable to the paper's reported standard-normalized quality retention.
-- The measured tiny wall-clock benchmark remains noisy and showed -11.58% token/sec improvement on the last run. This is retained in `scores.json` as context, but it is not the primary score because the gym uses hardware-independent communication-path metrics as required.
-- The next submitted job will regenerate scores after the async schedule fix and add the 8-layer setting. Do not claim `core_claim_plus` until that job completes successfully.
+- The measured tiny wall-clock benchmark remains noisy and showed -10.73% token/sec improvement in the 6-layer run and -6.22% in the 8-layer run. These are retained in `scores.json` as context, but they are not the primary score because the gym uses hardware-independent communication-path metrics as required.
 
 ## Remaining
 
-- Higher milestones would require broadening the reproduction to additional model scales, tensor-parallel degrees, or real language corpora.
+- Higher milestones would require broadening the reproduction to additional model scales, tensor-parallel degrees, P2P-disabled settings, adaptation experiments, or real language corpora.
 - The paper's full H100 / 8-way tensor-parallel wall-clock results are not reproduced in this scaled gym.
 
 ## Issues

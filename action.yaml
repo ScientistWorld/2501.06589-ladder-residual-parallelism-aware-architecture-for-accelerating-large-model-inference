@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 2
-test: true
-milestone: core_claim
-notes: "Audit passed after fixing quality scoring. Run fixed async Ladder benchmark with equivalence check and the 8-layer core_claim_plus setting."
+action: done
+milestone: core_claim_plus
+notes: "Reproduced the core Ladder Residual claim and an additional 8-layer setting; final validation and post-reproducer checks pass."
