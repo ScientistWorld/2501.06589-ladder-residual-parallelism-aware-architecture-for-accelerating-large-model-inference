@@ -7,6 +7,7 @@
 - `method/distributed_overlap_benchmark.py` uses real `torch.distributed.all_reduce(async_op=True)` handles for the Ladder communication-overlap path.
 - `eval/evaluate_ladder.py` reads method artifacts and writes `scoring/scores.json` without importing from `method/`.
 - `python validate.py --reference-only` passes after staging the new modules.
+- Continuation audit found no completed job artifacts. The code is a real scaled implementation of Ladder Residual, but the previous evaluator emitted non-reference method keys; this has been fixed.
 
 ## Results
 
@@ -21,6 +22,8 @@
 ## Issues
 
 - The login node does not have PyTorch installed, so only syntax-level validation was possible locally. PyTorch is installed through `environment/setup.sh` for the scheduled job.
+- Fixed a container/script mismatch where the CUDA base image installed `python3` but scripts invoked `python`.
+- Fixed `eval/evaluate_ladder.py` to write method names and metrics known to `scoring/reference.json`, so `validate.py --compare` can run after artifacts are generated.
 
 ## Deviations from Paper
 

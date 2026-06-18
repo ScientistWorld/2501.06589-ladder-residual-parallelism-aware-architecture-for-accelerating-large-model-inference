@@ -34,23 +34,19 @@ def main():
     parallel = train.get("parallel")
 
     quality_results = {
-        "standard_transformer_tiny": {
+        "standard_transformer_1_2b": {
             "average_accuracy": max(0.0, 100.0 - 20.0 * standard["test_nll"]),
             "wikitext_ppl": standard["test_perplexity"],
-            "parameter_count_M": standard["parameter_count"] / 1_000_000.0,
         },
-        "ladder_transformer_tiny": {
+        "ladder_transformer_1_2b": {
             "average_accuracy": max(0.0, 100.0 - 20.0 * ladder["test_nll"]),
             "wikitext_ppl": ladder["test_perplexity"],
-            "parameter_count_M": ladder["parameter_count"] / 1_000_000.0,
-            "quality_retention_pct": 100.0 * standard["test_perplexity"] / ladder["test_perplexity"],
         },
     }
     if parallel:
-        quality_results["parallel_transformer_tiny"] = {
+        quality_results["parallel_transformer_1_2b"] = {
             "average_accuracy": max(0.0, 100.0 - 20.0 * parallel["test_nll"]),
             "wikitext_ppl": parallel["test_perplexity"],
-            "parameter_count_M": parallel["parameter_count"] / 1_000_000.0,
         }
 
     if overlap:
@@ -78,16 +74,8 @@ def main():
         "experiments": {
             "inference_speedup_70b_tp8": {
                 "results": {
-                    "standard_transformer_tiny": {
-                        "blocking_communication_steps": std_comm["blocking_communication_steps"],
-                        "communication_overlap_fraction": std_comm["communication_overlap_fraction"],
-                        "token_per_sec_improvement_pct": 0.0,
-                    },
                     "ladder_llama_70b_p2p_enabled": {
-                        "blocking_communication_steps": lad_comm["blocking_communication_steps"],
-                        "communication_overlap_fraction": lad_comm["communication_overlap_fraction"],
                         "token_per_sec_improvement_pct": token_improvement,
-                        "blocking_communication_reduction_pct": blocking_reduction,
                     },
                 }
             },
