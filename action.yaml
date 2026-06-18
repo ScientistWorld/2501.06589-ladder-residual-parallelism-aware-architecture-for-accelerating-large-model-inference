@@ -2,4 +2,5 @@
 action: done
 gpus: 0
 test: false
+milestone: core_claim_plus
 notes: "Artifact-rescoring split: train uses visible validation/static communication metrics, test uses held-out test perplexity and launch-overhead communication cost; 34 train metrics, 34 test metrics; primary gaps are overlap 83.33->66.67 and 87.50->70.00, quality within -0.01/+1.12/+/-2.91 pct points; no nulls, post-design validation passes."
