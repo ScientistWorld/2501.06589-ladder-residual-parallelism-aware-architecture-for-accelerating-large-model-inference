@@ -22,7 +22,8 @@
 
 - Current milestone: `core_claim`.
 - Communication critical-path reduction matches the Ladder schedule in the scored 2-GPU benchmark: blocking steps drop from 12 to 2, an 83.33% reduction with 0.833 overlap fraction.
-- Scaled from-scratch language modeling quality is retained: standard PPL 1.077, parallel PPL 1.080, Ladder PPL 1.071. Relative to the standard model, Ladder quality retention is 100.58%.
+- Scaled from-scratch language modeling quality is retained: standard procedural-corpus PPL 1.077, parallel PPL 1.080, Ladder PPL 1.071. Relative to the standard model, Ladder quality retention is 100.58%.
+- `scores.json` uses quality-retention ratios rather than raw procedural-corpus perplexity, so the scored quality metric stays comparable to the paper's reported standard-normalized quality retention.
 - The measured tiny wall-clock benchmark remains noisy and showed -11.58% token/sec improvement on the last run. This is retained in `scores.json` as context, but it is not the primary score because the gym uses hardware-independent communication-path metrics as required.
 - The next submitted job will regenerate scores after the async schedule fix and add the 8-layer setting. Do not claim `core_claim_plus` until that job completes successfully.
 

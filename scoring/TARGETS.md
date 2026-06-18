@@ -13,7 +13,7 @@ Tests whether a candidate reduces tensor-parallel communication exposure under t
 Tests whether the architecture keeps next-token modeling quality close to a same-size standard Transformer trained from scratch under the same scaled budget.
 
 - **Metric**: `quality_retention_pct` (higher is better)
-- **Constraint metrics**: `test_perplexity` should stay low, and `parameter_count_M` prevents trivial quality gains from scaling the model.
+- **Constraint metrics**: `quality_retention_pct` captures the no-quality-regression requirement relative to the same-setting standard Transformer, and `parameter_count_M` prevents trivial quality gains from scaling the model.
 - **How to run**: `bash scripts/reproduce.sh`, then `bash scripts/evaluate.sh checkpoints/tiny_ladder`.
 
 ## Additional Setting: deep variants

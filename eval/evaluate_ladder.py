@@ -52,20 +52,17 @@ def main():
         quality_results = {
             f"standard_transformer_{label}": {
                 "quality_retention_pct": 100.0,
-                "test_perplexity": standard["test_perplexity"],
                 "parameter_count_M": standard["parameter_count"] / 1_000_000.0,
             }
         }
         if ladder:
             quality_results[f"ladder_transformer_{label}"] = {
                 "quality_retention_pct": 100.0 * standard["test_perplexity"] / ladder["test_perplexity"],
-                "test_perplexity": ladder["test_perplexity"],
                 "parameter_count_M": ladder["parameter_count"] / 1_000_000.0,
             }
         if parallel:
             quality_results[f"parallel_transformer_{label}"] = {
                 "quality_retention_pct": 100.0 * standard["test_perplexity"] / parallel["test_perplexity"],
-                "test_perplexity": parallel["test_perplexity"],
                 "parameter_count_M": parallel["parameter_count"] / 1_000_000.0,
             }
 

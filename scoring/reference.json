@@ -48,10 +48,6 @@
           "higher_is_better": true,
           "coefficient": 1.0
         },
-        "test_perplexity": {
-          "higher_is_better": false,
-          "coefficient": -0.5
-        },
         "parameter_count_M": {
           "higher_is_better": false,
           "coefficient": -0.2
@@ -61,19 +57,16 @@
         "standard_transformer_tiny": {
           "type": "baseline",
           "quality_retention_pct": 100.0,
-          "test_perplexity": 18.54,
           "parameter_count_M": 3.590592
         },
         "parallel_transformer_tiny": {
           "type": "baseline",
-          "quality_retention_pct": 97.0,
-          "test_perplexity": 18.95,
+          "quality_retention_pct": 97.8364116095,
           "parameter_count_M": 3.590592
         },
         "ladder_transformer_tiny": {
           "type": "proposed",
-          "quality_retention_pct": 100.0,
-          "test_perplexity": 18.42,
+          "quality_retention_pct": 100.651465798,
           "parameter_count_M": 3.590592
         }
       }
@@ -126,10 +119,6 @@
           "higher_is_better": true,
           "coefficient": 1.0
         },
-        "test_perplexity": {
-          "higher_is_better": false,
-          "coefficient": -0.5
-        },
         "parameter_count_M": {
           "higher_is_better": false,
           "coefficient": -0.2
@@ -139,19 +128,16 @@
         "standard_transformer_deep": {
           "type": "baseline",
           "quality_retention_pct": 100.0,
-          "test_perplexity": 18.54,
           "parameter_count_M": 4.771008
         },
         "parallel_transformer_deep": {
           "type": "baseline",
-          "quality_retention_pct": 97.0,
-          "test_perplexity": 18.95,
+          "quality_retention_pct": 97.8364116095,
           "parameter_count_M": 4.771008
         },
         "ladder_transformer_deep": {
           "type": "proposed",
-          "quality_retention_pct": 100.0,
-          "test_perplexity": 18.42,
+          "quality_retention_pct": 100.651465798,
           "parameter_count_M": 4.771008
         }
       }
