@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Improvements: replaced hardware throughput scoring with all-reduce preservation, added training-step constraint, added metric descriptions, strengthened held-out equivalence penalty. Notes: see DESIGN_NOTES.md."
+notes: "Improvements: replaced hardware throughput scoring with all-reduce preservation, added training-step constraint, added metric descriptions, strengthened held-out equivalence penalty, aligned scores.json with the active schema. Validation: python validate.py passes."

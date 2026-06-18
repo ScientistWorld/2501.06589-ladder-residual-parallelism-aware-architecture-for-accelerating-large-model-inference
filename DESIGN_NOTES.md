@@ -12,6 +12,7 @@
 
 - Replaced the nonzero hardware-dependent throughput metric `measured_token_per_sec_improvement_pct` with `allreduce_count_preservation_pct` in both split evaluators and `scoring/reference.json`. This keeps the communication score machine-independent and catches shortcuts that reduce blocking exposure by deleting communication work.
 - Added `training_step_count_K` to the pretraining-quality experiments in both split evaluators and `scoring/reference.json`. This makes quality gains bought by extra optimization steps visible instead of rewarding them as pure method improvement.
+- Updated the existing aggregate `scoring/scores.json` to use those same active metric names, after validation caught stale throughput keys.
 - Added required `description` fields to every active metric in `scoring/reference.json`.
 - Increased the `schedule_equivalence_max_abs` penalty coefficient from `-0.5` to `-0.7`, because the held-out distributed equivalence check is the strongest guard against an implementation that looks good under the visible static communication model but does not implement the paper's async Ladder computation.
 - Updated missing-result handling in `eval/test/evaluate.py` so absent held-out methods receive penalties for the new metrics as well.
