@@ -27,7 +27,7 @@ cd /home/user
 mkdir -p scoring
 
 if [ "$#" -eq 0 ]; then
-  python eval/evaluate_ladder.py --artifact-dir checkpoints/tiny_ladder --output scoring/scores.json
+  python eval/evaluate_ladder.py --output scoring/scores.json
 else
   args=()
   for artifact_dir in "$@"; do

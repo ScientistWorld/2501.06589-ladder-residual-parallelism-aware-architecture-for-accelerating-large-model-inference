@@ -22,6 +22,13 @@ def allreduce_preservation_pct(baseline: float, value: float) -> float:
     return 100.0 * min(baseline, value) / max(baseline, value)
 
 
+def discover_artifact_dirs() -> list[Path]:
+    root = Path("checkpoints")
+    if not root.exists():
+        return []
+    return sorted(p for p in root.iterdir() if p.is_dir() and (p / "train_metrics.json").exists())
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument(
@@ -33,7 +40,10 @@ def main():
     p.add_argument("--output", default="scoring/scores.json")
     args = p.parse_args()
 
-    artifact_dirs = [Path(p) for p in (args.artifact_dirs or ["checkpoints/tiny_ladder"])]
+    artifact_dirs = [Path(p) for p in args.artifact_dirs] if args.artifact_dirs else discover_artifact_dirs()
+    if not artifact_dirs:
+        raise SystemExit("No artifact directories found. Pass --artifact-dir or create checkpoints/*/train_metrics.json.")
+
     scores = {"experiments": {}}
     for artifact_dir in artifact_dirs:
         with (artifact_dir / "train_metrics.json").open() as f:

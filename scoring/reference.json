@@ -2,6 +2,7 @@
   "experiments": {
     "scaled_tensor_parallel_overlap": {
       "description": "Scaled tensor-parallel overlap benchmark for the Ladder Residual claim. The paper reports 30.79% token/sec improvement for 70B TP=8 P2P-enabled inference; this runnable benchmark scores the hardware-independent critical-path communication reduction produced by the same stale-residual async-all-reduce computation.",
+      "notes": "Reference values are scaled runnable targets for this gym, not literal paper table values. Wall-clock token/sec is replaced by machine-independent blocking communication reduction; the paper's 70B TP=8 speedup is retained as context in the description.",
       "weight": 0.3,
       "primary_metric": "blocking_communication_reduction_pct",
       "metrics": {
@@ -45,6 +46,7 @@
     },
     "scaled_pretraining_quality": {
       "description": "Scaled from-scratch language-model quality retention. The paper reports that same-size Ladder Transformers stay close to standard Transformers after FineWeb-edu pretraining; this runnable benchmark measures the same constraint on a deterministic token corpus.",
+      "notes": "Reference values are scaled runnable targets from the completed reproduction artifacts. The paper's original Table 3 uses 1.2B and 3.5B models trained on 100B FineWeb-edu tokens; this gym keeps the same from-scratch comparison structure at much smaller scale.",
       "weight": 0.3,
       "primary_metric": "quality_retention_pct",
       "metrics": {
@@ -95,6 +97,7 @@
     },
     "scaled_tensor_parallel_overlap_deep": {
       "description": "Second scaled tensor-parallel overlap benchmark with an 8-layer Transformer. This tests the same Ladder Residual communication schedule at a different depth while retaining the paper's reported 30.79% 70B TP=8 token/sec improvement as context.",
+      "notes": "Reference values are scaled runnable targets for the additional depth setting. They are derived from the same machine-independent communication cost model rather than paper wall-clock throughput.",
       "weight": 0.2,
       "primary_metric": "blocking_communication_reduction_pct",
       "metrics": {
@@ -138,6 +141,7 @@
     },
     "scaled_pretraining_quality_deep": {
       "description": "Second scaled from-scratch language-model quality-retention benchmark with an 8-layer Transformer. It broadens the quality constraint beyond the minimum 6-layer setting.",
+      "notes": "Reference values are scaled runnable targets for the additional depth setting, included to broaden the gym beyond the minimum reproduced configuration.",
       "weight": 0.2,
       "primary_metric": "quality_retention_pct",
       "metrics": {

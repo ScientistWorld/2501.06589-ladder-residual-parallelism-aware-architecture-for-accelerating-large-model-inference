@@ -2,27 +2,28 @@
 
 ## Initial Assessment
 
-The workspace entered verification at `core_claim_plus`. The claimed milestone was justified: the method implementation contains the paper's actual communication-overlap architecture at scaled size, completed GPU jobs had produced artifacts, and `validate.py --compare` plus `validate.py --post-reproducer` passed.
+The workspace entered final verification at `core_claim_plus`, and the claimed milestone is justified. The method code implements the paper's actual scaled computation, completed job artifacts exist for the 6-layer and 8-layer settings, and the evaluation stack reads artifacts rather than importing or rerunning `method/`.
+
+The gym is organized around a scaled version of the paper's central claim: reduce tensor-parallel communication exposure while preserving same-scale language-model quality. This is a legitimate scaled reproduction, not a full paper-scale reproduction.
 
 ## Issues Found
 
-- **Critical**: `scripts/evaluate.sh` used `eval/evaluate_ladder.py`, which still emitted an obsolete hardware-dependent token/sec improvement field and omitted active constraint metrics from `reference.json`. The checked-in `scores.json` was valid, but rerunning the reusable evaluator would have produced a mismatched schema.
-- **Minor**: Some method-agnostic and method-safe documentation named implementation-specific architecture details that from-scratch agents should not receive.
-- **Minor**: Generated scheduler job logs under `jobs/` were tracked even though they are ignored build/run artifacts.
+- **Minor**: `scoring/reference.json` used scaled runnable target values while the descriptions referenced paper numbers. This was deliberate, but it needed explicit `notes` fields so future readers do not mistake the scaled targets for literal paper table values.
+- **Cosmetic**: Temporary verification files and Python bytecode were present from local checks. They were ignored by git, but removing them keeps the workspace easier to inspect.
+- **Residual environment artifact**: `git status` still reports pre-existing system-managed `README.md`, `manifest.json`, and ignored `trajectory/` deletions. These paths are outside the reproduction changes and include unsupported special files, so I left them untouched.
 
 ## Fixes Applied
 
-- Updated `eval/evaluate_ladder.py` so standalone evaluation writes the active score schema: `allreduce_count_preservation_pct`, `schedule_equivalence_max_abs`, and `training_step_count_K`, with no scored or emitted wall-clock throughput metric.
-- Reworded `briefing/problem.md`, `briefing/evaluation.md`, `scoring/EXPERIMENTS.md`, `scoring/TARGETS.md`, `scoring/CONSTRAINTS.md`, and `scoring/DIRECTION.md` to preserve the problem statement and constraints without leaking the paper-specific method.
-- Removed tracked `jobs/` artifacts from the repository.
-- Regenerated `scoring/scores.json` with `bash scripts/evaluate.sh checkpoints/tiny_ladder checkpoints/tiny_ladder_deep`.
-- Re-ran `python validate.py --compare` and `python validate.py --post-reproducer`; both passed.
+- Added per-experiment `notes` fields to `scoring/reference.json` documenting that the reference values are scaled runnable targets, with the paper's full-scale values retained as context.
+- Removed local temporary verification artifacts under `tmp/` and Python `__pycache__` directories.
+- Verified `scripts/evaluate.sh` works standalone, then restored the full four-experiment `scoring/scores.json` by evaluating both artifact directories.
+- Re-ran `python validate.py --compare`, `python validate.py --post-reproducer`, and `python validate.py --post-design`; all passed.
 
 ## Final Judgment
 
-The workspace is ready to serve as a scaled research gym. Improve-mode agents can build on the reproduced method and from-scratch agents can use the method-agnostic problem, data, and evaluation contract. The main limitation is that the benchmark uses a deterministic procedural corpus and scaled model sizes rather than the paper's full FineWeb-edu and H100-scale setup.
+The workspace is ready to serve as a scaled research gym. Improve-mode agents can build on the existing method and artifacts. From-scratch agents can use the method-agnostic problem definition, data generator, evaluation code, constraints, and direction documents without needing to inspect the paper-specific method implementation.
 
 - Milestone: core_claim_plus
 - Ready for gym use: yes
 - Confidence: high
-- Key limitation: scaled procedural-data reproduction rather than full-scale paper training and serving.
+- Key limitation: scaled procedural-data and two-process communication benchmark rather than the paper's full FineWeb-edu and H100 tensor-parallel setup.

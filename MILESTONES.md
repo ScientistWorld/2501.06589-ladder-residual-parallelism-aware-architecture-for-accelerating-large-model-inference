@@ -27,5 +27,10 @@
 - Added raw perplexity to quality scoring and clarified all communication-preservation and training-budget constraints.
 - `python validate.py --compare`, `python validate.py --post-reproducer`, and `python validate.py --post-design` pass.
 
+### [2026-06-18 20:24] - core_claim_plus
+- Completed final verification of folder structure, scoring, method-agnostic docs, train/test evaluators, and reusable scripts.
+- Added explicit notes documenting that `reference.json` uses scaled runnable gym targets rather than literal full-scale paper table values.
+- `scripts/evaluate.sh` works standalone, and full `scores.json` was restored with both reproduced artifact directories before validation.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.
