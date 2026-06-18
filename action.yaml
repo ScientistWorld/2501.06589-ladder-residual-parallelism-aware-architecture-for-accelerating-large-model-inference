@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 2
-test: true
-milestone: none
-notes: "Corrected submission after audit: build CUDA/PyTorch environment, run a time-bounded scaled standard/parallel/ladder training job, run the 2-GPU async all-reduce overlap benchmark, write scores.json, and validate with --compare."
+test: false
+milestone: method_runs
+notes: "Second run after method_runs: use the corrected learnable corpus and larger scaled training budget, then rerun the 2-GPU async all-reduce benchmark and validate scores. Target is core_claim if quality retention remains high with non-random perplexity."

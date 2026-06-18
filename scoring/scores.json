@@ -10,7 +10,7 @@
         "ladder_transformer_tiny_tp2": {
           "blocking_communication_reduction_pct": 83.33333333333333,
           "communication_overlap_fraction": 0.8333333333333334,
-          "measured_token_per_sec_improvement_pct": -5.51714956200451
+          "measured_token_per_sec_improvement_pct": -11.583599403048323
         }
       }
     },
@@ -18,17 +18,17 @@
       "results": {
         "standard_transformer_tiny": {
           "quality_retention_pct": 100.0,
-          "wikitext_ppl": 64.47215853390581,
+          "wikitext_ppl": 1.0772491431428455,
           "parameter_count_M": 3.590592
         },
         "ladder_transformer_tiny": {
-          "quality_retention_pct": 99.97667942216897,
-          "wikitext_ppl": 64.4871973209481,
+          "quality_retention_pct": 100.58073272966998,
+          "wikitext_ppl": 1.0710293253064276,
           "parameter_count_M": 3.590592
         },
         "parallel_transformer_tiny": {
-          "quality_retention_pct": 99.98794866705788,
-          "wikitext_ppl": 64.47992922485754,
+          "quality_retention_pct": 99.77971436820391,
+          "wikitext_ppl": 1.079627407197835,
           "parameter_count_M": 3.590592
         }
       }
