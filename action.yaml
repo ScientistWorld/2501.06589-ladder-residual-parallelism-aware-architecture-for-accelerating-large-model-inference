@@ -1,2 +1,3 @@
 action: done
-notes: "Packaging audit passed: no external artifacts are required; procedural data is tracked and download.sh only creates local artifact directories."
+milestone: core_claim_plus
+notes: "Reproduced Ladder Residual at core_claim_plus: scaled stale-input Transformer training preserves quality, real 2-GPU async all-reduce benchmark verifies communication overlap, and post-reproducer validation passes."
