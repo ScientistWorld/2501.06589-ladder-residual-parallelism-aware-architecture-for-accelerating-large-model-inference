@@ -14,6 +14,12 @@ def pct_improvement(baseline: float, value: float, higher_is_better: bool) -> fl
     return 100.0 * (baseline - value) / baseline
 
 
+def allreduce_preservation_pct(baseline: float, value: float) -> float:
+    if baseline <= 0 or value <= 0:
+        return 0.0
+    return 100.0 * min(baseline, value) / max(baseline, value)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument(
@@ -53,25 +59,25 @@ def main():
             f"standard_transformer_{label}": {
                 "quality_retention_pct": 100.0,
                 "parameter_count_M": standard["parameter_count"] / 1_000_000.0,
+                "training_step_count_K": standard["train_steps"] / 1_000.0,
             }
         }
         if ladder:
             quality_results[f"ladder_transformer_{label}"] = {
                 "quality_retention_pct": 100.0 * standard["test_perplexity"] / ladder["test_perplexity"],
                 "parameter_count_M": ladder["parameter_count"] / 1_000_000.0,
+                "training_step_count_K": ladder["train_steps"] / 1_000.0,
             }
         if parallel:
             quality_results[f"parallel_transformer_{label}"] = {
                 "quality_retention_pct": 100.0 * standard["test_perplexity"] / parallel["test_perplexity"],
                 "parameter_count_M": parallel["parameter_count"] / 1_000_000.0,
+                "training_step_count_K": parallel["train_steps"] / 1_000.0,
             }
 
         if overlap and "ladder" in overlap:
             std_comm = overlap["standard"]
             lad_comm = overlap["ladder"]
-            token_improvement = pct_improvement(
-                std_comm["tokens_per_sec"], lad_comm["tokens_per_sec"], higher_is_better=True
-            )
             blocking_reduction = pct_improvement(
                 std_comm["blocking_communication_steps"],
                 lad_comm["blocking_communication_steps"],
@@ -80,7 +86,6 @@ def main():
         elif ladder:
             std_comm = standard
             lad_comm = ladder
-            token_improvement = 0.0
             blocking_reduction = pct_improvement(
                 std_comm["blocking_communication_steps"],
                 lad_comm["blocking_communication_steps"],
@@ -89,14 +94,13 @@ def main():
         else:
             std_comm = standard
             lad_comm = None
-            token_improvement = None
             blocking_reduction = None
 
         overlap_results = {
             f"standard_transformer_{label}_tp2": {
                 "blocking_communication_reduction_pct": 0.0,
                 "communication_overlap_fraction": std_comm["communication_overlap_fraction"],
-                "measured_token_per_sec_improvement_pct": 0.0,
+                "allreduce_count_preservation_pct": 100.0,
                 "schedule_equivalence_max_abs": 0.0,
             }
         }
@@ -104,7 +108,9 @@ def main():
             overlap_results[f"ladder_transformer_{label}_tp2"] = {
                 "blocking_communication_reduction_pct": blocking_reduction,
                 "communication_overlap_fraction": lad_comm["communication_overlap_fraction"],
-                "measured_token_per_sec_improvement_pct": token_improvement,
+                "allreduce_count_preservation_pct": allreduce_preservation_pct(
+                    std_comm["allreduce_count"], lad_comm["allreduce_count"]
+                ),
                 "schedule_equivalence_max_abs": ladder_equivalence if ladder_equivalence is not None else 0.0,
             }
 

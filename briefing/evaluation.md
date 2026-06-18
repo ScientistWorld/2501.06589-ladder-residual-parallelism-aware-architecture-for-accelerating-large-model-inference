@@ -10,8 +10,8 @@
 
 ## Baselines and Targets
 
-The main baseline is a same-size standard residual Transformer trained from scratch on the same token sequences. A secondary baseline is a parallel attention/MLP Transformer variant from the paper's comparisons. Paper-level targets are recorded in `scoring/reference.json`; reproduced scores are generated from the scaled benchmark artifacts.
+The main baseline is a same-size reference language model trained from scratch on the same token sequences. A secondary baseline is included for comparison in the released artifacts. Paper-level context and scaled target values are recorded in `scoring/reference.json`; reproduced scores are generated from the benchmark artifacts.
 
 ## Evaluation Protocol
 
-Run `scripts/reproduce.sh` to train all model variants from scratch on the deterministic corpus and run the distributed overlap benchmark when at least two GPUs are available. Then run `scripts/evaluate.sh`, which reads method artifacts from `checkpoints/tiny_ladder/` and writes `scoring/scores.json`. Evaluation code must not import from `method/`.
+Run `scripts/reproduce.sh` to train the compared systems from scratch on the deterministic corpus and run the distributed overlap benchmark when at least two GPUs are available. Then run `scripts/evaluate.sh`, which reads submitted artifacts from checkpoint directories and writes `scoring/scores.json`. Evaluation code must not import from `method/`.

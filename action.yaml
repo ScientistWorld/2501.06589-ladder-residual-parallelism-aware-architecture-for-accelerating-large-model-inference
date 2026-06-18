@@ -1,3 +1,3 @@
 action: done
 milestone: core_claim_plus
-notes: "Reproduced Ladder Residual at core_claim_plus: scaled stale-input Transformer training preserves quality, real 2-GPU async all-reduce benchmark verifies communication overlap, and post-reproducer validation passes."
+notes: "Final verification passed at core_claim_plus after fixing evaluator schema, method-safe docs, and tracked job artifacts."
