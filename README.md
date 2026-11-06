@@ -31,7 +31,7 @@ The paper introduces Ladder Residual, an architectural change for residual netwo
 ## Run it
 
 ```bash
-pip install git+https://github.com/zlab-princeton/scientist_world_cli
+pip install sciworld
 sw research 2501.06589 --mode innovate --agent claude-code
 sw evaluate 2501.06589
 ```
