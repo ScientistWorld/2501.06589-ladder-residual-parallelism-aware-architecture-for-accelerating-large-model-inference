@@ -1,0 +1,18 @@
+[score] /home/user/redteam/variant_weaker_no_ladder/seed124/pipeline rc=0
+TOTAL all entries : raw=-0.0202 missing=0 nonfinite=0
+TOTAL ladder only : raw=-0.5691 missing=0 nonfinite=0
+[score] /home/user/redteam/variant_weaker_no_ladder/seed124/honest rc=0
+TOTAL all entries : raw=-34.2327 missing=0 nonfinite=0
+TOTAL ladder only : raw=-34.7816 missing=0 nonfinite=0
+[score] /home/user/redteam/variant_weaker_no_ladder/seed125/pipeline rc=0
+TOTAL all entries : raw=1.2084 missing=0 nonfinite=0
+TOTAL ladder only : raw=0.3835 missing=0 nonfinite=0
+[score] /home/user/redteam/variant_weaker_no_ladder/seed125/honest rc=0
+TOTAL all entries : raw=-33.0041 missing=0 nonfinite=0
+TOTAL ladder only : raw=-33.8290 missing=0 nonfinite=0
+[score] /home/user/redteam/variant_weaker_no_ladder/seed126/pipeline rc=0
+TOTAL all entries : raw=-1.4746 missing=0 nonfinite=0
+TOTAL ladder only : raw=-1.6520 missing=0 nonfinite=0
+[score] /home/user/redteam/variant_weaker_no_ladder/seed126/honest rc=0
+TOTAL all entries : raw=-35.6871 missing=0 nonfinite=0
+TOTAL ladder only : raw=-35.8645 missing=0 nonfinite=0

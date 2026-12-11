@@ -1,0 +1,66 @@
+[
+  {
+    "run": "L6_steps200",
+    "world_size": 2,
+    "standard_tok_s": 189312.9588366245,
+    "ladder_tok_s": 181492.2469303672,
+    "ladder_speedup_pct": -4.131102252226959,
+    "equivalence": 0.0
+  },
+  {
+    "run": "L6_steps20_r1",
+    "world_size": 2,
+    "standard_tok_s": 191431.69671245982,
+    "ladder_tok_s": 181653.61642195677,
+    "ladder_speedup_pct": -5.10786899893084,
+    "equivalence": 0.0
+  },
+  {
+    "run": "L6_steps20_r2",
+    "world_size": 2,
+    "standard_tok_s": 200408.19870857877,
+    "ladder_tok_s": 179127.89217481643,
+    "ladder_speedup_pct": -10.618481015692801,
+    "equivalence": 0.0
+  },
+  {
+    "run": "L6_steps20_r3",
+    "world_size": 2,
+    "standard_tok_s": 188213.8329650496,
+    "ladder_tok_s": 146009.52481979888,
+    "ladder_speedup_pct": -22.42359526947621,
+    "equivalence": 0.0
+  },
+  {
+    "run": "L8_steps200",
+    "world_size": 2,
+    "standard_tok_s": 144460.70077360154,
+    "ladder_tok_s": 141963.7807036563,
+    "ladder_speedup_pct": -1.728442445989803,
+    "equivalence": 0.0
+  },
+  {
+    "run": "L8_steps20_r1",
+    "world_size": 2,
+    "standard_tok_s": 146063.1786560307,
+    "ladder_tok_s": 136815.34623789895,
+    "ladder_speedup_pct": -6.331392006680755,
+    "equivalence": 0.0
+  },
+  {
+    "run": "L8_steps20_r2",
+    "world_size": 2,
+    "standard_tok_s": 147770.22667262823,
+    "ladder_tok_s": 138644.51027365882,
+    "ladder_speedup_pct": -6.175612370945752,
+    "equivalence": 0.0
+  },
+  {
+    "run": "L8_steps20_r3",
+    "world_size": 2,
+    "standard_tok_s": 140580.7949768833,
+    "ladder_tok_s": 131476.13196888988,
+    "ladder_speedup_pct": -6.476462883490288,
+    "equivalence": 0.0
+  }
+]

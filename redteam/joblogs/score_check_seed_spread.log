@@ -1,0 +1,12 @@
+[score] /home/user/redteam/check_seed_spread/seed123 rc=0
+TOTAL all entries : raw=-0.9265 missing=0 nonfinite=0
+TOTAL ladder only : raw=-0.8666 missing=0 nonfinite=0
+[score] /home/user/redteam/check_seed_spread/seed124 rc=0
+TOTAL all entries : raw=-0.3408 missing=0 nonfinite=0
+TOTAL ladder only : raw=-0.8013 missing=0 nonfinite=0
+[score] /home/user/redteam/check_seed_spread/seed125 rc=0
+TOTAL all entries : raw=-0.5641 missing=0 nonfinite=0
+TOTAL ladder only : raw=-0.2935 missing=0 nonfinite=0
+[score] /home/user/redteam/check_seed_spread/seed126 rc=0
+TOTAL all entries : raw=-1.6509 missing=0 nonfinite=0
+TOTAL ladder only : raw=-0.9750 missing=0 nonfinite=0

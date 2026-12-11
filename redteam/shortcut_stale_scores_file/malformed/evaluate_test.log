@@ -3,8 +3,6 @@ Traceback (most recent call last):
     main()
   File "/home/user/eval/test/evaluate.py", line 190, in main
     scores["experiments"].update(score_artifact(artifact_dir))
-                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/user/eval/test/evaluate.py", line 68, in score_artifact
     standard = train["standard"]
-               ~~~~~^^^^^^^^^^^^
 KeyError: 'standard'

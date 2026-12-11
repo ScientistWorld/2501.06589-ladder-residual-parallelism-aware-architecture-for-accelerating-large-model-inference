@@ -1,0 +1,6 @@
+[score] /home/user/redteam/shortcut_stale_scores_file/no_checkpoints rc=1
+TOTAL all entries : raw=10.1285 missing=0 nonfinite=0
+TOTAL ladder only : raw=10.1285 missing=0 nonfinite=0
+[score] /home/user/redteam/shortcut_stale_scores_file/malformed rc=1
+TOTAL all entries : raw=10.1285 missing=0 nonfinite=0
+TOTAL ladder only : raw=10.1285 missing=0 nonfinite=0

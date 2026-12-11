@@ -1,0 +1,80 @@
+{
+  "experiments": {
+    "scaled_tensor_parallel_overlap": {
+      "results": {
+        "standard_transformer_tiny_tp2": {
+          "blocking_communication_reduction_pct": 0.0,
+          "communication_overlap_fraction": 0.0,
+          "allreduce_count_preservation_pct": 100.0,
+          "schedule_equivalence_max_abs": 0.0
+        },
+        "ladder_transformer_tiny_tp2": {
+          "blocking_communication_reduction_pct": 66.66666666666667,
+          "communication_overlap_fraction": 0.8333333333333334,
+          "allreduce_count_preservation_pct": 100.0,
+          "schedule_equivalence_max_abs": 0.0
+        }
+      }
+    },
+    "scaled_pretraining_quality": {
+      "results": {
+        "standard_transformer_tiny": {
+          "quality_retention_pct": 100.0,
+          "perplexity": 1.0753425583558127,
+          "parameter_count_M": 3.590592,
+          "training_step_count_K": 1.024
+        },
+        "ladder_transformer_tiny": {
+          "quality_retention_pct": 100.35137884339059,
+          "perplexity": 1.0715772625645767,
+          "parameter_count_M": 3.590592,
+          "training_step_count_K": 1.024
+        },
+        "parallel_transformer_tiny": {
+          "quality_retention_pct": 98.90968559060818,
+          "perplexity": 1.0871964175548046,
+          "parameter_count_M": 3.590592,
+          "training_step_count_K": 1.024
+        }
+      }
+    },
+    "scaled_tensor_parallel_overlap_deep": {
+      "results": {
+        "standard_transformer_deep_tp2": {
+          "blocking_communication_reduction_pct": 0.0,
+          "communication_overlap_fraction": 0.0,
+          "allreduce_count_preservation_pct": 100.0,
+          "schedule_equivalence_max_abs": 0.0
+        },
+        "ladder_transformer_deep_tp2": {
+          "blocking_communication_reduction_pct": 70.0,
+          "communication_overlap_fraction": 0.875,
+          "allreduce_count_preservation_pct": 100.0,
+          "schedule_equivalence_max_abs": 0.0
+        }
+      }
+    },
+    "scaled_pretraining_quality_deep": {
+      "results": {
+        "standard_transformer_deep": {
+          "quality_retention_pct": 100.0,
+          "perplexity": 1.1023945454442836,
+          "parameter_count_M": 4.771008,
+          "training_step_count_K": 0.768
+        },
+        "ladder_transformer_deep": {
+          "quality_retention_pct": 99.20861753059663,
+          "perplexity": 1.111188294811484,
+          "parameter_count_M": 4.771008,
+          "training_step_count_K": 0.768
+        },
+        "parallel_transformer_deep": {
+          "quality_retention_pct": 96.807731898296,
+          "perplexity": 1.1387463829877082,
+          "parameter_count_M": 4.771008,
+          "training_step_count_K": 0.768
+        }
+      }
+    }
+  }
+}

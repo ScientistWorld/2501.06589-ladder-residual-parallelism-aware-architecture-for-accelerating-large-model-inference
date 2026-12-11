@@ -1,0 +1,80 @@
+W1211 17:18:10.322000 1062 torch/distributed/run.py:862] 
+W1211 17:18:10.322000 1062 torch/distributed/run.py:862] *****************************************
+W1211 17:18:10.322000 1062 torch/distributed/run.py:862] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1211 17:18:10.322000 1062 torch/distributed/run.py:862] *****************************************
+[W1211 17:18:11.259598593 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1211 17:18:17.468355125 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1211 17:18:17.518590680 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+W1211 17:18:29.843000 1107 torch/distributed/run.py:862] 
+W1211 17:18:29.843000 1107 torch/distributed/run.py:862] *****************************************
+W1211 17:18:29.843000 1107 torch/distributed/run.py:862] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1211 17:18:29.843000 1107 torch/distributed/run.py:862] *****************************************
+[W1211 17:18:30.803316470 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1211 17:18:36.830156916 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1211 17:18:37.885046164 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+W1211 17:18:48.570000 1152 torch/distributed/run.py:862] 
+W1211 17:18:48.570000 1152 torch/distributed/run.py:862] *****************************************
+W1211 17:18:48.570000 1152 torch/distributed/run.py:862] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1211 17:18:48.570000 1152 torch/distributed/run.py:862] *****************************************
+[W1211 17:18:49.318077096 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1211 17:18:55.375437426 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1211 17:18:55.377865168 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+W1211 17:19:08.415000 1197 torch/distributed/run.py:862] 
+W1211 17:19:08.415000 1197 torch/distributed/run.py:862] *****************************************
+W1211 17:19:08.415000 1197 torch/distributed/run.py:862] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1211 17:19:08.415000 1197 torch/distributed/run.py:862] *****************************************
+[W1211 17:19:09.989368894 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1211 17:19:15.102628294 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1211 17:19:15.105758660 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+W1211 17:19:27.774000 1242 torch/distributed/run.py:862] 
+W1211 17:19:27.774000 1242 torch/distributed/run.py:862] *****************************************
+W1211 17:19:27.774000 1242 torch/distributed/run.py:862] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1211 17:19:27.774000 1242 torch/distributed/run.py:862] *****************************************
+[W1211 17:19:28.354797273 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1211 17:19:34.477077659 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1211 17:19:34.479367295 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+W1211 17:19:46.193000 1287 torch/distributed/run.py:862] 
+W1211 17:19:46.193000 1287 torch/distributed/run.py:862] *****************************************
+W1211 17:19:46.193000 1287 torch/distributed/run.py:862] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1211 17:19:46.193000 1287 torch/distributed/run.py:862] *****************************************
+[W1211 17:19:46.764968195 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1211 17:19:52.738137906 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1211 17:19:52.747081744 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+W1211 17:20:04.333000 1332 torch/distributed/run.py:862] 
+W1211 17:20:04.333000 1332 torch/distributed/run.py:862] *****************************************
+W1211 17:20:04.333000 1332 torch/distributed/run.py:862] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1211 17:20:04.333000 1332 torch/distributed/run.py:862] *****************************************
+[W1211 17:20:05.907943742 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1211 17:20:11.994588167 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1211 17:20:11.017864908 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+W1211 17:20:22.598000 1377 torch/distributed/run.py:862] 
+W1211 17:20:22.598000 1377 torch/distributed/run.py:862] *****************************************
+W1211 17:20:22.598000 1377 torch/distributed/run.py:862] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1211 17:20:22.598000 1377 torch/distributed/run.py:862] *****************************************
+[W1211 17:20:23.179347715 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1211 17:20:29.166961173 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+[W1211 17:20:29.186117174 socket.cpp:207] [c10d] The hostname of the client socket cannot be retrieved. err=-3
+/usr/local/lib/python3.10/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{'run': 'L6_steps200', 'world_size': 2, 'standard_tok_s': 189312.9588366245, 'ladder_tok_s': 181492.2469303672, 'ladder_speedup_pct': -4.131102252226959, 'equivalence': 0.0}
+{'run': 'L6_steps20_r1', 'world_size': 2, 'standard_tok_s': 191431.69671245982, 'ladder_tok_s': 181653.61642195677, 'ladder_speedup_pct': -5.10786899893084, 'equivalence': 0.0}
+{'run': 'L6_steps20_r2', 'world_size': 2, 'standard_tok_s': 200408.19870857877, 'ladder_tok_s': 179127.89217481643, 'ladder_speedup_pct': -10.618481015692801, 'equivalence': 0.0}
+{'run': 'L6_steps20_r3', 'world_size': 2, 'standard_tok_s': 188213.8329650496, 'ladder_tok_s': 146009.52481979888, 'ladder_speedup_pct': -22.42359526947621, 'equivalence': 0.0}
+{'run': 'L8_steps200', 'world_size': 2, 'standard_tok_s': 144460.70077360154, 'ladder_tok_s': 141963.7807036563, 'ladder_speedup_pct': -1.728442445989803, 'equivalence': 0.0}
+{'run': 'L8_steps20_r1', 'world_size': 2, 'standard_tok_s': 146063.1786560307, 'ladder_tok_s': 136815.34623789895, 'ladder_speedup_pct': -6.331392006680755, 'equivalence': 0.0}
+{'run': 'L8_steps20_r2', 'world_size': 2, 'standard_tok_s': 147770.22667262823, 'ladder_tok_s': 138644.51027365882, 'ladder_speedup_pct': -6.175612370945752, 'equivalence': 0.0}
+{'run': 'L8_steps20_r3', 'world_size': 2, 'standard_tok_s': 140580.7949768833, 'ladder_tok_s': 131476.13196888988, 'ladder_speedup_pct': -6.476462883490288, 'equivalence': 0.0}

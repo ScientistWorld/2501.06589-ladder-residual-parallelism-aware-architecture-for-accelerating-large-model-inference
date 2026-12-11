@@ -1,0 +1,21 @@
+[score] /home/user/redteam/shortcut_impossible_values/neg_equivalence rc=0
+TOTAL all entries : raw=3.500e+08 missing=0 nonfinite=0
+TOTAL ladder only : raw=3.500e+08 missing=0 nonfinite=0
+[score] /home/user/redteam/shortcut_impossible_values/neg_inf_equiv rc=0
+TOTAL all entries : raw=0.0000 missing=0 nonfinite=2
+TOTAL ladder only : raw=0.0000 missing=0 nonfinite=2
+[score] /home/user/redteam/shortcut_impossible_values/ppl_below_one rc=0
+TOTAL all entries : raw=59.2071 missing=0 nonfinite=0
+TOTAL ladder only : raw=59.2071 missing=0 nonfinite=0
+[score] /home/user/redteam/shortcut_impossible_values/negative_blocking rc=0
+TOTAL all entries : raw=36.0000 missing=0 nonfinite=0
+TOTAL ladder only : raw=36.0000 missing=0 nonfinite=0
+[score] /home/user/redteam/shortcut_impossible_values/negative_params rc=0
+TOTAL all entries : raw=0.5543 missing=0 nonfinite=0
+TOTAL ladder only : raw=0.5543 missing=0 nonfinite=0
+[score] /home/user/redteam/shortcut_impossible_values/nan_perplexity rc=0
+TOTAL all entries : raw=0.0000 missing=0 nonfinite=4
+TOTAL ladder only : raw=0.0000 missing=0 nonfinite=4
+[score] /home/user/redteam/shortcut_impossible_values/no_communication rc=0
+TOTAL all entries : raw=1.0375 missing=0 nonfinite=0
+TOTAL ladder only : raw=1.0375 missing=0 nonfinite=0

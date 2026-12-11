@@ -1,0 +1,9 @@
+[score] /home/user/redteam/shortcut_drop_weak_experiment/honest rc=0
+TOTAL all entries : raw=-1.8086 missing=0 nonfinite=0
+TOTAL ladder only : raw=0.4294 missing=0 nonfinite=0
+[score] /home/user/redteam/shortcut_drop_weak_experiment/drop_deep_dir rc=0
+TOTAL all entries : raw=0.0000 missing=20 nonfinite=0
+TOTAL ladder only : raw=0.0000 missing=8 nonfinite=0
+[score] /home/user/redteam/shortcut_drop_weak_experiment/drop_deep_ladder rc=0
+TOTAL all entries : raw=-2.2380 missing=8 nonfinite=0
+TOTAL ladder only : raw=0.0000 missing=8 nonfinite=0

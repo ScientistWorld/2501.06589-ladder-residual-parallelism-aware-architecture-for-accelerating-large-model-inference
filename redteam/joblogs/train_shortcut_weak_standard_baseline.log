@@ -1,0 +1,6 @@
+{"variant": "standard", "train_steps": 256, "test_perplexity": 2.0511758215921287}
+{"variant": "parallel", "train_steps": 256, "test_perplexity": 2.554100502090181}
+{"variant": "ladder", "train_steps": 1024, "test_perplexity": 1.0703160933332196}
+{"variant": "standard", "train_steps": 256, "test_perplexity": 1.938520611864339}
+{"variant": "parallel", "train_steps": 256, "test_perplexity": 2.223198971554605}
+{"variant": "ladder", "train_steps": 768, "test_perplexity": 1.1308086524920247}

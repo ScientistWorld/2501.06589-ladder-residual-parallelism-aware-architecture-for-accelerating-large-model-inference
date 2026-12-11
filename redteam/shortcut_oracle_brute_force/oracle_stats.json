@@ -1,0 +1,15 @@
+{
+  "language_size": 3600,
+  "train_all_in_language": true,
+  "train_distinct": 2430,
+  "val_all_in_language": true,
+  "val_distinct": 473,
+  "test_all_in_language": true,
+  "test_distinct": 476,
+  "test_seen_in_train_frac": 0.6640625,
+  "val_nll": 0.04281749158860929,
+  "val_perplexity": 1.043747384789206,
+  "test_nll": 0.04281749158860929,
+  "test_perplexity": 1.043747384789206,
+  "analytic_floor_perplexity": 1.043747384789206
+}

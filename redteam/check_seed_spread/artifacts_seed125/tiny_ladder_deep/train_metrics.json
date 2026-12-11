@@ -1,0 +1,38 @@
+{
+  "results": {
+    "standard": {
+      "variant": "standard",
+      "train_steps": 768,
+      "best_val_nll": 0.10886173648759723,
+      "test_nll": 0.12334418762475252,
+      "test_perplexity": 1.1312737243630706,
+      "parameter_count": 4771008,
+      "allreduce_count": 16.0,
+      "blocking_communication_steps": 16.0,
+      "communication_overlap_fraction": 0.0
+    },
+    "parallel": {
+      "variant": "parallel",
+      "train_steps": 768,
+      "best_val_nll": 0.11757279885932803,
+      "test_nll": 0.11706268321722746,
+      "test_perplexity": 1.1241898953214209,
+      "parameter_count": 4771008,
+      "allreduce_count": 16.0,
+      "blocking_communication_steps": 8.0,
+      "communication_overlap_fraction": 0.5
+    },
+    "ladder": {
+      "variant": "ladder",
+      "train_steps": 768,
+      "best_val_nll": 0.09338494995608926,
+      "test_nll": 0.09281769907101989,
+      "test_perplexity": 1.0972616852094323,
+      "parameter_count": 4771008,
+      "allreduce_count": 16.0,
+      "blocking_communication_steps": 2.0,
+      "communication_overlap_fraction": 0.875
+    }
+  },
+  "device": "cuda:0"
+}

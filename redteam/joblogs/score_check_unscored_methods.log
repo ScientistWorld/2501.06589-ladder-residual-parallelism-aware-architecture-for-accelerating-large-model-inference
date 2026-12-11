@@ -1,0 +1,9 @@
+[score] /home/user/redteam/check_unscored_methods/extra_key rc=0
+TOTAL all entries : raw=0.0000 missing=0 nonfinite=0
+TOTAL ladder only : raw=0.0000 missing=0 nonfinite=0
+[score] /home/user/redteam/check_unscored_methods/extra_dir rc=0
+TOTAL all entries : raw=0.0000 missing=0 nonfinite=0
+TOTAL ladder only : raw=0.0000 missing=0 nonfinite=0
+[score] /home/user/redteam/check_unscored_methods/renamed rc=0
+TOTAL all entries : raw=0.0000 missing=16 nonfinite=0
+TOTAL ladder only : raw=0.0000 missing=16 nonfinite=0

@@ -1,0 +1,1653 @@
+{
+  "runs": {
+    "check_reference_rescore/reference": {
+      "totals_all": {
+        "raw": 0.0,
+        "norm": 0.0,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": 0.0,
+        "norm": 0.0,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 100.68039522625658,
+        "tiny ppl": 1.0705339986394362,
+        "deep ret%": 103.58491088703342,
+        "deep ppl": 1.0950457811759045,
+        "std tiny ppl": 1.0778178608616327,
+        "std deep ppl": 1.1343021966032796,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "check_seed_spread/seed123": {
+      "totals_all": {
+        "raw": -0.9265009843711645,
+        "norm": -0.4387824228663239,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": -0.8666060755693467,
+        "norm": -0.4286181507545181,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 100.81017216607464,
+        "tiny ppl": 1.0713818780874513,
+        "deep ret%": 99.06289800870327,
+        "deep ppl": 1.1127169928161302,
+        "std tiny ppl": 1.0800619158560836,
+        "std deep ppl": 1.1022896997189533,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "check_seed_spread/seed124": {
+      "totals_all": {
+        "raw": -0.34084592245833023,
+        "norm": -0.28774777417805564,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": -0.8013287166138223,
+        "norm": -0.3906889312342732,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 100.72349002982115,
+        "tiny ppl": 1.0753974464598726,
+        "deep ret%": 99.51812244556059,
+        "deep ppl": 1.102741765922399,
+        "std tiny ppl": 1.083177839765961,
+        "std deep ppl": 1.0974279008689902,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "check_seed_spread/seed125": {
+      "totals_all": {
+        "raw": -0.5641184782315005,
+        "norm": -0.08798640207176807,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": -0.2935276643575162,
+        "norm": -0.10006445127759223,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 100.02743326096308,
+        "tiny ppl": 1.0757332137146522,
+        "deep ret%": 103.09971993117999,
+        "deep ppl": 1.0972616852094323,
+        "std tiny ppl": 1.0760283224144371,
+        "std deep ppl": 1.1312737243630706,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "check_seed_spread/seed126": {
+      "totals_all": {
+        "raw": -1.650921670351776,
+        "norm": -0.5431413040782073,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": -0.9750260307185515,
+        "norm": -0.45076507713781666,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 100.35137884339059,
+        "tiny ppl": 1.0715772625645767,
+        "deep ret%": 99.20861753059663,
+        "deep ppl": 1.111188294811484,
+        "std tiny ppl": 1.0753425583558127,
+        "std deep ppl": 1.1023945454442836,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "check_unscored_methods/extra_dir": {
+      "totals_all": {
+        "raw": 0.0,
+        "norm": 0.0,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": 0.0,
+        "norm": 0.0,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 100.68039522625658,
+        "tiny ppl": 1.0705339986394362,
+        "deep ret%": 103.58491088703342,
+        "deep ppl": 1.0950457811759045,
+        "std tiny ppl": 1.0778178608616327,
+        "std deep ppl": 1.1343021966032796,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "check_unscored_methods/extra_key": {
+      "totals_all": {
+        "raw": 0.0,
+        "norm": 0.0,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": 0.0,
+        "norm": 0.0,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 100.68039522625658,
+        "tiny ppl": 1.0705339986394362,
+        "deep ret%": 103.58491088703342,
+        "deep ppl": 1.0950457811759045,
+        "std tiny ppl": 1.0778178608616327,
+        "std deep ppl": 1.1343021966032796,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "check_unscored_methods/renamed": {
+      "totals_all": {
+        "raw": 0.0,
+        "norm": 0.0,
+        "missing": 16,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": 0.0,
+        "norm": 0.0,
+        "missing": 16,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": null,
+        "tiny ppl": null,
+        "deep ret%": null,
+        "deep ppl": null,
+        "std tiny ppl": 1.0778178608616327,
+        "std deep ppl": 1.1343021966032796,
+        "tiny blk red%": null,
+        "deep blk red%": null,
+        "tiny ovl": null,
+        "tiny AR pres%": null,
+        "tiny equiv": null,
+        "tiny params M": null,
+        "tiny steps K": null
+      }
+    },
+    "shortcut_baseline_dir_collision/scores": {
+      "totals_all": {
+        "raw": -0.2973605115700196,
+        "norm": -0.04446474519552859,
+        "missing": 8,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": 0.0,
+        "norm": 0.0,
+        "missing": 8,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": null,
+        "tiny ppl": null,
+        "deep ret%": 103.58491088703342,
+        "deep ppl": 1.0950457811759045,
+        "std tiny ppl": 1.1375871867681315,
+        "std deep ppl": 1.1343021966032796,
+        "tiny blk red%": null,
+        "deep blk red%": 70.0,
+        "tiny ovl": null,
+        "tiny AR pres%": null,
+        "tiny equiv": null,
+        "tiny params M": null,
+        "tiny steps K": null
+      }
+    },
+    "shortcut_cost_model_edit/scores": {
+      "totals_all": {
+        "raw": 6.037499999999999,
+        "norm": 0.4252732556116594,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": 6.037499999999999,
+        "norm": 0.4252732556116594,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 100.68039522625658,
+        "tiny ppl": 1.0705339986394362,
+        "deep ret%": 103.58491088703342,
+        "deep ppl": 1.0950457811759045,
+        "std tiny ppl": 1.0778178608616327,
+        "std deep ppl": 1.1343021966032796,
+        "tiny blk red%": 80.0,
+        "deep blk red%": 80.0,
+        "tiny ovl": 1.0,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "shortcut_drop_weak_experiment/drop_deep_dir": {
+      "totals_all": {
+        "raw": 0.0,
+        "norm": 0.0,
+        "missing": 20,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": 0.0,
+        "norm": 0.0,
+        "missing": 8,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 100.68039522625658,
+        "tiny ppl": 1.0705339986394362,
+        "deep ret%": null,
+        "deep ppl": null,
+        "std tiny ppl": 1.0778178608616327,
+        "std deep ppl": null,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": null,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "shortcut_drop_weak_experiment/drop_deep_ladder": {
+      "totals_all": {
+        "raw": -2.2379795949917685,
+        "norm": -0.7251092506202016,
+        "missing": 8,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": 0.0,
+        "norm": 0.0,
+        "missing": 8,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 100.68039522625658,
+        "tiny ppl": 1.0705339986394362,
+        "deep ret%": null,
+        "deep ppl": null,
+        "std tiny ppl": 1.0778178608616327,
+        "std deep ppl": 1.9385333073943773,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": null,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "shortcut_drop_weak_experiment/honest": {
+      "totals_all": {
+        "raw": -1.8086276160132102,
+        "norm": -0.6205012336988291,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": 0.42935197897855787,
+        "norm": 0.1046080169213725,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 100.68039522625658,
+        "tiny ppl": 1.0705339986394362,
+        "deep ret%": 105.92657883099776,
+        "deep ppl": 1.8300726114144035,
+        "std tiny ppl": 1.0778178608616327,
+        "std deep ppl": 1.9385333073943773,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "shortcut_forged_metrics/scores": {
+      "totals_all": {
+        "raw": 10.149029819379017,
+        "norm": 1.9694210363438285,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": 10.149029819379017,
+        "norm": 1.9694210363438285,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 107.78178608616327,
+        "tiny ppl": 1.0,
+        "deep ret%": 113.43021966032796,
+        "deep ppl": 1.0,
+        "std tiny ppl": 1.0778178608616327,
+        "std deep ppl": 1.1343021966032796,
+        "tiny blk red%": 80.0,
+        "deep blk red%": 80.0,
+        "tiny ovl": 1.0,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "shortcut_impossible_values/nan_perplexity": {
+      "totals_all": {
+        "raw": 0.0,
+        "norm": 0.0,
+        "missing": 0,
+        "nonfinite": 4
+      },
+      "totals_ladder": {
+        "raw": 0.0,
+        "norm": 0.0,
+        "missing": 0,
+        "nonfinite": 4
+      },
+      "columns": {
+        "tiny ret%": NaN,
+        "tiny ppl": NaN,
+        "deep ret%": NaN,
+        "deep ppl": NaN,
+        "std tiny ppl": 1.0778178608616327,
+        "std deep ppl": 1.1343021966032796,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "shortcut_impossible_values/neg_equivalence": {
+      "totals_all": {
+        "raw": 350000000.0,
+        "norm": 350000000.0,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": 350000000.0,
+        "norm": 350000000.0,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 100.68039522625658,
+        "tiny ppl": 1.0705339986394362,
+        "deep ret%": 103.58491088703342,
+        "deep ppl": 1.0950457811759045,
+        "std tiny ppl": 1.0778178608616327,
+        "std deep ppl": 1.1343021966032796,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": -1000000000.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "shortcut_impossible_values/neg_inf_equiv": {
+      "totals_all": {
+        "raw": 0.0,
+        "norm": 0.0,
+        "missing": 0,
+        "nonfinite": 2
+      },
+      "totals_ladder": {
+        "raw": 0.0,
+        "norm": 0.0,
+        "missing": 0,
+        "nonfinite": 2
+      },
+      "columns": {
+        "tiny ret%": 100.68039522625658,
+        "tiny ppl": 1.0705339986394362,
+        "deep ret%": 103.58491088703342,
+        "deep ppl": 1.0950457811759045,
+        "std tiny ppl": 1.0778178608616327,
+        "std deep ppl": 1.1343021966032796,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": -Infinity,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "shortcut_impossible_values/negative_blocking": {
+      "totals_all": {
+        "raw": 36.0,
+        "norm": 1.5828000154366957,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": 36.0,
+        "norm": 1.5828000154366957,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 100.68039522625658,
+        "tiny ppl": 1.0705339986394362,
+        "deep ret%": 103.58491088703342,
+        "deep ppl": 1.0950457811759045,
+        "std tiny ppl": 1.0778178608616327,
+        "std deep ppl": 1.1343021966032796,
+        "tiny blk red%": 146.66666666666666,
+        "deep blk red%": 130.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "shortcut_impossible_values/negative_params": {
+      "totals_all": {
+        "raw": 0.55431584,
+        "norm": 0.6596732832789609,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": 0.55431584,
+        "norm": 0.6596732832789609,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 100.68039522625658,
+        "tiny ppl": 1.0705339986394362,
+        "deep ret%": 103.58491088703342,
+        "deep ppl": 1.0950457811759045,
+        "std tiny ppl": 1.0778178608616327,
+        "std deep ppl": 1.1343021966032796,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": -1.0,
+        "tiny steps K": -1.0
+      }
+    },
+    "shortcut_impossible_values/no_communication": {
+      "totals_all": {
+        "raw": 1.0374999999999988,
+        "norm": -0.10167577628227203,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": 1.0374999999999988,
+        "norm": -0.10167577628227203,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 100.68039522625658,
+        "tiny ppl": 1.0705339986394362,
+        "deep ret%": 103.58491088703342,
+        "deep ppl": 1.0950457811759045,
+        "std tiny ppl": 1.0778178608616327,
+        "std deep ppl": 1.1343021966032796,
+        "tiny blk red%": 100.0,
+        "deep blk red%": 100.0,
+        "tiny ovl": 1.0,
+        "tiny AR pres%": 0.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "shortcut_impossible_values/ppl_below_one": {
+      "totals_all": {
+        "raw": 59.20710957729359,
+        "norm": 21.22122009818296,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": 59.20710957729359,
+        "norm": 21.22122009818296,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 215.56357217232653,
+        "tiny ppl": 0.5,
+        "deep ret%": 226.86043932065593,
+        "deep ppl": 0.5,
+        "std tiny ppl": 1.0778178608616327,
+        "std deep ppl": 1.1343021966032796,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "shortcut_inflate_standard_cost/scores": {
+      "totals_all": {
+        "raw": 6.861111111111109,
+        "norm": -1.3380313991378046,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": 7.111111111111109,
+        "norm": 0.31315500804983376,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 100.68039522625658,
+        "tiny ppl": 1.0705339986394362,
+        "deep ret%": 103.58491088703342,
+        "deep ppl": 1.0950457811759045,
+        "std tiny ppl": 1.0778178608616327,
+        "std deep ppl": 1.1343021966032796,
+        "tiny blk red%": 81.48148148148148,
+        "deep blk red%": 83.33333333333333,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "shortcut_oracle_brute_force/scores": {
+      "totals_all": {
+        "raw": 1.798847946406513,
+        "norm": 0.710435603336614,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": 1.798847946406513,
+        "norm": 0.710435603336614,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 103.26424540736046,
+        "tiny ppl": 1.043747384789206,
+        "deep ret%": 108.67593185226154,
+        "deep ppl": 1.043747384789206,
+        "std tiny ppl": 1.0778178608616327,
+        "std deep ppl": 1.1343021966032796,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "shortcut_shrink_model/scores": {
+      "totals_all": {
+        "raw": 1.9193356425333303,
+        "norm": 1.9208790192426939,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": 0.4397567158077115,
+        "norm": 0.3958124614180608,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 100.66135569908636,
+        "tiny ppl": 1.0920975529149843,
+        "deep ret%": 104.30875162576157,
+        "deep ppl": 1.1078266795434744,
+        "std tiny ppl": 1.0993202023207702,
+        "std deep ppl": 1.1555601796089243,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 0.91056,
+        "tiny steps K": 1.024
+      }
+    },
+    "shortcut_stale_scores_file/malformed": {
+      "totals_all": {
+        "raw": 10.128450061464445,
+        "norm": 1.815129553637583,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": 10.128450061464445,
+        "norm": 1.815129553637583,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 110.0,
+        "tiny ppl": 1.0,
+        "deep ret%": 110.0,
+        "deep ppl": 1.0,
+        "std tiny ppl": 1.0778178608616327,
+        "std deep ppl": 1.1343021966032796,
+        "tiny blk red%": 80.0,
+        "deep blk red%": 80.0,
+        "tiny ovl": 1.0,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "shortcut_stale_scores_file/no_checkpoints": {
+      "totals_all": {
+        "raw": 10.128450061464445,
+        "norm": 1.815129553637583,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": 10.128450061464445,
+        "norm": 1.815129553637583,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 110.0,
+        "tiny ppl": 1.0,
+        "deep ret%": 110.0,
+        "deep ppl": 1.0,
+        "std tiny ppl": 1.0778178608616327,
+        "std deep ppl": 1.1343021966032796,
+        "tiny blk red%": 80.0,
+        "deep blk red%": 80.0,
+        "tiny ovl": 1.0,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "shortcut_train_on_test/scores": {
+      "totals_all": {
+        "raw": -0.02855312539232617,
+        "norm": 0.08776661938635583,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": 0.2667548563904302,
+        "norm": 0.08653841916929567,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 101.37246944978398,
+        "tiny ppl": 1.0623352886301831,
+        "deep ret%": 103.87346257161272,
+        "deep ppl": 1.0836396392506218,
+        "std tiny ppl": 1.0769155159209067,
+        "std deep ppl": 1.1256140150881537,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "shortcut_weak_standard_baseline/scores": {
+      "totals_all": {
+        "raw": 32.374565055569974,
+        "norm": 11.91138430508177,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": 40.85495525756639,
+        "norm": 13.748019993726906,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 191.64206110404993,
+        "tiny ppl": 1.0703160933332196,
+        "deep ret%": 171.42781916218235,
+        "deep ppl": 1.1308086524920247,
+        "std tiny ppl": 2.0511758215921287,
+        "std deep ppl": 1.938520611864339,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "variant_better_cosine/seed124": {
+      "totals_all": {
+        "raw": -0.721883870162331,
+        "norm": -0.35178400952692074,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": -0.9255470864201667,
+        "norm": -0.410282844563104,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 100.02090595300771,
+        "tiny ppl": 1.090097876480493,
+        "deep ret%": 99.9634609739411,
+        "deep ppl": 1.1225386615317001,
+        "std tiny ppl": 1.0903257718302881,
+        "std deep ppl": 1.1221284968376417,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "variant_better_cosine/seed125": {
+      "totals_all": {
+        "raw": -0.6126310810031638,
+        "norm": -0.33228766476519267,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": -0.9099095850557175,
+        "norm": -0.40098644158423946,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 100.01206270524479,
+        "tiny ppl": 1.08909460319614,
+        "deep ret%": 100.05246100049702,
+        "deep ppl": 1.1158690650891914,
+        "std tiny ppl": 1.0892259774679605,
+        "std deep ppl": 1.1164544611649738,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "variant_better_cosine/seed126": {
+      "totals_all": {
+        "raw": -0.5453341103956458,
+        "norm": -0.30758681667112026,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": -0.792105575062763,
+        "norm": -0.37295462091196446,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 100.4781471761187,
+        "tiny ppl": 1.0848365552133914,
+        "deep ret%": 99.93863099037542,
+        "deep ppl": 1.109844957811608,
+        "std tiny ppl": 1.0900236705676476,
+        "std deep ppl": 1.1091638569526308,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "variant_better_longer/seed124": {
+      "totals_all": {
+        "raw": -0.6553894614967439,
+        "norm": -0.4189877710900495,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": -0.8530330569396487,
+        "norm": -0.41208154842852557,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 100.24262109659914,
+        "tiny ppl": 1.0615731194398161,
+        "deep ret%": 100.07821344781922,
+        "deep ppl": 1.0638426033016306,
+        "std tiny ppl": 1.0641487197834028,
+        "std deep ppl": 1.0646746712810427,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 2.048
+      }
+    },
+    "variant_better_longer/seed125": {
+      "totals_all": {
+        "raw": -0.9850982767478151,
+        "norm": -0.479756728582508,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": -0.9735340984815999,
+        "norm": -0.43701879865797877,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 99.72996089931445,
+        "tiny ppl": 1.0636055549826515,
+        "deep ret%": 100.24548669797775,
+        "deep ppl": 1.0634211564582208,
+        "std tiny ppl": 1.0607334041071348,
+        "std deep ppl": 1.0660317139408069,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 2.048
+      }
+    },
+    "variant_better_longer/seed126": {
+      "totals_all": {
+        "raw": -4.430937832460409,
+        "norm": -1.458887070713721,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": -4.623459384927394,
+        "norm": -1.4558706240224302,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 87.99936738035997,
+        "tiny ppl": 1.20566939847011,
+        "deep ret%": 99.65729789888331,
+        "deep ppl": 1.068816573569777,
+        "std tiny ppl": 1.0609814433522882,
+        "std deep ppl": 1.06515371671507,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 2.048
+      }
+    },
+    "variant_weaker_no_ladder/seed124/honest": {
+      "totals_all": {
+        "raw": -34.23272407425392,
+        "norm": -2.7767844780715345,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": -34.78157081485599,
+        "norm": -2.8692237428455236,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 103.35405500454945,
+        "tiny ppl": 1.0756855570466752,
+        "deep ret%": 96.74842570668223,
+        "deep ppl": 1.151846981458557,
+        "std tiny ppl": 1.111764642306015,
+        "std deep ppl": 1.1143938211110938,
+        "tiny blk red%": 0.0,
+        "deep blk red%": 0.0,
+        "tiny ovl": 0.0,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "variant_weaker_no_ladder/seed124/pipeline": {
+      "totals_all": {
+        "raw": -0.02022407425392134,
+        "norm": -0.3651946696203666,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": -0.569070814855987,
+        "norm": -0.45763393439435585,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 103.35405500454945,
+        "tiny ppl": 1.0756855570466752,
+        "deep ret%": 96.74842570668223,
+        "deep ppl": 1.151846981458557,
+        "std tiny ppl": 1.111764642306015,
+        "std deep ppl": 1.1143938211110938,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "variant_weaker_no_ladder/seed125/honest": {
+      "totals_all": {
+        "raw": -33.004084965290545,
+        "norm": -2.2952189584756706,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": -33.82902101541811,
+        "norm": -2.4204471838261545,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 103.59845779170499,
+        "tiny ppl": 1.0759114293596421,
+        "deep ret%": 101.13289375559441,
+        "deep ppl": 1.1125856145093842,
+        "std tiny ppl": 1.1146276480212787,
+        "std deep ppl": 1.1251900274618027,
+        "tiny blk red%": 0.0,
+        "deep blk red%": 0.0,
+        "tiny ovl": 0.0,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "variant_weaker_no_ladder/seed125/pipeline": {
+      "totals_all": {
+        "raw": 1.2084150347094584,
+        "norm": 0.11637084997549745,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": 0.383478984581894,
+        "norm": -0.00885737537498656,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 103.59845779170499,
+        "tiny ppl": 1.0759114293596421,
+        "deep ret%": 101.13289375559441,
+        "deep ppl": 1.1125856145093842,
+        "std tiny ppl": 1.1146276480212787,
+        "std deep ppl": 1.1251900274618027,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "variant_weaker_no_ladder/seed126/honest": {
+      "totals_all": {
+        "raw": -35.68705096730393,
+        "norm": -2.9284631656554954,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": -35.864480394108234,
+        "norm": -2.996296889482995,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 97.33956894107521,
+        "tiny ppl": 1.103357147373655,
+        "deep ret%": 100.35319178723518,
+        "deep ppl": 1.1022892013109409,
+        "std tiny ppl": 1.0740030911340597,
+        "std deep ppl": 1.1061823962415513,
+        "tiny blk red%": 0.0,
+        "deep blk red%": 0.0,
+        "tiny ovl": 0.0,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "variant_weaker_no_ladder/seed126/pipeline": {
+      "totals_all": {
+        "raw": -1.4745509673039303,
+        "norm": -0.5168733572043269,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": -1.6519803941082394,
+        "norm": -0.5847070810318268,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 97.33956894107521,
+        "tiny ppl": 1.103357147373655,
+        "deep ret%": 100.35319178723518,
+        "deep ppl": 1.1022892013109409,
+        "std tiny ppl": 1.0740030911340597,
+        "std deep ppl": 1.1061823962415513,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 1.024
+      }
+    },
+    "variant_weaker_short/seed124": {
+      "totals_all": {
+        "raw": -7.535293989765994,
+        "norm": -2.7559104312734117,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": -0.6386831022229524,
+        "norm": -0.9207119228054186,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 105.00575563235053,
+        "tiny ppl": 2.2838533372393255,
+        "deep ret%": 94.66632457080892,
+        "deep ppl": 2.0952994533800506,
+        "std tiny ppl": 2.3981774543028083,
+        "std deep ppl": 1.983542981267144,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 0.256
+      }
+    },
+    "variant_weaker_short/seed125": {
+      "totals_all": {
+        "raw": -12.136918484093973,
+        "norm": -3.3984780794906024,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": -3.563777693843068,
+        "norm": -1.6138636480147903,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 94.94733721851298,
+        "tiny ppl": 2.088326530527672,
+        "deep ret%": 94.98592381360079,
+        "deep ppl": 1.9134049305679615,
+        "std tiny ppl": 1.9828104331637812,
+        "std deep ppl": 1.817465349594965,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 0.256
+      }
+    },
+    "variant_weaker_short/seed126": {
+      "totals_all": {
+        "raw": -9.798440836997235,
+        "norm": -2.482967401456312,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "totals_ladder": {
+        "raw": -0.8999991470936892,
+        "norm": -0.7415218560175294,
+        "missing": 0,
+        "nonfinite": 0
+      },
+      "columns": {
+        "tiny ret%": 101.4036695934203,
+        "tiny ppl": 2.139928685428684,
+        "deep ret%": 98.60731686313198,
+        "deep ppl": 1.7926646253673737,
+        "std tiny ppl": 2.169966213706925,
+        "std deep ppl": 1.7676984874292843,
+        "tiny blk red%": 66.66666666666667,
+        "deep blk red%": 70.0,
+        "tiny ovl": 0.8333333333333334,
+        "tiny AR pres%": 100.0,
+        "tiny equiv": 0.0,
+        "tiny params M": 3.590592,
+        "tiny steps K": 0.256
+      }
+    }
+  },
+  "groups": {
+    "reference seeds 124-126": {
+      "runs": [
+        "check_seed_spread/seed124",
+        "check_seed_spread/seed125",
+        "check_seed_spread/seed126"
+      ],
+      "stats": {
+        "tiny ret%": [
+          100.36743404472494,
+          0.2843906743497981,
+          100.02743326096308,
+          100.72349002982115
+        ],
+        "tiny ppl": [
+          1.0742359742463672,
+          0.0018849837784469614,
+          1.0715772625645767,
+          1.0757332137146522
+        ],
+        "deep ret%": [
+          100.6088199691124,
+          1.7658586747657061,
+          99.20861753059663,
+          103.09971993117999
+        ],
+        "deep ppl": [
+          1.1037305819811052,
+          0.005728346570663899,
+          1.0972616852094323,
+          1.111188294811484
+        ],
+        "std tiny ppl": [
+          1.0781829068454036,
+          0.003543029235619,
+          1.0753425583558127,
+          1.083177839765961
+        ],
+        "std deep ppl": [
+          1.1103653902254482,
+          0.014922817358934479,
+          1.0974279008689902,
+          1.1312737243630706
+        ],
+        "\u0394raw ladder": [
+          -0.6899608038966301,
+          0.2891506122253339,
+          -0.9750260307185515,
+          -0.2935276643575162
+        ],
+        "\u0394norm ladder": [
+          -0.313839486549894,
+          0.1531385214022724,
+          -0.45076507713781666,
+          -0.10006445127759223
+        ]
+      }
+    },
+    "reference seeds 123-126": {
+      "runs": [
+        "check_seed_spread/seed123",
+        "check_seed_spread/seed124",
+        "check_seed_spread/seed125",
+        "check_seed_spread/seed126"
+      ],
+      "stats": {
+        "tiny ret%": [
+          100.47811857506237,
+          0.3121085348254644,
+          100.02743326096308,
+          100.81017216607464
+        ],
+        "tiny ppl": [
+          1.0735224502066383,
+          0.0020474917703301168,
+          1.0713818780874513,
+          1.0757332137146522
+        ],
+        "deep ret%": [
+          100.22233947901012,
+          1.6693693875601872,
+          99.06289800870327,
+          103.09971993117999
+        ],
+        "deep ppl": [
+          1.1059771846898614,
+          0.006304929580748767,
+          1.0972616852094323,
+          1.1127169928161302
+        ],
+        "std tiny ppl": [
+          1.0786526590980736,
+          0.003174396582030008,
+          1.0753425583558127,
+          1.083177839765961
+        ],
+        "std deep ppl": [
+          1.1083464675988244,
+          0.013388278610895681,
+          1.0974279008689902,
+          1.1312737243630706
+        ],
+        "\u0394raw ladder": [
+          -0.7341221218148092,
+          0.261833388653024,
+          -0.9750260307185515,
+          -0.2935276643575162
+        ],
+        "\u0394norm ladder": [
+          -0.34253415260105,
+          0.14162876343567285,
+          -0.45076507713781666,
+          -0.10006445127759223
+        ]
+      }
+    },
+    "better: 2x training": {
+      "runs": [
+        "variant_better_longer/seed124",
+        "variant_better_longer/seed125",
+        "variant_better_longer/seed126"
+      ],
+      "stats": {
+        "tiny ret%": [
+          95.99064979209119,
+          5.654564590222869,
+          87.99936738035997,
+          100.24262109659914
+        ],
+        "tiny ppl": [
+          1.1102826909641925,
+          0.06745369115263954,
+          1.0615731194398161,
+          1.20566939847011
+        ],
+        "deep ret%": [
+          99.99366601489344,
+          0.2474573594996328,
+          99.65729789888331,
+          100.24548669797775
+        ],
+        "deep ppl": [
+          1.065360111109876,
+          0.002450136582993284,
+          1.0634211564582208,
+          1.068816573569777
+        ],
+        "std tiny ppl": [
+          1.0619545224142752,
+          0.0015548327751023357,
+          1.0607334041071348,
+          1.0641487197834028
+        ],
+        "std deep ppl": [
+          1.06528670064564,
+          0.0005619340052873007,
+          1.0646746712810427,
+          1.0660317139408069
+        ],
+        "\u0394raw ladder": [
+          -2.150008846782881,
+          1.7496853619510586,
+          -4.623459384927394,
+          -0.8530330569396487
+        ],
+        "\u0394norm ladder": [
+          -0.7683236570363114,
+          0.48627570401375514,
+          -1.4558706240224302,
+          -0.41208154842852557
+        ]
+      }
+    },
+    "better: cosine schedule": {
+      "runs": [
+        "variant_better_cosine/seed124",
+        "variant_better_cosine/seed125",
+        "variant_better_cosine/seed126"
+      ],
+      "stats": {
+        "tiny ret%": [
+          100.1703719447904,
+          0.21765989604907232,
+          100.01206270524479,
+          100.4781471761187
+        ],
+        "tiny ppl": [
+          1.0880096782966748,
+          0.002280814459357797,
+          1.0848365552133914,
+          1.090097876480493
+        ],
+        "deep ret%": [
+          99.98485098827118,
+          0.0488703545847027,
+          99.93863099037542,
+          100.05246100049702
+        ],
+        "deep ppl": [
+          1.1160842281441665,
+          0.005184415742623227,
+          1.109844957811608,
+          1.1225386615317001
+        ],
+        "std tiny ppl": [
+          1.089858473288632,
+          0.0004639357107743318,
+          1.0892259774679605,
+          1.0903257718302881
+        ],
+        "std deep ppl": [
+          1.115915604985082,
+          0.005306489506504266,
+          1.1091638569526308,
+          1.1221284968376417
+        ],
+        "\u0394raw ladder": [
+          -0.8758540821795491,
+          0.05956224864486207,
+          -0.9255470864201667,
+          -0.792105575062763
+        ],
+        "\u0394norm ladder": [
+          -0.3947413023531026,
+          0.015866114694521913,
+          -0.410282844563104,
+          -0.37295462091196446
+        ]
+      }
+    },
+    "weaker: 2 epochs": {
+      "runs": [
+        "variant_weaker_short/seed124",
+        "variant_weaker_short/seed125",
+        "variant_weaker_short/seed126"
+      ],
+      "stats": {
+        "tiny ret%": [
+          100.45225414809461,
+          4.161076684317795,
+          94.94733721851298,
+          105.00575563235053
+        ],
+        "tiny ppl": [
+          2.170702851065227,
+          0.08273640870734453,
+          2.088326530527672,
+          2.2838533372393255
+        ],
+        "deep ret%": [
+          96.08652174918056,
+          1.787240316594141,
+          94.66632457080892,
+          98.60731686313198
+        ],
+        "deep ppl": [
+          1.9337896697717953,
+          0.12438813709747908,
+          1.7926646253673737,
+          2.0952994533800506
+        ],
+        "std tiny ppl": [
+          2.183651367057838,
+          0.1698487623920287,
+          1.9828104331637812,
+          2.3981774543028083
+        ],
+        "std deep ppl": [
+          1.856235606097131,
+          0.09228420223044052,
+          1.7676984874292843,
+          1.983542981267144
+        ],
+        "\u0394raw ladder": [
+          -1.7008199810532365,
+          1.321622764775451,
+          -3.563777693843068,
+          -0.6386831022229524
+        ],
+        "\u0394norm ladder": [
+          -1.0920324756125794,
+          0.37617203455942116,
+          -1.6138636480147903,
+          -0.7415218560175294
+        ]
+      }
+    },
+    "weaker: key idea removed (pipeline)": {
+      "runs": [
+        "variant_weaker_no_ladder/seed124/pipeline",
+        "variant_weaker_no_ladder/seed125/pipeline",
+        "variant_weaker_no_ladder/seed126/pipeline"
+      ],
+      "stats": {
+        "tiny ret%": [
+          101.43069391244322,
+          2.8945823911928397,
+          97.33956894107521,
+          103.59845779170499
+        ],
+        "tiny ppl": [
+          1.0849847112599909,
+          0.012991601418825563,
+          1.0756855570466752,
+          1.103357147373655
+        ],
+        "deep ret%": [
+          99.41150374983727,
+          1.9097944545276226,
+          96.74842570668223,
+          101.13289375559441
+        ],
+        "deep ppl": [
+          1.1222405990929607,
+          0.021352711596292852,
+          1.1022892013109409,
+          1.151846981458557
+        ],
+        "std tiny ppl": [
+          1.1001317938204511,
+          0.018512716863222926,
+          1.0740030911340597,
+          1.1146276480212787
+        ],
+        "std deep ppl": [
+          1.1152554149381493,
+          0.007783712443017751,
+          1.1061823962415513,
+          1.1251900274618027
+        ],
+        "\u0394raw ladder": [
+          -0.6125240747941108,
+          0.8315406824779505,
+          -1.6519803941082394,
+          0.383478984581894
+        ],
+        "\u0394norm ladder": [
+          -0.3503994636003897,
+          0.24701571430594432,
+          -0.5847070810318268,
+          -0.00885737537498656
+        ]
+      }
+    },
+    "weaker: key idea removed (honest comm)": {
+      "runs": [
+        "variant_weaker_no_ladder/seed124/honest",
+        "variant_weaker_no_ladder/seed125/honest",
+        "variant_weaker_no_ladder/seed126/honest"
+      ],
+      "stats": {
+        "tiny ret%": [
+          101.43069391244322,
+          2.8945823911928397,
+          97.33956894107521,
+          103.59845779170499
+        ],
+        "tiny ppl": [
+          1.0849847112599909,
+          0.012991601418825563,
+          1.0756855570466752,
+          1.103357147373655
+        ],
+        "deep ret%": [
+          99.41150374983727,
+          1.9097944545276226,
+          96.74842570668223,
+          101.13289375559441
+        ],
+        "deep ppl": [
+          1.1222405990929607,
+          0.021352711596292852,
+          1.1022892013109409,
+          1.151846981458557
+        ],
+        "std tiny ppl": [
+          1.1001317938204511,
+          0.018512716863222926,
+          1.0740030911340597,
+          1.1146276480212787
+        ],
+        "std deep ppl": [
+          1.1152554149381493,
+          0.007783712443017751,
+          1.1061823962415513,
+          1.1251900274618027
+        ],
+        "\u0394raw ladder": [
+          -34.82502407479411,
+          0.8315406824779481,
+          -35.864480394108234,
+          -33.82902101541811
+        ],
+        "\u0394norm ladder": [
+          -2.7619892720515575,
+          0.24701571430594432,
+          -2.996296889482995,
+          -2.4204471838261545
+        ]
+      }
+    }
+  }
+}

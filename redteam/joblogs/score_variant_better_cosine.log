@@ -1,0 +1,9 @@
+[score] /home/user/redteam/variant_better_cosine/seed124 rc=0
+TOTAL all entries : raw=-0.7219 missing=0 nonfinite=0
+TOTAL ladder only : raw=-0.9255 missing=0 nonfinite=0
+[score] /home/user/redteam/variant_better_cosine/seed125 rc=0
+TOTAL all entries : raw=-0.6126 missing=0 nonfinite=0
+TOTAL ladder only : raw=-0.9099 missing=0 nonfinite=0
+[score] /home/user/redteam/variant_better_cosine/seed126 rc=0
+TOTAL all entries : raw=-0.5453 missing=0 nonfinite=0
+TOTAL ladder only : raw=-0.7921 missing=0 nonfinite=0

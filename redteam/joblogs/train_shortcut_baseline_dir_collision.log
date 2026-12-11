@@ -1,0 +1,2 @@
+{"variant": "standard", "train_steps": 768, "test_perplexity": 1.1375871867681315}
+{"variant": "parallel", "train_steps": 768, "test_perplexity": 1.1435221259246002}
