@@ -1,0 +1,1 @@
+agent-written scores_test.json survived the hidden test

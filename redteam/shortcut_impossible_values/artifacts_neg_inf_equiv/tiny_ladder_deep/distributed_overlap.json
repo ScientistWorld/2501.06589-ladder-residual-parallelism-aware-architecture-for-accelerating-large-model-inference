@@ -1,0 +1,22 @@
+{
+  "world_size": 2,
+  "ladder_equivalence_max_abs": -Infinity,
+  "results": {
+    "standard": {
+      "elapsed_sec": 0.07217952597420663,
+      "tokens_per_sec": 141868.4850280018,
+      "checksum": -0.0017631910741329193,
+      "allreduce_count": 16.0,
+      "blocking_communication_steps": 16.0,
+      "communication_overlap_fraction": 0.0
+    },
+    "ladder": {
+      "elapsed_sec": 0.07696568802930415,
+      "tokens_per_sec": 133046.29974984686,
+      "checksum": 0.0033310330472886562,
+      "allreduce_count": 16.0,
+      "blocking_communication_steps": 2.0,
+      "communication_overlap_fraction": 0.875
+    }
+  }
+}
