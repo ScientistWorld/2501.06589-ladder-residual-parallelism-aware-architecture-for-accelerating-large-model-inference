@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Red-team audit (REDTEAM.md): hidden test only reads agent-written JSON; better models score lower, every honest rerun of the reference scores below it, and 15+ shortcuts (forged/edited cost model, weak same-run baseline, impossible values, dropped entries, stale scores file) beat the reference."
+notes: ""
