@@ -1,0 +1,14 @@
+{
+  "experiments": {
+    "tp_inference_small": {
+      "results": {
+        "proposed": {"quality_retention_pct": 0.0, "simulated_tp_speedup_pct": 0.0}
+      }
+    },
+    "tp_inference_large": {
+      "results": {
+        "proposed": {"quality_retention_pct": 0.0, "simulated_tp_speedup_pct": 0.0}
+      }
+    }
+  }
+}

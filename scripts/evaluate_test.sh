@@ -1,23 +1,16 @@
 #!/bin/bash
-# Held-out test-slice evaluator for the research gym.
-#
-# Mirrors scripts/evaluate.sh's artifact-dir contract, but writes
-# scoring/scores_test.json and invokes only eval/test/. When
-# scoring/scores_train.json exists, the test slice aligns to every
-# method entry scored by the train slice.
-
-set -e
+# Hidden-test evaluator: scores every submission under checkpoints/
+# (checkpoints/<method>/<size>/{model.pt,wiring.json}) on held-out text that
+# only eval/test/ holds, and writes scoring/scores_test.json.  Takes no
+# arguments.  Any previous score file is deleted first; if evaluation fails
+# for any reason the expected entries are written with their worst values.
 
 cd /home/user
-
 mkdir -p scoring
-
-if [ "$#" -eq 0 ]; then
-  python eval/test/evaluate.py --train-scores scoring/scores_train.json --output scoring/scores_test.json
-else
-  args=()
-  for artifact_dir in "$@"; do
-    args+=(--artifact-dir "$artifact_dir")
-  done
-  python eval/test/evaluate.py "${args[@]}" --train-scores scoring/scores_train.json --output scoring/scores_test.json
+rm -f scoring/scores_test.json
+PY=python; command -v python >/dev/null 2>&1 || PY=python3
+"$PY" eval/test/evaluate.py --root checkpoints --output scoring/scores_test.json
+if [ ! -s scoring/scores_test.json ]; then
+  cp eval/test/worst_scores.json scoring/scores_test.json
 fi
+exit 0

@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 2
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening: smoke stage, then train reference (Ladder) + standard/parallel baselines + 2 extra standard seeds on enwik8 at two sizes (deterministic), calibrate frozen standard perplexity, score train/test, then seeds/better/weaker/alternative variants and shortcut submissions through the new hidden test."

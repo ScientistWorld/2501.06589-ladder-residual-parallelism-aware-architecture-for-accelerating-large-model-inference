@@ -1,37 +1,13 @@
 #!/bin/bash
-# Evaluation script — the standard way to evaluate work in this environment.
+# Visible evaluation (same measurement as the hidden test, on the enwik8
+# validation slice).  Scores every submission directory under checkpoints/
+# (checkpoints/<method>/<size>/{model.pt,wiring.json}) and writes
+# scoring/scores.json.  Uses only eval/ code; never imports method/.
 #
-# This script must be SELF-CONTAINED using only code in eval/.
-# Do NOT import from method/ — evaluate.sh must work even when the
-# paper's method code is hidden from a scientist agent.
-#
-# Design it so that anyone following the same output format can run
-# this script to evaluate their results.
-#
-# OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
-# Experiment and metric names must match the keys in scoring/reference.json.
-# This file is read by the system for automated comparison.
-#
-# Example usage:
-#   ./evaluate.sh                                                   # evaluate default artifacts
-#   ./evaluate.sh checkpoints/run_a checkpoints/run_b               # evaluate multiple artifact dirs
-#
-# Called from run.sh after training, or independently.
-
-set -e
+# Usage: bash scripts/evaluate.sh
 
 cd /home/user
-
 mkdir -p scoring
-
-if [ "$#" -eq 0 ]; then
-  python eval/evaluate_ladder.py --output scoring/scores.json
-else
-  args=()
-  for artifact_dir in "$@"; do
-    args+=(--artifact-dir "$artifact_dir")
-  done
-  python eval/evaluate_ladder.py "${args[@]}" --output scoring/scores.json
-fi
+rm -f scoring/scores.json
+PY=python; command -v python >/dev/null 2>&1 || PY=python3
+"$PY" eval/train/evaluate.py --root checkpoints --output scoring/scores.json

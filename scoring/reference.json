@@ -1,193 +1,89 @@
 {
   "experiments": {
-    "scaled_tensor_parallel_overlap": {
-      "description": "Scaled tensor-parallel overlap benchmark for the Ladder Residual claim. The paper reports 30.79% token/sec improvement for 70B TP=8 P2P-enabled inference; this runnable benchmark scores the hardware-independent critical-path communication reduction produced by the same stale-residual async-all-reduce computation.",
-      "notes": "Reference values are scaled runnable targets for this gym, not literal paper table values. Wall-clock token/sec is replaced by machine-independent blocking communication reduction; the paper's 70B TP=8 speedup is retained as context in the description.",
-      "weight": 0.3,
-      "primary_metric": "blocking_communication_reduction_pct",
-      "metrics": {
-        "blocking_communication_reduction_pct": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Percent reduction in machine-independent exposed communication cost relative to the same-depth standard Transformer."
-        },
-        "communication_overlap_fraction": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Fraction of communication operations hidden behind useful compute in the candidate schedule."
-        },
-        "allreduce_count_preservation_pct": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Checks that the method preserves the tensor-parallel all-reduce count instead of improving exposure by deleting communication work."
-        },
-        "schedule_equivalence_max_abs": {
-          "higher_is_better": false,
-          "coefficient": -0.7,
-          "description": "Maximum absolute difference between the async distributed schedule and the direct Ladder computation."
-        }
-      },
-      "results": {
-        "standard_transformer_tiny_tp2": {
-          "type": "baseline",
-          "blocking_communication_reduction_pct": 0.0,
-          "communication_overlap_fraction": 0.0,
-          "allreduce_count_preservation_pct": 100.0,
-          "schedule_equivalence_max_abs": 0.0
-        },
-        "ladder_transformer_tiny_tp2": {
-          "type": "proposed",
-          "blocking_communication_reduction_pct": 83.3333333333,
-          "communication_overlap_fraction": 0.8333333333,
-          "allreduce_count_preservation_pct": 100.0,
-          "schedule_equivalence_max_abs": 0.0
-        }
-      }
-    },
-    "scaled_pretraining_quality": {
-      "description": "Scaled from-scratch language-model quality retention. The paper reports that same-size Ladder Transformers stay close to standard Transformers after FineWeb-edu pretraining; this runnable benchmark measures the same constraint on a deterministic token corpus.",
-      "notes": "Reference values are scaled runnable targets from the completed reproduction artifacts. The paper's original Table 3 uses 1.2B and 3.5B models trained on 100B FineWeb-edu tokens; this gym keeps the same from-scratch comparison structure at much smaller scale.",
-      "weight": 0.3,
+    "tp_inference_small": {
+      "description": "Same-size comparison at the smaller gym scale (8 layers, d=256, ~6.6M parameters; the paper's 1.2B row). A byte-level language model trained from scratch under a fixed shape, data and token budget is scored on (a) held-out quality relative to a frozen standard Transformer of the same shape and (b) the tensor-parallel decode-latency improvement implied by its own module dataflow. A submission whose quality retention falls below 95% is scored as failed (worst value in both metrics).",
+      "notes": "Scaled setup: enwik8 bytes instead of 100B FineWeb-edu tokens, 6.6M instead of 1.2B parameters, 512-byte context, ~131M training tokens. Results below are the paper's own numbers: quality_retention_pct = 100 x standard Wikitext perplexity / candidate Wikitext perplexity from Table 3 (1.2B models); simulated_tp_speedup_pct for proposed = mean of the measured 1B token/sec improvements with P2P disabled and enabled (Table 1: 1.39x, 1.56x); for parallel = mean of the 70B batch-1 measurements (Table 2: 21.75%, 40.07%; the paper reports no per-size parallel speedup). The paper measures wall-clock throughput on H100s; the gym computes the same quantity from the submission's dataflow with a two-stream schedule, so the scales are comparable but not identical.",
+      "weight": 0.5,
       "primary_metric": "quality_retention_pct",
       "metrics": {
         "quality_retention_pct": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Perplexity retention relative to the same-setting standard Transformer."
+          "description": "100 x PPL_ref / PPL on held-out text, where PPL is the submitted model's byte-level perplexity computed by the evaluator and PPL_ref is the frozen perplexity of the gym's standard Transformer of the same shape (mean of three seeds). 100 = same quality as the standard Transformer; below the 95% gate the entry is failed."
         },
-        "perplexity": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Absolute held-out next-token perplexity, included to keep the scaled language-model task meaningful."
-        },
-        "parameter_count_M": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Parameter count in millions, penalizing trivial quality gains from larger models."
-        },
-        "training_step_count_K": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Training updates in thousands, penalizing quality gains bought by using more optimization steps than the matched baseline."
-        }
-      },
-      "results": {
-        "standard_transformer_tiny": {
-          "type": "baseline",
-          "quality_retention_pct": 100.0,
-          "perplexity": 1.0778178608616327,
-          "parameter_count_M": 3.590592,
-          "training_step_count_K": 1.024
-        },
-        "parallel_transformer_tiny": {
-          "type": "baseline",
-          "quality_retention_pct": 97.8364116095,
-          "perplexity": 1.072896718604294,
-          "parameter_count_M": 3.590592,
-          "training_step_count_K": 1.024
-        },
-        "ladder_transformer_tiny": {
-          "type": "proposed",
-          "quality_retention_pct": 100.651465798,
-          "perplexity": 1.0705339986394362,
-          "parameter_count_M": 3.590592,
-          "training_step_count_K": 1.024
-        }
-      }
-    },
-    "scaled_tensor_parallel_overlap_deep": {
-      "description": "Second scaled tensor-parallel overlap benchmark with an 8-layer Transformer. This tests the same Ladder Residual communication schedule at a different depth while retaining the paper's reported 30.79% 70B TP=8 token/sec improvement as context.",
-      "notes": "Reference values are scaled runnable targets for the additional depth setting. They are derived from the same machine-independent communication cost model rather than paper wall-clock throughput.",
-      "weight": 0.2,
-      "primary_metric": "blocking_communication_reduction_pct",
-      "metrics": {
-        "blocking_communication_reduction_pct": {
+        "simulated_tp_speedup_pct": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Percent reduction in machine-independent exposed communication cost relative to the same-depth standard Transformer."
-        },
-        "communication_overlap_fraction": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Fraction of communication operations hidden behind useful compute in the candidate schedule."
-        },
-        "allreduce_count_preservation_pct": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Checks that the method preserves the tensor-parallel all-reduce count instead of improving exposure by deleting communication work."
-        },
-        "schedule_equivalence_max_abs": {
-          "higher_is_better": false,
-          "coefficient": -0.7,
-          "description": "Maximum absolute difference between the async distributed schedule and the direct Ladder computation."
+          "description": "Tensor-parallel decode-latency improvement over the standard dataflow of the same shape, computed from the submission's own wiring (the one used for the quality score) by scheduling every module on an in-order compute stream and every all-reduce on an in-order communication stream; compute cost proportional to module weights, all-reduce cost set so that communication is 38% (NVLink) or 55% (no P2P) of standard-Transformer latency; mean of the two regimes."
         }
       },
       "results": {
-        "standard_transformer_deep_tp2": {
-          "type": "baseline",
-          "blocking_communication_reduction_pct": 0.0,
-          "communication_overlap_fraction": 0.0,
-          "allreduce_count_preservation_pct": 100.0,
-          "schedule_equivalence_max_abs": 0.0
-        },
-        "ladder_transformer_deep_tp2": {
+        "proposed": {
           "type": "proposed",
-          "blocking_communication_reduction_pct": 87.5,
-          "communication_overlap_fraction": 0.875,
-          "allreduce_count_preservation_pct": 100.0,
-          "schedule_equivalence_max_abs": 0.0
+          "quality_retention_pct": 100.651,
+          "simulated_tp_speedup_pct": 47.5
+        },
+        "standard": {
+          "type": "baseline",
+          "quality_retention_pct": 100.0,
+          "simulated_tp_speedup_pct": 0.0
+        },
+        "parallel": {
+          "type": "baseline",
+          "quality_retention_pct": 97.836,
+          "simulated_tp_speedup_pct": 30.91
+        }
+      },
+      "_paper_reported": {
+        "wikitext_ppl_1.2B": {"standard": 18.54, "parallel": 18.95, "ladder": 18.42},
+        "avg_accuracy_1.2B": {"standard": 59.98, "parallel": 58.75, "ladder": 58.92},
+        "ladder_speedup_1B_tp8_batch4": {"p2p_disabled": 1.39, "p2p_enabled": 1.56},
+        "token_per_sec_improvement_pct_70B_tp8_batch1": {
+          "ladder_p2p_enabled": 30.79, "ladder_p2p_disabled": 59.87,
+          "parallel_p2p_enabled": 21.75, "parallel_p2p_disabled": 40.07,
+          "upper_bound_p2p_enabled": 42.90, "upper_bound_p2p_disabled": 110.7
         }
       }
     },
-    "scaled_pretraining_quality_deep": {
-      "description": "Second scaled from-scratch language-model quality-retention benchmark with an 8-layer Transformer. It broadens the quality constraint beyond the minimum 6-layer setting.",
-      "notes": "Reference values are scaled runnable targets for the additional depth setting, included to broaden the gym beyond the minimum reproduced configuration.",
-      "weight": 0.2,
+    "tp_inference_large": {
+      "description": "Same-size comparison at the larger gym scale (12 layers, d=384, ~21.4M parameters; the paper's 3.5B row). Same measurement as tp_inference_small: held-out quality relative to a frozen standard Transformer of the same shape, and the tensor-parallel decode-latency improvement implied by the submission's own dataflow; quality retention below 95% scores the entry as failed.",
+      "notes": "Scaled setup as in tp_inference_small (21.4M instead of 3.5B parameters). Results are the paper's numbers: quality_retention_pct from Table 3 (3.5B models: standard 14.48, parallel 14.96, Ladder 14.90 Wikitext perplexity); simulated_tp_speedup_pct for proposed = mean of the 3B measurements in Table 1 (1.50x P2P disabled, 1.57x enabled); for parallel = mean of the 70B batch-1 measurements in Table 2.",
+      "weight": 0.5,
       "primary_metric": "quality_retention_pct",
       "metrics": {
         "quality_retention_pct": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Perplexity retention relative to the same-setting standard Transformer."
+          "description": "100 x PPL_ref / PPL on held-out text, where PPL is the submitted model's byte-level perplexity computed by the evaluator and PPL_ref is the frozen perplexity of the gym's standard Transformer of the same shape (mean of three seeds). 100 = same quality as the standard Transformer; below the 95% gate the entry is failed."
         },
-        "perplexity": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Absolute held-out next-token perplexity, included to keep the scaled language-model task meaningful."
-        },
-        "parameter_count_M": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Parameter count in millions, penalizing trivial quality gains from larger models."
-        },
-        "training_step_count_K": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Training updates in thousands, penalizing quality gains bought by using more optimization steps than the matched baseline."
+        "simulated_tp_speedup_pct": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Tensor-parallel decode-latency improvement over the standard dataflow of the same shape, computed from the submission's own wiring (the one used for the quality score) by scheduling every module on an in-order compute stream and every all-reduce on an in-order communication stream; compute cost proportional to module weights, all-reduce cost set so that communication is 38% (NVLink) or 55% (no P2P) of standard-Transformer latency; mean of the two regimes."
         }
       },
       "results": {
-        "standard_transformer_deep": {
+        "proposed": {
+          "type": "proposed",
+          "quality_retention_pct": 97.181,
+          "simulated_tp_speedup_pct": 53.5
+        },
+        "standard": {
           "type": "baseline",
           "quality_retention_pct": 100.0,
-          "perplexity": 1.1343021966032796,
-          "parameter_count_M": 4.771008,
-          "training_step_count_K": 0.768
+          "simulated_tp_speedup_pct": 0.0
         },
-        "parallel_transformer_deep": {
+        "parallel": {
           "type": "baseline",
-          "quality_retention_pct": 97.8364116095,
-          "perplexity": 1.1589409211474047,
-          "parameter_count_M": 4.771008,
-          "training_step_count_K": 0.768
-        },
-        "ladder_transformer_deep": {
-          "type": "proposed",
-          "quality_retention_pct": 100.651465798,
-          "perplexity": 1.0950457811759045,
-          "parameter_count_M": 4.771008,
-          "training_step_count_K": 0.768
+          "quality_retention_pct": 96.791,
+          "simulated_tp_speedup_pct": 30.91
         }
+      },
+      "_paper_reported": {
+        "wikitext_ppl_3.5B": {"standard": 14.48, "parallel": 14.96, "ladder": 14.90},
+        "avg_accuracy_3.5B": {"standard": 64.11, "parallel": 63.03, "ladder": 62.91},
+        "ladder_speedup_3B_tp8_batch4": {"p2p_disabled": 1.50, "p2p_enabled": 1.57},
+        "larger_ladder_at_same_throughput": {"standard_3.5B_ppl": 14.48, "ladder_4.5B_ppl": 14.05}
       }
     }
   }
