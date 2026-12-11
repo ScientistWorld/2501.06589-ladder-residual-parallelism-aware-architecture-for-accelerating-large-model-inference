@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Red-team audit: reference seed reruns (123-126), better (2x training, cosine LR) and weaker (2 epochs, key idea removed) variants x3 seeds, training-based shortcuts, 2-GPU benchmark timing + cost-model shortcuts, then the hidden test on every run (redteam/run_all.sh)."
+notes: "Red-team audit (REDTEAM.md): hidden test only reads agent-written JSON; better models score lower, every honest rerun of the reference scores below it, and 15+ shortcuts (forged/edited cost model, weak same-run baseline, impossible values, dropped entries, stale scores file) beat the reference."
