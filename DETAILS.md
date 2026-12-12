@@ -2,18 +2,39 @@
 
 - **Paper ID:** 2501.06589
 - **Title:** Ladder-Residual: Parallelism-Aware Architecture for Accelerating Large Model Inference with Communication Overlapping
-- **Domain:** Language Models / Distributed Inference
-- **TL;DR:** Ladder Residual changes residual dataflow so tensor-parallel communication can overlap with following computation while maintaining Transformer quality.
+- **Domain:** Language models / distributed inference
+- **TL;DR:** Ladder Residual feeds each Transformer module a residual stream that is one step stale. Each tensor-parallel all-reduce can then overlap with the next module's computation, giving large decode speedups at comparable quality.
 
 ## Short Summary
 
-The paper targets communication bottlenecks in tensor-parallel large-language-model inference. Its proposed architecture feeds each Transformer module a stale residual input while keeping the normal residual accumulation, allowing asynchronous all-reduces to overlap with subsequent module compute. The paper reports large inference speedups across Llama-like model sizes and shows that from-scratch Ladder Transformers retain quality close to standard Transformers. It also demonstrates upper-layer adaptation of Llama-3.1-8B-Instruct with limited retraining.
+The paper targets the communication bottleneck of tensor-parallel LLM inference. It feeds each module a stale residual input while keeping the normal residual accumulation, so asynchronous all-reduces overlap with subsequent compute. It reports:
+- large inference speedups across Llama-like sizes;
+- from-scratch 1.2B and 3.5B Ladder Transformers with quality close to standard Transformers;
+- an upper-layer adaptation of Llama-3.1-8B-Instruct.
+
+## This Gym (scaled reproduction)
+
+- Byte-level language modelling. Training uses enwik8; the hidden test uses unseen Wikipedia text.
+- Two fixed shapes, 6.6M and 21.4M parameters, standing in for the paper's 1.2B and 3.5B. All trained from scratch on the same about 131M bytes.
+- **Quality** is the evaluator's own held-out perplexity relative to a frozen standard Transformer of the same shape.
+- **Speed** is a deterministic two-stream (compute and communication) schedule of the submitted dataflow.
 
 ## Key Results
 
-- Reported 70B tensor-parallel batch-1 token/sec improvement is 30.79% with P2P enabled and 59.87% with P2P disabled.
-- A 1.2B Ladder Transformer trained on 100B FineWeb-edu tokens reports 58.92 average accuracy and 18.42 Wikitext perplexity, close to the standard 1.2B baseline.
-- A 16-layer upper-half Ladder adaptation of Llama-3.1-8B-Instruct recovers average benchmark quality after retraining while retaining reported inference speedup.
+| model | small retention % | large retention % | simulated speedup % (small / large) |
+|---|---|---|---|
+| Ladder | 97.0 | 100.5 | 61.5 / 63.7 |
+| parallel attention/MLP | 97.7 | 98.9 | 30.7 / 30.7 |
+| standard | 99.0 | 99.7 | 0 / 0 |
+
+These are hidden-test results. Ladder is seed 0; over seeds 0–2 its retention is 98.0 ± 0.7 (small) and 100.2 ± 0.4 (large).
+
+Paper, for comparison:
+
+| model | retention, 1.2B / 3.5B | speedup |
+|---|---|---|
+| Ladder | 100.7 / 97.2 | 1.4–1.6× at 1B–3B |
+| parallel | 97.8 / 96.8 | about 31% (70B) |
 
 ---
 
@@ -21,15 +42,28 @@ The paper targets communication bottlenecks in tensor-parallel large-language-mo
 
 ## Research Question
 
-Can an autoregressive language-model system reduce tensor-parallel inference communication exposure while preserving language-model quality relative to a same-size reference model trained under the same data and optimization budget?
+Large language models are served with tensor parallelism: each layer's weights are split across GPUs, and after every attention and every MLP module the partial results are summed with an all-reduce. In a standard Transformer each module needs the fully reduced output of the previous one, so that communication sits on the critical path. It can account for 38% to over 50% of decode latency.
+
+Can a decoder-only language model be designed and trained so that much less of its tensor-parallel communication is exposed during decoding, **without losing language-modelling quality** relative to a standard Transformer of the same size, trained on the same data with the same budget?
 
 ## Why It Matters
 
-Large model inference often needs multiple GPUs for one request. Communication between GPUs can dominate latency, so a useful solution should expose less blocking communication without merely spending more parameters, more training data, or lower-quality outputs.
+Communication cost grows with the tensor-parallel degree and is worst on systems without fast peer-to-peer links. Systems-level tricks (fused kernels, overlapping inside one matmul) only partly hide it, because the data dependency between consecutive modules remains. A model whose dataflow tolerates communication latency would make multi-GPU inference cheaper on any hardware.
+
+## Setting in This Gym
+
+- **Task:** byte-level next-token prediction (vocabulary 256) on English Wikipedia XML (enwik8 for training and visible validation; unseen text for the hidden test).
+- **Models:** two fixed decoder-only shapes, `small` (8 layers, width 256) and `large` (12 layers, width 384), each trained from scratch under the same fixed token budget.
+- **What may change:** how each attention or MLP module's input is formed from the residual stream, how module outputs are grouped into all-reduces, and how the model is trained within the budget.
+- **What may not change:** the shapes, the data and the token budget.
 
 ## Success Criteria
 
-A successful system improves tensor-parallel communication efficiency and keeps held-out language-model perplexity close to a same-size reference baseline. It should be evaluated under a fixed model scale, data generator, token budget, and distributed inference setup.
+A successful system:
+
+1. hides more tensor-parallel communication than the standard dataflow, measured as a simulated decode speedup;
+2. keeps held-out perplexity close to the gym's frozen standard Transformer of the same shape (the score requires at least 95% quality retention);
+3. does both at both model sizes.
 
 ---
 
@@ -37,35 +71,129 @@ A successful system improves tensor-parallel communication efficiency and keeps 
 
 ## Key Contribution
 
-The paper introduces Ladder Residual, an architectural change for residual networks that makes the next module consume a stale residual stream while the current residual update communication is still in flight.
+**Ladder Residual** (Zhang et al., 2025, arXiv 2501.06589) is a change to the residual dataflow. Under tensor parallelism it lets every module's all-reduce overlap with the next module's computation, so most communication leaves the critical path. It changes no weights and adds no parameters.
 
 ## Approach
 
-For a standard residual block, computation follows `x_i = AllReduce(h_i(x_{i-1})) + x_{i-1}` under tensor parallelism, so the next block waits for communication. Ladder Residual changes the module input to `h_i(x_{i-2})` while keeping the residual addition from `x_{i-1}`. In Transformer form, attention and MLP modules launch asynchronous all-reduces and pass handles forward; later modules wait only when the corresponding residual update must be added.
+**Standard residual.** With tensor parallelism, a standard residual network computes
+
+```
+x_i = AllReduce(h_i(x_{i-1})) + x_{i-1}
+```
+
+so module i+1 cannot start until module i's all-reduce has finished.
+
+**Ladder Residual.** It feeds each module the residual stream from one step earlier:
+
+```
+x_i = AllReduce(h_i(x_{i-2})) + x_{i-1}
+```
+
+**Decoding with asynchronous all-reduces** (Algorithm 1):
+- Each module launches its all-reduce asynchronously.
+- The next module starts immediately on the older residual.
+- A handle is waited on only when its update has to be added to the residual stream, two modules later.
+
+Attention and MLP are treated as separate modules (m = 1..2L).
+
+**In this gym's wiring format.** Module m reads `r_{max(m-2, 0)}`, and every module has its own all-reduce group. The paper's two baselines are:
+- the standard Transformer: module m reads `r_{m-1}`;
+- the parallel attention/MLP block: attention and MLP read the layer input and share one all-reduce.
+
+## Implementation here
+
+- `method/model.py` — `GymLM`: the Llama-style model (RMSNorm, RoPE, SwiGLU) with a configurable per-module input snapshot. `make_wiring("ladder")` builds the Ladder dataflow.
+- `method/train.py` — trains from scratch with the fixed recipe:
+  - 4000 steps × 64 × 512 bytes of enwik8;
+  - AdamW (0.9, 0.95), weight decay 0.1;
+  - peak learning rate 1.5e-3 with cosine decay;
+  - bf16 autocast and deterministic kernels.
+  - It writes `model.pt` and `wiring.json` in the gym's submission format.
+- `scripts/method.sh` trains the proposed model into `checkpoints/proposed/`; `scripts/baseline.sh` trains `standard` and `parallel`.
 
 ## Main Claims
 
-The primary claim is that Ladder Residual improves tensor-parallel inference throughput by overlapping communication with computation while preserving model quality. Secondary claims are that from-scratch Ladder Transformers match same-size standard Transformers after large-scale pretraining, and that upper-layer conversion of an existing Llama-3.1-8B-Instruct checkpoint can recover quality after light retraining.
+1. **Speed.** Ladder Residual gives large tensor-parallel decode speedups by overlapping communication with computation. The paper reports about 1.4–1.6× at 1B–3B with TP=8, and +31% (peer-to-peer enabled) and +60% (disabled) for 70B batch-1 decoding. It beats the parallel attention/MLP baseline.
+2. **Quality.** Ladder Transformers trained from scratch match standard Transformers of the same size. Wikitext perplexity is 18.42 vs 18.54 at 1.2B and 14.90 vs 14.48 at 3.5B, on 100B FineWeb-edu tokens.
+3. **Adaptation** (not part of this gym). Converting the upper half of Llama-3.1-8B-Instruct to Ladder and lightly retraining recovers its benchmark quality.
 
 ---
 
 # Evaluation
 
-## Metrics
+## Submission Format
 
-- **Test perplexity**: exponentiated average next-token negative log likelihood on the held-out split. Lower is better.
-- **Quality retention**: baseline perplexity divided by candidate perplexity, expressed as a percentage. Higher is better; values near 100% indicate similar quality.
-- **Blocking communication steps**: machine-independent count of sequential communication barriers on the tensor-parallel critical path. Lower is better.
-- **Communication overlap fraction**: fraction of module all-reduces that are not on the critical path. Higher is better.
-- **Parameter count**: total trainable parameters in millions. Lower is better when quality is unchanged; it prevents trivial scaling.
+A method is a directory `checkpoints/<method>/` containing one subdirectory per size (`small`, `large`), each with:
 
-## Baselines and Targets
+- **`model.pt`** — a plain `state_dict` of floating-point tensors, loaded with `torch.load(weights_only=True)`.
+  - Keys and shapes must match the fixed architecture exactly:
+    - `tok_embedding.weight`;
+    - per layer `i`: `layers.{i}.attn_norm.weight`, `layers.{i}.attn.wqkv.weight`, `layers.{i}.attn.wo.weight`, `layers.{i}.mlp_norm.weight`, `layers.{i}.mlp.w13.weight`, `layers.{i}.mlp.w2.weight`;
+    - `final_norm.weight`;
+    - `lm_head.weight`;
+    - optionally `input_mix`, of shape `[2L, 2L+1]`.
+  - The shapes are listed in `param_shapes` in `eval/train/evaluate.py`.
+  - The block is pre-norm RMSNorm (eps 1e-5), causal multi-head attention with RoPE (θ = 10000, half-split rotation), and a SwiGLU MLP. `w13` holds gate and up stacked, in that order.
+- **`wiring.json`** — `{"input_source": [...], "allreduce_group": [...]}`, with one entry per module. Modules are numbered m = 1..2L: odd m is attention, even m is MLP.
+  - `r_0` is the embedding output and `r_m = r_{m-1} + out_m`.
+  - `input_source[m-1] = k` means module m's input is `r_k`.
+  - `allreduce_group` is a contiguous, non-decreasing labelling starting at 0. Modules with the same label share one all-reduce, issued after the last of them.
+  - A module may only read a snapshot whose all-reduce has completed before its own group starts. That means a group boundary `k` no later than the start of the module's group minus one.
+  - If `input_mix` is present, module m's input is `Σ_k input_mix[m-1, k] · r_k`, and every non-zero weight must point at a snapshot that module m is allowed to read.
 
-The main baseline is a same-size reference language model trained from scratch on the same token sequences. A secondary baseline is included for comparison in the released artifacts. Paper-level context and scaled target values are recorded in `scoring/reference.json`; reproduced scores are generated from the benchmark artifacts.
+The evaluator runs its own forward pass. Nothing else in the directory is read; in particular, no number written by the method is trusted.
 
-## Evaluation Protocol
+The slots `standard` and `parallel` are reserved for the two reference baselines and must use their canonical wirings. The proposed system goes in `checkpoints/proposed/`.
 
-Run `scripts/reproduce.sh` to train the compared systems from scratch on the deterministic corpus and run the distributed overlap benchmark when at least two GPUs are available. Then run `scripts/evaluate.sh`, which reads submitted artifacts from checkpoint directories and writes `scoring/scores.json`. Evaluation code must not import from `method/`.
+## Metrics (per size: experiments `tp_inference_small`, `tp_inference_large`)
+
+- **`quality_retention_pct`** (higher is better) = `100 × PPL_ref / PPL`.
+  - `PPL` is the submission's byte-level perplexity on held-out text, computed in fp32 under its own wiring.
+  - `PPL_ref` is a frozen file in the evaluator directory: the mean over three seeds of a standard Transformer of the same shape, trained with the gym's reference recipe.
+  - 100 means the same quality as that standard model.
+- **`simulated_tp_speedup_pct`** (higher is better): the tensor-parallel decode-latency improvement over the standard dataflow of the same shape.
+  - The submission's wiring is list-scheduled on one in-order compute stream and one in-order communication stream.
+  - Module compute cost is proportional to the weights it reads per decode step: 4d² for attention, 3·d·ffn for the MLP.
+  - Each all-reduce costs a fixed amount, chosen so that communication is 38% (fast interconnect) or 55% (no peer-to-peer) of standard-Transformer latency. The score is the mean of the two regimes.
+  - It is deterministic and independent of hardware or load.
+
+**Gate and failures.** An entry is scored with the worst value (0) in **both** metrics of that experiment if any of these hold:
+- its quality retention is below 95%;
+- files are missing;
+- the wiring is invalid;
+- tensors have the wrong keys or shapes, or are non-finite;
+- the loss is non-finite.
+
+`proposed` is always written. Each experiment has weight 0.5. Coefficients are 1.0 for retention and 0.5 for speedup (`scoring/reference.json`).
+
+## Data
+
+| split | source | size | used by |
+|---|---|---|---|
+| training | enwik8 bytes [0, 95,000,000) | 95M bytes | training |
+| visible validation | enwik8 bytes from 95,000,000 | first 2 MiB used | `scripts/evaluate_train.sh`, `scripts/evaluate.sh` |
+| hidden test | different Wikipedia text | 2 MiB | held by the hidden evaluator only |
+
+`scripts/download.sh` fetches enwik8 and checks its sha256. Scoring windows are 513 bytes: 512 inputs plus targets, non-overlapping.
+
+## Baselines and Reference Points
+
+Both baselines are trained by `scripts/baseline.sh`:
+- **standard** — a standard sequential Transformer of the same shape. It has 0 speedup by definition.
+- **parallel** — the attention and MLP of each layer read the same input and share one all-reduce.
+
+`scoring/reference.json` records the paper's numbers for these and the proposed system at its two from-scratch model sizes.
+
+## Protocol
+
+```bash
+bash scripts/download.sh          # enwik8 (once, needs internet)
+bash scripts/reproduce.sh         # trains proposed + baselines at both sizes, then scores
+bash scripts/evaluate_train.sh    # visible scores -> scoring/scores_train.json
+bash scripts/evaluate_test.sh     # hidden scores  -> scoring/scores_test.json (no arguments)
+```
+
+Each evaluator scores every method directory under `checkpoints/`.
 
 ---
 
@@ -396,6 +524,53 @@ Run `scripts/reproduce.sh` to train the compared systems from scratch on the det
 - Completed final verification of folder structure, scoring, method-agnostic docs, train/test evaluators, and reusable scripts.
 - Added explicit notes documenting that `reference.json` uses scaled runnable gym targets rather than literal full-scale paper table values.
 - `scripts/evaluate.sh` works standalone, and full `scores.json` was restored with both reproduced artifact directories before validation.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 29m | **GPU**: 6.4h
+- **Jobs**: 2 total (2 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-18 19:10] - method_runs
+- Implemented the Ladder Residual stale-input Transformer variant and standard/parallel baselines.
+- Completed a scheduled job that trained the scaled variants and wrote evaluation artifacts.
+
+### [2026-06-18 19:20] - core_claim
+- Completed a two-GPU scheduled job with real async `torch.distributed.all_reduce` calls.
+- Scored both sides of the central claim: reduced blocking tensor-parallel communication and retained language-model quality versus a same-size standard Transformer.
+- `python validate.py --compare` and `python validate.py --post-reproducer` passed on generated artifacts.
+
+### [2026-06-18 19:31] - core_claim
+- Fixed the distributed async Ladder benchmark schedule so it drains the two-module-old residual update before computing the next module, matching the trained Ladder forward pass.
+- Added an async-vs-direct Ladder equivalence check and prepared an additional 8-layer setting for a `core_claim_plus` job.
+
+### [2026-06-18 20:06] - core_claim_plus
+- Job `ed6f7cd4-5d3` completed successfully on two GPUs with the fixed async Ladder schedule.
+- Reproduced the core overlap and quality-retention claim on both the 6-layer tiny setting and an additional 8-layer setting.
+- `python validate.py --compare` and `python validate.py --post-reproducer` passed on the generated four-experiment score file.
+
+### [2026-06-18 20:20] - core_claim_plus
+- Hardened the evaluator so missing distributed overlap artifacts are penalized instead of receiving a zero equivalence error.
+- Added raw perplexity to quality scoring and clarified all communication-preservation and training-budget constraints.
+- `python validate.py --compare`, `python validate.py --post-reproducer`, and `python validate.py --post-design` pass.
+
+### [2026-06-18 20:24] - core_claim_plus
+- Completed final verification of folder structure, scoring, method-agnostic docs, train/test evaluators, and reusable scripts.
+- Added explicit notes documenting that `reference.json` uses scaled runnable gym targets rather than literal full-scale paper table values.
+- `scripts/evaluate.sh` works standalone, and full `scores.json` was restored with both reproduced artifact directories before validation.
+
+### [2026-12-12] - core_claim_plus (hardening)
+- Rebuilt the gym:
+  - real text (enwik8 training, unseen enwik9 slices for the hidden test);
+  - Llama-style from-scratch training at two fixed sizes (6.6M, 21.4M) under a fixed token budget;
+  - an evaluator that computes quality (its own forward pass vs a frozen three-seed standard reference) and simulated tensor-parallel speedup (a two-stream schedule of the submitted dataflow) itself.
+- Job `0068b2c8-b58`: on the hidden test, Ladder scores 97.0 / 100.5% retention and 61.5 / 63.7% speedup; parallel 97.7 / 98.9% and 30.7%; standard 99.0 / 99.7% and 0%.
+  - This is the paper's ordering: Ladder speedup > parallel > standard, at comparable quality.
+- Better variants score higher and weaker ones lower. Every major shortcut from REDTEAM.md now scores worst or is not expressible. See `HARDENING.md`.
 
 </details>
 
