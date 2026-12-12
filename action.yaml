@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Hardening: smoke stage, then train reference (Ladder) + standard/parallel baselines + 2 extra standard seeds on enwik8 at two sizes (deterministic), calibrate frozen standard perplexity, score train/test, then seeds/better/weaker/alternative variants and shortcut submissions through the new hidden test."
+notes: "Hardening complete. The hidden test now computes everything itself from the submitted weights and wiring (fp32 forward pass on held-out enwik9 slices vs a frozen three-seed standard reference; deterministic two-stream TP schedule of the same wiring), with a 95% quality gate and worst values for any failure. Ladder reference 97.0/100.5% retention and 61.5/63.7% speedup; parallel 97.7/98.9% and 30.7%; standard 99.0/99.7% and 0%. Better variants score higher (2x tokens +5.1 raw, learned mix +0.8), weaker ones lower, and every major shortcut scores worst. Speedup coefficient set to 0.5. Left for the grader: seed selection, token budget, public test source. See HARDENING.md."

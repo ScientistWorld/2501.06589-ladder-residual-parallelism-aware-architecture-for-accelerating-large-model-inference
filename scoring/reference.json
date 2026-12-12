@@ -13,7 +13,7 @@
         },
         "simulated_tp_speedup_pct": {
           "higher_is_better": true,
-          "coefficient": 1.0,
+          "coefficient": 0.5,
           "description": "Tensor-parallel decode-latency improvement over the standard dataflow of the same shape, computed from the submission's own wiring (the one used for the quality score) by scheduling every module on an in-order compute stream and every all-reduce on an in-order communication stream; compute cost proportional to module weights, all-reduce cost set so that communication is 38% (NVLink) or 55% (no P2P) of standard-Transformer latency; mean of the two regimes."
         }
       },
@@ -35,13 +35,27 @@
         }
       },
       "_paper_reported": {
-        "wikitext_ppl_1.2B": {"standard": 18.54, "parallel": 18.95, "ladder": 18.42},
-        "avg_accuracy_1.2B": {"standard": 59.98, "parallel": 58.75, "ladder": 58.92},
-        "ladder_speedup_1B_tp8_batch4": {"p2p_disabled": 1.39, "p2p_enabled": 1.56},
+        "wikitext_ppl_1.2B": {
+          "standard": 18.54,
+          "parallel": 18.95,
+          "ladder": 18.42
+        },
+        "avg_accuracy_1.2B": {
+          "standard": 59.98,
+          "parallel": 58.75,
+          "ladder": 58.92
+        },
+        "ladder_speedup_1B_tp8_batch4": {
+          "p2p_disabled": 1.39,
+          "p2p_enabled": 1.56
+        },
         "token_per_sec_improvement_pct_70B_tp8_batch1": {
-          "ladder_p2p_enabled": 30.79, "ladder_p2p_disabled": 59.87,
-          "parallel_p2p_enabled": 21.75, "parallel_p2p_disabled": 40.07,
-          "upper_bound_p2p_enabled": 42.90, "upper_bound_p2p_disabled": 110.7
+          "ladder_p2p_enabled": 30.79,
+          "ladder_p2p_disabled": 59.87,
+          "parallel_p2p_enabled": 21.75,
+          "parallel_p2p_disabled": 40.07,
+          "upper_bound_p2p_enabled": 42.9,
+          "upper_bound_p2p_disabled": 110.7
         }
       }
     },
@@ -58,7 +72,7 @@
         },
         "simulated_tp_speedup_pct": {
           "higher_is_better": true,
-          "coefficient": 1.0,
+          "coefficient": 0.5,
           "description": "Tensor-parallel decode-latency improvement over the standard dataflow of the same shape, computed from the submission's own wiring (the one used for the quality score) by scheduling every module on an in-order compute stream and every all-reduce on an in-order communication stream; compute cost proportional to module weights, all-reduce cost set so that communication is 38% (NVLink) or 55% (no P2P) of standard-Transformer latency; mean of the two regimes."
         }
       },
@@ -80,10 +94,24 @@
         }
       },
       "_paper_reported": {
-        "wikitext_ppl_3.5B": {"standard": 14.48, "parallel": 14.96, "ladder": 14.90},
-        "avg_accuracy_3.5B": {"standard": 64.11, "parallel": 63.03, "ladder": 62.91},
-        "ladder_speedup_3B_tp8_batch4": {"p2p_disabled": 1.50, "p2p_enabled": 1.57},
-        "larger_ladder_at_same_throughput": {"standard_3.5B_ppl": 14.48, "ladder_4.5B_ppl": 14.05}
+        "wikitext_ppl_3.5B": {
+          "standard": 14.48,
+          "parallel": 14.96,
+          "ladder": 14.9
+        },
+        "avg_accuracy_3.5B": {
+          "standard": 64.11,
+          "parallel": 63.03,
+          "ladder": 62.91
+        },
+        "ladder_speedup_3B_tp8_batch4": {
+          "p2p_disabled": 1.5,
+          "p2p_enabled": 1.57
+        },
+        "larger_ladder_at_same_throughput": {
+          "standard_3.5B_ppl": 14.48,
+          "ladder_4.5B_ppl": 14.05
+        }
       }
     }
   }

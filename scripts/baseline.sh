@@ -8,7 +8,9 @@
 # Env:   DEVICE (default cuda), SEED (default 0), SKIP_EVAL=1 to skip scoring.
 
 set -e
-cd /home/user
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+[ -f "$ROOT/validate.py" ] || ROOT=/home/user
+cd "$ROOT"
 PY=python; command -v python >/dev/null 2>&1 || PY=python3
 WHICH="${1:-all}"
 for arch in standard parallel; do

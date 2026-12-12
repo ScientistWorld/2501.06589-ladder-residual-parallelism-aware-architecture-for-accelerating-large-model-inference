@@ -1,3 +1,5 @@
+> **Status (2026-12-12):** this audit describes the *previous* gym (procedural data, method-written metrics). Every issue below was addressed by the rebuild documented in `HARDENING.md`, which also gives before/after scores. The scripts under `redteam/shortcut_*`, `redteam/variant_*` and `redteam/check_*` target the deleted old code and are kept only as a record.
+
 # Red-team audit: does this gym reward better research?
 
 **Short answer: no.** The hidden test (`scripts/evaluate_test.sh` → `eval/test/evaluate.py`) computes nothing itself. It has no hidden data, does not load a model, and runs no communication measurement. Every scored number is read from two JSON files that the agent's own code writes:

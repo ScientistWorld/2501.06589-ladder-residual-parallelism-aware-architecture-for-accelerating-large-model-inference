@@ -3,7 +3,9 @@
 # on the enwik8 validation slice and writes scoring/scores_train.json.
 # Takes no arguments.
 
-cd /home/user
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+[ -f "$ROOT/validate.py" ] || ROOT=/home/user
+cd "$ROOT"
 mkdir -p scoring
 rm -f scoring/scores_train.json
 PY=python; command -v python >/dev/null 2>&1 || PY=python3

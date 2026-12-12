@@ -1,29 +1,35 @@
-# Verification Report
+# Verification Report (hardening iteration, 2026-12-12)
 
-## Initial Assessment
+## Assessment
 
-The workspace entered final verification at `core_claim_plus`, and the claimed milestone is justified. The method code implements the paper's actual scaled computation, completed job artifacts exist for the 6-layer and 8-layer settings, and the evaluation stack reads artifacts rather than importing or rerunning `method/`.
+The earlier gym scored numbers that the method wrote itself: a communication lookup table and a perplexity computed against the agent's own baseline, on a saturating procedural language. As `REDTEAM.md` shows, it did not reward better research.
 
-The gym is organized around a scaled version of the paper's central claim: reduce tensor-parallel communication exposure while preserving same-scale language-model quality. This is a legitimate scaled reproduction, not a full paper-scale reproduction.
+This iteration replaced the data, model, evaluator and scripts. The reproduction now trains the paper's actual algorithm, Ladder Residual. Each module reads `r_{m-2}` with its own all-reduce (Algorithm 1 dataflow), using a Llama-style recipe on real text at two sizes, against the paper's standard and parallel baselines.
 
-## Issues Found
+## Checks run
 
-- **Minor**: `scoring/reference.json` used scaled runnable target values while the descriptions referenced paper numbers. This was deliberate, but it needed explicit `notes` fields so future readers do not mistake the scaled targets for literal paper table values.
-- **Cosmetic**: Temporary verification files and Python bytecode were present from local checks. They were ignored by git, but removing them keeps the workspace easier to inspect.
-- **Residual environment artifact**: `git status` still reports pre-existing system-managed `README.md`, `manifest.json`, and ignored `trajectory/` deletions. These paths are outside the reproduction changes and include unsupported special files, so I left them untouched.
-
-## Fixes Applied
-
-- Added per-experiment `notes` fields to `scoring/reference.json` documenting that the reference values are scaled runnable targets, with the paper's full-scale values retained as context.
-- Removed local temporary verification artifacts under `tmp/` and Python `__pycache__` directories.
-- Verified `scripts/evaluate.sh` works standalone, then restored the full four-experiment `scoring/scores.json` by evaluating both artifact directories.
-- Re-ran `python validate.py --compare`, `python validate.py --post-reproducer`, and `python validate.py --post-design`; all passed.
+- Job `0068b2c8-b58` (2× A100) ran:
+  - smoke stage;
+  - reference and baseline training (deterministic);
+  - three-seed calibration;
+  - train and test scoring;
+  - variants and shortcuts through the hidden test;
+  - `validate.py --post-design`.
+  All stages passed (rc=0).
+- Determinism: scoring the same checkpoint twice gave a max difference of 0.
+- The evaluator's independent forward pass (`eval/train/evaluate.py`) reproduces the training code's own validation bits per byte to every stored digit for all six reference models (`checkpoints/*/*/train_log.json` vs `runs/hardening/_reference_diag_train.json`).
+- `python validate.py --post-design` was rerun locally after the final coefficient and doc changes.
 
 ## Final Judgment
 
-The workspace is ready to serve as a scaled research gym. Improve-mode agents can build on the existing method and artifacts. From-scratch agents can use the method-agnostic problem definition, data generator, evaluation code, constraints, and direction documents without needing to inspect the paper-specific method implementation.
+- **Milestone:** `core_claim_plus`.
+  - The core claim (large simulated tensor-parallel speedup at comparable quality, beating the parallel baseline) is reproduced at two model sizes.
+  - Ladder runs 61.5 / 63.7% faster than standard and parallel 30.7%. Retention is 98.0 ± 0.7 / 100.2 ± 0.4 over three seeds.
+- **Ready for gym use:** yes.
+- **Key limitations:**
+  - the scale is small (6.6M / 21.4M parameters, about 131M bytes);
+  - speedup is simulated rather than timed on hardware;
+  - the Llama-8B adaptation experiment is not included;
+  - seed selection and the training budget can only be checked by a grader.
 
-- Milestone: core_claim_plus
-- Ready for gym use: yes
-- Confidence: high
-- Key limitation: scaled procedural-data and two-process communication benchmark rather than the paper's full FineWeb-edu and H100 tensor-parallel setup.
+  See `HARDENING.md` §7–8.

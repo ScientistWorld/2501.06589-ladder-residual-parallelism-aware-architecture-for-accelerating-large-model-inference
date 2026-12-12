@@ -1,17 +1,18 @@
 # Experiment Overview
 
-## scaled_tensor_parallel_overlap
+Both experiments score the same thing at two model sizes, using the submission in `checkpoints/proposed/` and the baselines in `checkpoints/standard/` and `checkpoints/parallel/`.
 
-Tests whether a submitted system reduces blocking communication in a distributed inference setting. The purpose is to evaluate the central efficiency claim under a scaled setup where the hardware-independent communication critical path can be measured consistently across machines, while preserving the communication work and matching the direct computation.
+## tp_inference_small
 
-## scaled_pretraining_quality
+Tests whether a language model with the gym's smaller fixed shape (8 layers, width 256), trained from scratch under the fixed data and token budget, can be served with tensor parallelism while exposing less communication than a standard Transformer, **and** without losing quality.
 
-Tests whether a submitted system preserves language-model quality relative to a same-size reference model trained on the same data with the same token budget. This experiment guards against improving communication behavior by damaging model quality, using a larger model, or using extra optimization steps.
+- **Benefit — `simulated_tp_speedup_pct`:** the decode-latency improvement implied by the submission's own module dataflow, computed with a fixed compute/communication cost model.
+- **Constraint — `quality_retention_pct`:** held-out perplexity relative to a frozen standard Transformer of the same shape. It must stay at or above 95%; otherwise the whole entry counts as failed.
 
-## scaled_tensor_parallel_overlap_deep
+Neither metric alone can be gamed:
+- a dataflow that hides communication but degrades the model loses on retention or fails the gate;
+- a model that keeps quality but changes nothing about communication scores no speedup.
 
-Repeats the communication-exposure test at a larger layer depth. This establishes whether the communication-overlap behavior scales beyond the minimum runnable model while preserving the same communication work.
+## tp_inference_large
 
-## scaled_pretraining_quality_deep
-
-Repeats the quality-retention test at the larger model depth. This guards against a communication-efficient design that only trains well in the smallest configuration or only under a different training budget.
+The same test at the larger fixed shape (12 layers, width 384, about 3× the parameters). It establishes whether the speed/quality trade-off holds as the model grows, rather than only at the smallest configuration. The paper reports the quality gap changing with scale.

@@ -7,7 +7,9 @@
 # Usage: bash scripts/calibrate_baseline.sh   (expects the three runs on disk)
 
 set -e
-cd /home/user
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+[ -f "$ROOT/validate.py" ] || ROOT=/home/user
+cd "$ROOT"
 PY=python; command -v python >/dev/null 2>&1 || PY=python3
 DIRS="checkpoints/standard runs/gym_standard/seed1 runs/gym_standard/seed2"
 "$PY" eval/train/evaluate.py --calibrate $DIRS

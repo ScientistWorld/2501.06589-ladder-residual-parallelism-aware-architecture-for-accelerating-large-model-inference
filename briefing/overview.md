@@ -2,15 +2,36 @@
 
 - **Paper ID:** 2501.06589
 - **Title:** Ladder-Residual: Parallelism-Aware Architecture for Accelerating Large Model Inference with Communication Overlapping
-- **Domain:** Language Models / Distributed Inference
-- **TL;DR:** Ladder Residual changes residual dataflow so tensor-parallel communication can overlap with following computation while maintaining Transformer quality.
+- **Domain:** Language models / distributed inference
+- **TL;DR:** Ladder Residual feeds each Transformer module a residual stream that is one step stale. Each tensor-parallel all-reduce can then overlap with the next module's computation, giving large decode speedups at comparable quality.
 
 ## Short Summary
 
-The paper targets communication bottlenecks in tensor-parallel large-language-model inference. Its proposed architecture feeds each Transformer module a stale residual input while keeping the normal residual accumulation, allowing asynchronous all-reduces to overlap with subsequent module compute. The paper reports large inference speedups across Llama-like model sizes and shows that from-scratch Ladder Transformers retain quality close to standard Transformers. It also demonstrates upper-layer adaptation of Llama-3.1-8B-Instruct with limited retraining.
+The paper targets the communication bottleneck of tensor-parallel LLM inference. It feeds each module a stale residual input while keeping the normal residual accumulation, so asynchronous all-reduces overlap with subsequent compute. It reports:
+- large inference speedups across Llama-like sizes;
+- from-scratch 1.2B and 3.5B Ladder Transformers with quality close to standard Transformers;
+- an upper-layer adaptation of Llama-3.1-8B-Instruct.
+
+## This Gym (scaled reproduction)
+
+- Byte-level language modelling. Training uses enwik8; the hidden test uses unseen Wikipedia text.
+- Two fixed shapes, 6.6M and 21.4M parameters, standing in for the paper's 1.2B and 3.5B. All trained from scratch on the same about 131M bytes.
+- **Quality** is the evaluator's own held-out perplexity relative to a frozen standard Transformer of the same shape.
+- **Speed** is a deterministic two-stream (compute and communication) schedule of the submitted dataflow.
 
 ## Key Results
 
-- Reported 70B tensor-parallel batch-1 token/sec improvement is 30.79% with P2P enabled and 59.87% with P2P disabled.
-- A 1.2B Ladder Transformer trained on 100B FineWeb-edu tokens reports 58.92 average accuracy and 18.42 Wikitext perplexity, close to the standard 1.2B baseline.
-- A 16-layer upper-half Ladder adaptation of Llama-3.1-8B-Instruct recovers average benchmark quality after retraining while retaining reported inference speedup.
+| model | small retention % | large retention % | simulated speedup % (small / large) |
+|---|---|---|---|
+| Ladder | 97.0 | 100.5 | 61.5 / 63.7 |
+| parallel attention/MLP | 97.7 | 98.9 | 30.7 / 30.7 |
+| standard | 99.0 | 99.7 | 0 / 0 |
+
+These are hidden-test results. Ladder is seed 0; over seeds 0–2 its retention is 98.0 ± 0.7 (small) and 100.2 ± 0.4 (large).
+
+Paper, for comparison:
+
+| model | retention, 1.2B / 3.5B | speedup |
+|---|---|---|
+| Ladder | 100.7 / 97.2 | 1.4–1.6× at 1B–3B |
+| parallel | 97.8 / 96.8 | about 31% (70B) |

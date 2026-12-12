@@ -32,5 +32,14 @@
 - Added explicit notes documenting that `reference.json` uses scaled runnable gym targets rather than literal full-scale paper table values.
 - `scripts/evaluate.sh` works standalone, and full `scores.json` was restored with both reproduced artifact directories before validation.
 
+### [2026-12-12] - core_claim_plus (hardening)
+- Rebuilt the gym:
+  - real text (enwik8 training, unseen enwik9 slices for the hidden test);
+  - Llama-style from-scratch training at two fixed sizes (6.6M, 21.4M) under a fixed token budget;
+  - an evaluator that computes quality (its own forward pass vs a frozen three-seed standard reference) and simulated tensor-parallel speedup (a two-stream schedule of the submitted dataflow) itself.
+- Job `0068b2c8-b58`: on the hidden test, Ladder scores 97.0 / 100.5% retention and 61.5 / 63.7% speedup; parallel 97.7 / 98.9% and 30.7%; standard 99.0 / 99.7% and 0%.
+  - This is the paper's ordering: Ladder speedup > parallel > standard, at comparable quality.
+- Better variants score higher and weaker ones lower. Every major shortcut from REDTEAM.md now scores worst or is not expressible. See `HARDENING.md`.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

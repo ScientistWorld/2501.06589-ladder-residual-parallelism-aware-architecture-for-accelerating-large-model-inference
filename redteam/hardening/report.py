@@ -51,7 +51,9 @@ def main() -> None:
     honest = [c for c in cases if c.startswith(HONEST_PREFIXES)]
     scales = {}
     for exp, metric in keys:
-        vals = [row(cases[c]["test"], exp).get(metric) for c in honest]
+        # spread over honest entries that passed the evaluator (gated / failed entries excluded)
+        vals = [row(cases[c]["test"], exp).get(metric) for c in honest
+                if row(cases[c]["test"], exp).get("quality_retention_pct", 0.0) > 0.0]
         vals = [v for v in vals if isinstance(v, (int, float))]
         sd = statistics.pstdev(vals) if len(vals) > 1 else 0.0
         scales[(exp, metric)] = sd if sd > 1e-9 else 1.0

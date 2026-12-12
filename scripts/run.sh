@@ -9,7 +9,9 @@
 # Training is deterministic and has no wall-clock limit, so the reference
 # scores do not depend on machine load.
 set -u
-cd /home/user
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+[ -f "$ROOT/validate.py" ] || ROOT=/home/user
+cd "$ROOT"
 export PYTHONUNBUFFERED=1
 PY=python; command -v python >/dev/null 2>&1 || PY=python3
 LOG=logs/run
@@ -74,7 +76,7 @@ for method in ("proposed", "standard", "parallel"):
               f"diff {abs(ev - log['val_bits_per_byte']):.2e}  train {log['train_seconds']:.0f}s")
 PY
 
-if [ "${RUN_HARDENING:-1}" = "1" ]; then
+if [ "${RUN_HARDENING:-0}" = "1" ]; then
   echo "=== 4. hardening checks"
   bash redteam/hardening/run.sh
 fi

@@ -1,5 +1,24 @@
 # Progress
 
+## Current state (hardening iteration, 2026-12-12)
+
+The procedural-data gym described in the older notes below has been **replaced**. For the current gym see:
+- `briefing/`, `scoring/` and `DESIGN_NOTES.md`;
+- `HARDENING.md`, which covers before/after results, the shortcuts fixed and those left.
+
+Current hidden-test results (job `0068b2c8-b58`):
+
+| | retention small / large (%) | speedup (%) |
+|---|---|---|
+| Ladder (seed 0) | 97.00 / 100.50 | 61.5 / 63.7 |
+| Ladder seeds 0–2 | 98.0 ± 0.7 / 100.2 ± 0.4 | |
+| parallel | 97.72 / 98.86 | 30.7 |
+| standard | 99.02 / 99.67 | 0 |
+
+Training is deterministic, with no wall-clock limits. `scripts/run.sh` reproduces the reference end to end; with `RUN_HARDENING=1` it also reruns all hardening checks.
+
+## History (previous gym, superseded)
+
 ## What Works
 
 - Continuation audit on 2026-06-18 confirmed that the implementation is the actual Ladder Residual stale-input algorithm rather than a surrogate, and that evaluation reads artifacts without importing `method/`.

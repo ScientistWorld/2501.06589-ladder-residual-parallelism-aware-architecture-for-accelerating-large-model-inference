@@ -1,23 +1,34 @@
 # Evaluation Targets
 
-## Primary: scaled_tensor_parallel_overlap
+Both experiments have weight 0.5. Coefficients are 1.0 for `quality_retention_pct` and 0.5 for `simulated_tp_speedup_pct`. Every number is computed by the evaluator from `checkpoints/<method>/<size>/{model.pt, wiring.json}`.
 
-Tests whether a candidate reduces tensor-parallel communication exposure under the runnable distributed benchmark.
+## Primary: tp_inference_small
 
-- **Metric**: `blocking_communication_reduction_pct` (higher is better)
-- **Constraint metrics**: `communication_overlap_fraction` should increase without relying on noisy hardware wall-clock speed; `allreduce_count_preservation_pct` should remain high so candidates cannot win by deleting communication work; `schedule_equivalence_max_abs` should stay near zero to verify the distributed execution matches the corresponding direct computation.
-- **How to run**: `bash scripts/reproduce.sh`, then `bash scripts/evaluate.sh checkpoints/tiny_ladder`.
+Tensor-parallel communication exposure vs quality at the small shape (8 layers, d=256, about 6.6M parameters).
 
-## Constraint: scaled_pretraining_quality
+- **Benefit metric:** `simulated_tp_speedup_pct` (higher is better). The reproduced proposed method scores 61.5; the parallel baseline 30.7; standard 0.
+- **Constraint metric:** `quality_retention_pct` (higher is better; below 95 the entry fails with worst values).
+  - Hidden test: proposed 97.0, standard 99.0, parallel 97.7.
+  - The paper reports 100.7 (proposed) and 97.8 (parallel) at 1.2B.
+- **How to run:** `bash scripts/reproduce.sh`, then `bash scripts/evaluate_train.sh` (visible) or `bash scripts/evaluate_test.sh` (hidden).
 
-Tests whether the submitted system keeps next-token modeling quality close to a same-size reference model trained from scratch under the same scaled budget.
+## Additional setting: tp_inference_large
 
-- **Metric**: `quality_retention_pct` (higher is better)
-- **Constraint metrics**: `perplexity` records the absolute language-model loss scale, `quality_retention_pct` captures the no-quality-regression requirement relative to the same-setting reference model, `parameter_count_M` prevents trivial quality gains from scaling the model, and `training_step_count_K` prevents winning by using more optimization.
-- **How to run**: `bash scripts/reproduce.sh`, then `bash scripts/evaluate.sh checkpoints/tiny_ladder`.
+The same measurement at the large shape (12 layers, d=384, about 21.4M parameters).
 
-## Additional Setting: deep variants
+- **Benefit metric:** `simulated_tp_speedup_pct`. Proposed 63.7, parallel 30.7, standard 0.
+- **Constraint metric:** `quality_retention_pct`.
+  - Hidden test: proposed 100.5, standard 99.7, parallel 98.9.
+  - The paper reports 97.2 (proposed) and 96.8 (parallel) at 3.5B.
+- **How to run:** as above. Both sizes are always scored together.
 
-`scaled_tensor_parallel_overlap_deep` and `scaled_pretraining_quality_deep` repeat the same benefit and constraint measurements with a larger model-depth setting. These targets check that improvements are not limited to the minimum configuration.
+## Constraints enforced by the evaluator
 
-- **How to run**: `bash scripts/reproduce.sh`, then `bash scripts/evaluate.sh checkpoints/tiny_ladder checkpoints/tiny_ladder_deep`.
+- **Fixed architecture shapes:** strict state_dict keys and shapes, finite weights.
+- **Fixed reference:** a frozen standard-Transformer perplexity that the submission cannot influence.
+- **Causal, implementable dataflow:** a module may read only snapshots whose communication has completed.
+- **Speedup credit tied to the evaluated dataflow:** the same wiring defines both the forward pass and the schedule.
+- **Quality gate:** retention of at least 95%.
+- **Failures score as worst:** a missing or failed entry gets 0 in both metrics.
+
+Training data, token budget and seed cannot be checked from weights; see `scoring/CONSTRAINTS.md`.

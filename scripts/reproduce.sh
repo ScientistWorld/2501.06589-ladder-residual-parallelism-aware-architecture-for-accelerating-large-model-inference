@@ -9,7 +9,9 @@
 # not recomputed here (see scripts/calibrate_baseline.sh).
 
 set -e
-cd /home/user
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+[ -f "$ROOT/validate.py" ] || ROOT=/home/user
+cd "$ROOT"
 bash scripts/download.sh
 SKIP_EVAL=1 bash scripts/method.sh
 SKIP_EVAL=1 bash scripts/baseline.sh all

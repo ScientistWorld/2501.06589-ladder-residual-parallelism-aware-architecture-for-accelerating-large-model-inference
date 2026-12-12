@@ -6,7 +6,9 @@
 #
 # Usage: bash scripts/evaluate.sh
 
-cd /home/user
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+[ -f "$ROOT/validate.py" ] || ROOT=/home/user
+cd "$ROOT"
 mkdir -p scoring
 rm -f scoring/scores.json
 PY=python; command -v python >/dev/null 2>&1 || PY=python3

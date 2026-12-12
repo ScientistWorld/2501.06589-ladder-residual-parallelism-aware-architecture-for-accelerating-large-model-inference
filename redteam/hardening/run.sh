@@ -7,7 +7,9 @@
 #   - redteam/hardening/summary.{md,json}.
 # Every case lives in runs/hardening/<case>/ laid out like checkpoints/.
 set -u
-cd /home/user
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+[ -f "$ROOT/validate.py" ] || ROOT=/home/user
+cd "$ROOT"
 PY=python; command -v python >/dev/null 2>&1 || PY=python3
 R=runs/hardening
 W=$R/_wirings

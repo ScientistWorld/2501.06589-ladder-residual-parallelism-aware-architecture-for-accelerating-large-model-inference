@@ -5,7 +5,9 @@
 # arguments.  Any previous score file is deleted first; if evaluation fails
 # for any reason the expected entries are written with their worst values.
 
-cd /home/user
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+[ -f "$ROOT/validate.py" ] || ROOT=/home/user
+cd "$ROOT"
 mkdir -p scoring
 rm -f scoring/scores_test.json
 PY=python; command -v python >/dev/null 2>&1 || PY=python3

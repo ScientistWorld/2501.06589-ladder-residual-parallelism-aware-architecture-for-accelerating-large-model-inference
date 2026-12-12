@@ -1,7 +1,9 @@
 #!/bin/bash
 # Smoke stage: 20-step models through every code path; aborts the job on failure.
 set -u
-cd /home/user
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+[ -f "$ROOT/validate.py" ] || ROOT=/home/user
+cd "$ROOT"
 PY=python; command -v python >/dev/null 2>&1 || PY=python3
 SM=runs/smoke
 rm -rf "$SM"; mkdir -p "$SM"
