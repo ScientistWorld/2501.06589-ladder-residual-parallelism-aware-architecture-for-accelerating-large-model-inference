@@ -1,0 +1,20 @@
+{
+  "tp_inference_small/proposed": {
+    "bits_per_byte": 1.7583366525855262,
+    "perplexity": 3.383078498068045,
+    "raw_quality_retention_pct": 79.00383103496706,
+    "raw_simulated_tp_speedup_pct": 61.50223824196266,
+    "failed": "quality gate: retention 79.00% < 95.0%",
+    "scored_quality_retention_pct": 0.0,
+    "scored_simulated_tp_speedup_pct": 0.0
+  },
+  "tp_inference_large/proposed": {
+    "bits_per_byte": 1.6011072000638689,
+    "perplexity": 3.033760507228764,
+    "raw_quality_retention_pct": 82.91206169405912,
+    "raw_simulated_tp_speedup_pct": 63.74334234962768,
+    "failed": "quality gate: retention 82.91% < 95.0%",
+    "scored_quality_retention_pct": 0.0,
+    "scored_simulated_tp_speedup_pct": 0.0
+  }
+}

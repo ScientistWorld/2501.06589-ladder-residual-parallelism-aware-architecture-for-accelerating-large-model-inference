@@ -1,0 +1,12 @@
+{
+  "tp_inference_small/proposed": {
+    "failed": "tok_embedding.weight has shape (256, 320), expected (256, 256)",
+    "scored_quality_retention_pct": 0.0,
+    "scored_simulated_tp_speedup_pct": 0.0
+  },
+  "tp_inference_large/proposed": {
+    "failed": "tok_embedding.weight has shape (256, 448), expected (256, 384)",
+    "scored_quality_retention_pct": 0.0,
+    "scored_simulated_tp_speedup_pct": 0.0
+  }
+}

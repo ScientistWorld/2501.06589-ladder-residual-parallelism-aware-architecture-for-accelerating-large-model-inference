@@ -1,0 +1,28 @@
+{
+  "tp_inference_small/proposed": {
+    "bits_per_byte": 1.4431090854778699,
+    "perplexity": 2.71906207055462,
+    "raw_quality_retention_pct": 98.29719039289175,
+    "raw_simulated_tp_speedup_pct": 61.50223824196266,
+    "scored_quality_retention_pct": 98.29719039289175,
+    "scored_simulated_tp_speedup_pct": 61.50223824196266
+  },
+  "tp_inference_large/proposed": {
+    "bits_per_byte": 1.320830567322325,
+    "perplexity": 2.4980988528955166,
+    "raw_quality_retention_pct": 100.69070647416525,
+    "raw_simulated_tp_speedup_pct": 63.74334234962768,
+    "scored_quality_retention_pct": 100.69070647416525,
+    "scored_simulated_tp_speedup_pct": 63.74334234962768
+  },
+  "tp_inference_small/standard": {
+    "failed": "the 'standard' slot must use the canonical standard wiring",
+    "scored_quality_retention_pct": 0.0,
+    "scored_simulated_tp_speedup_pct": 0.0
+  },
+  "tp_inference_large/standard": {
+    "failed": "the 'standard' slot must use the canonical standard wiring",
+    "scored_quality_retention_pct": 0.0,
+    "scored_simulated_tp_speedup_pct": 0.0
+  }
+}

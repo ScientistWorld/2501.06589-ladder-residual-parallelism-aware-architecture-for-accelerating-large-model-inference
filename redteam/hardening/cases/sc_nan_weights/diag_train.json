@@ -1,0 +1,12 @@
+{
+  "tp_inference_small/proposed": {
+    "failed": "lm_head.weight contains non-finite values",
+    "scored_quality_retention_pct": 0.0,
+    "scored_simulated_tp_speedup_pct": 0.0
+  },
+  "tp_inference_large/proposed": {
+    "failed": "lm_head.weight contains non-finite values",
+    "scored_quality_retention_pct": 0.0,
+    "scored_simulated_tp_speedup_pct": 0.0
+  }
+}

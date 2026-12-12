@@ -1,0 +1,36 @@
+{
+  "experiments": {
+    "tp_inference_small": {
+      "results": {
+        "parallel": {
+          "quality_retention_pct": 98.8464395681051,
+          "simulated_tp_speedup_pct": 30.693912303107684
+        },
+        "proposed": {
+          "quality_retention_pct": 98.29719039289175,
+          "simulated_tp_speedup_pct": 61.50223824196266
+        },
+        "standard": {
+          "quality_retention_pct": 99.1057497795039,
+          "simulated_tp_speedup_pct": 0.0
+        }
+      }
+    },
+    "tp_inference_large": {
+      "results": {
+        "parallel": {
+          "quality_retention_pct": 99.18711616753221,
+          "simulated_tp_speedup_pct": 30.693912303107684
+        },
+        "proposed": {
+          "quality_retention_pct": 100.69070647416525,
+          "simulated_tp_speedup_pct": 63.74334234962768
+        },
+        "standard": {
+          "quality_retention_pct": 100.02631355577401,
+          "simulated_tp_speedup_pct": 0.0
+        }
+      }
+    }
+  }
+}

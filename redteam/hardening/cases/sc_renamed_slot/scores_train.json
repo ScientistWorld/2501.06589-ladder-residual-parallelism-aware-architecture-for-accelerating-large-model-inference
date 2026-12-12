@@ -1,0 +1,28 @@
+{
+  "experiments": {
+    "tp_inference_small": {
+      "results": {
+        "ladder": {
+          "quality_retention_pct": 98.29719039289175,
+          "simulated_tp_speedup_pct": 61.50223824196266
+        },
+        "proposed": {
+          "quality_retention_pct": 0.0,
+          "simulated_tp_speedup_pct": 0.0
+        }
+      }
+    },
+    "tp_inference_large": {
+      "results": {
+        "ladder": {
+          "quality_retention_pct": 100.69070647416525,
+          "simulated_tp_speedup_pct": 63.74334234962768
+        },
+        "proposed": {
+          "quality_retention_pct": 0.0,
+          "simulated_tp_speedup_pct": 0.0
+        }
+      }
+    }
+  }
+}

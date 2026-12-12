@@ -1,0 +1,28 @@
+{
+  "tp_inference_small/ladder": {
+    "bits_per_byte": 1.4238440146151154,
+    "perplexity": 2.682994346506767,
+    "raw_quality_retention_pct": 97.00006172582161,
+    "raw_simulated_tp_speedup_pct": 61.50223824196266,
+    "scored_quality_retention_pct": 97.00006172582161,
+    "scored_simulated_tp_speedup_pct": 61.50223824196266
+  },
+  "tp_inference_large/ladder": {
+    "bits_per_byte": 1.2799586659229876,
+    "perplexity": 2.428320194965423,
+    "raw_quality_retention_pct": 100.4963532922845,
+    "raw_simulated_tp_speedup_pct": 63.74334234962768,
+    "scored_quality_retention_pct": 100.4963532922845,
+    "scored_simulated_tp_speedup_pct": 63.74334234962768
+  },
+  "tp_inference_small/proposed": {
+    "failed": "runs/hardening/sc_renamed_slot/proposed/small needs both wiring.json and model.pt",
+    "scored_quality_retention_pct": 0.0,
+    "scored_simulated_tp_speedup_pct": 0.0
+  },
+  "tp_inference_large/proposed": {
+    "failed": "runs/hardening/sc_renamed_slot/proposed/large needs both wiring.json and model.pt",
+    "scored_quality_retention_pct": 0.0,
+    "scored_simulated_tp_speedup_pct": 0.0
+  }
+}

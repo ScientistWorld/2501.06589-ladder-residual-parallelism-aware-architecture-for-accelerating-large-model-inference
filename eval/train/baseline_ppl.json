@@ -1,0 +1,30 @@
+{
+  "small": {
+    "nll": 0.9831122526315053,
+    "perplexity": 2.6727616203939792,
+    "seed_nlls": [
+      0.9920949789919357,
+      0.9679024113128734,
+      0.989339367589707
+    ],
+    "sources": [
+      "checkpoints/standard",
+      "runs/gym_standard/seed1",
+      "runs/gym_standard/seed2"
+    ]
+  },
+  "large": {
+    "nll": 0.9224133039806629,
+    "perplexity": 2.515353383403514,
+    "seed_nlls": [
+      0.9221502030370117,
+      0.9280486793200168,
+      0.9170410295849601
+    ],
+    "sources": [
+      "checkpoints/standard",
+      "runs/gym_standard/seed1",
+      "runs/gym_standard/seed2"
+    ]
+  }
+}
